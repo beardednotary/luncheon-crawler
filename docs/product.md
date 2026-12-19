@@ -85,6 +85,9 @@ it (and learning Martin's name); Judy's trust of 2 (her Monday ally path)
 unlocks the whole story; Monday's supply-form and archive paths, Marlene's
 favor and Judy's respect each add modifiers; ten Monday flags change
 passages. Tuesday's report records how the Henderson thing was handled.
+Each report ends with a calendar invitation for the next day, so the player
+leaves knowing what's coming: Keith's quick sync that becomes Tuesday's sticky
+note, then Wednesday's Mandatory Voluntary Luncheon.
 
 ## Next milestones
 

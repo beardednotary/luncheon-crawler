@@ -80,6 +80,18 @@
         ],
         "otherwise_note": "Employee survived an encounter with the supply authorization process. Supplies have been approved. Opinions remain under review.",
         "stamp": "Continued employment approved"
+      },
+      "invitation": {
+        "label": "New calendar invitation",
+        "title": "Quick sync re: your onboarding",
+        "weekday": "Tuesday",
+        "time": "9:00–9:05 AM",
+        "location": "Keith’s desk",
+        "organizer": "Keith, Strategy",
+        "attendance": "Required",
+        "agenda": "Touch base. Align on priorities. Hand off one small thing.",
+        "footnote": "Keith is attending remotely from an offsite. This event has been converted to a sticky note.",
+        "stamp": "Declined by organizer"
       }
     },
     {
@@ -193,10 +205,19 @@
         "otherwise_note": "Employee took care of the Henderson thing. Nobody is completely sure what it was. This is consistent with company tradition.",
         "stamp": "Other duties: performed"
       },
-      "teaser": {
-        "title": "Next on the agenda: The Mandatory Voluntary Luncheon.",
-        "text": "Wednesday is still being written. Your personnel file is saved. You can revisit it, or start a new career from the menu to try a different approach."
-      }
+      "invitation": {
+        "label": "New calendar invitation",
+        "title": "Mandatory Voluntary Luncheon",
+        "weekday": "Wednesday",
+        "time": "12:00–1:00 PM",
+        "location": "Large conference room (the one where the projector works)",
+        "organizer": "Keith, Strategy",
+        "attendance": "Optional*",
+        "agenda": "No formal agenda. Please prepare something interesting to share about yourself.",
+        "footnote": "*Attendance will be recorded.",
+        "stamp": "Accepted on your behalf"
+      },
+      "teaser": "Wednesday is still being written. Your personnel file is saved. You can revisit it, or start a new career from the menu to try a different approach."
     }
   ],
   "encounters": [

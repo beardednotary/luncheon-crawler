@@ -59,8 +59,11 @@ and migration/backup strategy before a paid release.
 
 Root: `version: 1`, a content `id`, optional `replaces` (earlier story IDs whose
 saves migrate), `start`, `days`, and `encounters`. Each day has a number, `name`,
-`theme`, a `report` and an optional `teaser` (shown when it is the last day
-written). A report has `eyebrow`, `title`, `subtitle`, `facts` (each a `label`,
+`theme`, a `report`, an optional `invitation` and an optional `teaser` (a
+line shown when it is the last day written). The invitation previews the next
+day as a calendar invite at the end of the report: `label`, `title`,
+`weekday`, `time` (a range such as `12:00–1:00 PM`), `location`, `organizer`,
+`attendance`, `agenda`, and optional `footnote` and `stamp`. A report has `eyebrow`, `title`, `subtitle`, `facts` (each a `label`,
 conditional `cases` and an `otherwise`), supervisor `notes` (first match wins,
 else `otherwise_note`) and a `stamp`. Each encounter has
 an ID, day, time, title, NPC, role, scene, quest, wall sign, prose paragraphs,
@@ -90,8 +93,8 @@ no `days` entry, outcomes that go back to an earlier day, and `requires`
 without `locked`. All authored paths
 must terminate at `report`. New story versions require an explicit save
 migration if existing IDs or outcomes change incompatibly. Adding a day is
-content only: a `days` entry, its encounters, and moving the previous day's
-`teaser` to the new last day. Milestone allocation is not built.
+content only: a `days` entry, its encounters and its next-day invitation,
+then moving the `teaser` line to the new last day. Milestone allocation is not built.
 
 ## Debugging and validation
 

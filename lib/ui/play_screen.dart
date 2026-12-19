@@ -801,6 +801,13 @@ class ReportScreen extends StatelessWidget {
             ),
           ),
         const SizedBox(height: 14),
+        if (day.invitation case final invitation?) ...[
+          const SizedBox(height: 10),
+          const Eyebrow('In your inbox', color: ink),
+          const SizedBox(height: 14),
+          _Invitation(invitation),
+          const SizedBox(height: 26),
+        ],
         if (next != null) ...[
           const Text(
             'Energy restores overnight. Your reputation and relationships carry over.',
@@ -818,7 +825,7 @@ class ReportScreen extends StatelessWidget {
               ),
             ),
           ),
-        ] else if (day.teaser != null)
+        ] else if (day.teaser case final teaser?)
           PaperPanel(
             color: manila,
             tilt: .004,
@@ -827,16 +834,232 @@ class ReportScreen extends StatelessWidget {
               children: [
                 const Eyebrow('End of the playable week, so far', color: ink),
                 const SizedBox(height: 10),
-                Text(
-                  day.teaser!.title,
-                  style: const TextStyle(fontFamily: display, fontSize: 20),
-                ),
-                const SizedBox(height: 8),
-                Text(day.teaser!.text),
+                Text(teaser),
               ],
             ),
           ),
       ],
     );
   }
+}
+
+/// Tomorrow's calendar invitation: a printed invite with a tear-off
+/// calendar page, filed at the end of a day report.
+class _Invitation extends StatelessWidget {
+  const _Invitation(this.invite);
+  final CalendarInvite invite;
+
+  @override
+  Widget build(BuildContext context) {
+    final (startTime, meridiem) = invite.start;
+    final when = '${invite.weekday} · ${invite.time}';
+    const label = TextStyle(
+      fontFamily: typed,
+      fontSize: 13.5,
+      fontWeight: FontWeight.w700,
+      height: 1.5,
+    );
+    const value = TextStyle(fontFamily: typed, fontSize: 14, height: 1.5);
+    final fields = [
+      ('Where', invite.location),
+      ('Organizer', invite.organizer),
+      ('Attendance', invite.attendance),
+      ('Agenda', invite.agenda),
+    ];
+    return Transform.rotate(
+      angle: -.004,
+      child: DecoratedBox(
+        decoration: const BoxDecoration(color: cream, boxShadow: paperShadow),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              color: forest,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
+              child: Row(
+                children: [
+                  const ExcludeSemantics(
+                    child: Icon(Icons.event_outlined, size: 16, color: mustard),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      invite.label,
+                      style: const TextStyle(
+                        fontFamily: typed,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: cream,
+                        letterSpacing: .6,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ExcludeSemantics(
+                        child: _CalendarPage(
+                          weekday: invite.weekday,
+                          time: startTime,
+                          meridiem: meridiem,
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              invite.title,
+                              style: const TextStyle(
+                                fontFamily: display,
+                                fontSize: 22,
+                                height: 1.2,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(when, style: value),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Container(height: 1, color: rule),
+                  const SizedBox(height: 12),
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final stacked = constraints.maxWidth < 380;
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final (key, text) in fields)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 6),
+                              child: stacked
+                                  ? Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          '${key.toUpperCase()}:',
+                                          style: label,
+                                        ),
+                                        Text(text, style: value),
+                                      ],
+                                    )
+                                  : Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        SizedBox(
+                                          width: 120,
+                                          child: Text(
+                                            '${key.toUpperCase()}:',
+                                            style: label,
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: Text(text, style: value),
+                                        ),
+                                      ],
+                                    ),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                  if (invite.footnote case final footnote?) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      footnote,
+                      style: const TextStyle(
+                        fontStyle: FontStyle.italic,
+                        color: muted,
+                        fontSize: 14.5,
+                        height: 1.5,
+                      ),
+                    ),
+                  ],
+                  if (invite.stamp case final stamp?) ...[
+                    const SizedBox(height: 14),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: RubberStamp(stamp, tilt: -.045),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A tear-off desk-calendar page: the weekday on a red band over the time.
+class _CalendarPage extends StatelessWidget {
+  const _CalendarPage({
+    required this.weekday,
+    required this.time,
+    required this.meridiem,
+  });
+  final String weekday;
+  final String time;
+  final String meridiem;
+
+  @override
+  Widget build(BuildContext context) => Transform.rotate(
+    angle: -.035,
+    child: Container(
+      width: 70,
+      decoration: const BoxDecoration(color: paper, boxShadow: paperShadow),
+      child: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            color: rust,
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Text(
+              weekday.substring(0, 3).toUpperCase(),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontFamily: typed,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+                color: cream,
+                letterSpacing: 2,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 6, 4, 6),
+            child: Column(
+              children: [
+                FittedBox(
+                  child: Text(
+                    time,
+                    style: const TextStyle(fontFamily: display, fontSize: 21),
+                  ),
+                ),
+                Text(
+                  meridiem,
+                  style: const TextStyle(fontFamily: typed, fontSize: 11),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }

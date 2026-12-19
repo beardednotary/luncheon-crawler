@@ -112,16 +112,64 @@ class StoryDay {
       name = json['name'] as String,
       theme = json['theme'] as String,
       report = DayReport.fromJson(json['report'] as Json),
-      teaser = json['teaser'] == null
+      invitation = json['invitation'] == null
           ? null
-          : Passage.titled(json['teaser'] as Json);
+          : CalendarInvite.fromJson(json['invitation'] as Json),
+      teaser = json['teaser'] as String?;
   final int day;
   final String name;
   final String theme;
   final DayReport report;
 
+  /// Tomorrow's trouble, arriving in the inbox at the end of this day.
+  final CalendarInvite? invitation;
+
   /// Shown when this is the last day written so far.
-  final ({String title, String text})? teaser;
+  final String? teaser;
+}
+
+/// A calendar invitation that previews the next day, filed with a report.
+class CalendarInvite {
+  CalendarInvite.fromJson(Json json)
+    : label = json['label'] as String,
+      title = json['title'] as String,
+      weekday = json['weekday'] as String,
+      time = json['time'] as String,
+      location = json['location'] as String,
+      organizer = json['organizer'] as String,
+      attendance = json['attendance'] as String,
+      agenda = json['agenda'] as String,
+      footnote = json['footnote'] as String?,
+      stamp = json['stamp'] as String? {
+    if (_time.firstMatch(time) == null) {
+      throw FormatException('Invitation time must read like 9:00–9:30 AM.');
+    }
+  }
+  static final _time = RegExp(
+    r'^(\d{1,2}:\d{2})(?: ([AP]M))?–\d{1,2}:\d{2} ([AP]M)$',
+  );
+
+  /// "New calendar invitation", "Updated invitation" and the like.
+  final String label;
+  final String title;
+  final String weekday;
+
+  /// A range such as "12:00–1:00 PM".
+  final String time;
+  final String location;
+  final String organizer;
+  final String attendance;
+  final String agenda;
+  final String? footnote;
+
+  /// An optional stamp across the invitation, such as "Accepted on your behalf".
+  final String? stamp;
+
+  /// The start of [time] and its AM or PM, for the tear-off calendar page.
+  (String, String) get start {
+    final match = _time.firstMatch(time)!;
+    return (match[1]!, match[2] ?? match[3]!);
+  }
 }
 
 class DayReport {
@@ -194,9 +242,6 @@ class Passage {
       text = json['text'] as String;
   final Condition when;
   final String text;
-
-  static ({String title, String text}) titled(Json json) =>
-      (title: json['title'] as String, text: json['text'] as String);
 }
 
 class Modifier {

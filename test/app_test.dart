@@ -71,6 +71,9 @@ void main() {
         findsOneWidget,
       );
 
+      expect(find.text('Quick sync re: your onboarding'), findsOneWidget);
+      expect(find.text('End of the playable week, so far'), findsNothing);
+
       // Tuesday. Judy's Monday trust opens her one locked choice.
       await tapVisible(tester, find.text('Start Tuesday'));
       expect(controller.state!.energy, 10);
@@ -103,10 +106,13 @@ void main() {
       await tapVisible(tester, find.text('Clock out · Read your report'));
       expect(find.text('Two days in.\nStill employed.'), findsOneWidget);
       expect(find.text('Day 2 performance summary'), findsOneWidget);
+      // Wednesday arrives as an invitation, since it isn't written yet.
+      expect(find.text('Mandatory Voluntary Luncheon'), findsOneWidget);
       expect(
-        find.text('Next on the agenda: The Mandatory Voluntary Luncheon.'),
+        find.text('Accepted on your behalf'.toUpperCase()),
         findsOneWidget,
       );
+      expect(find.text('End of the playable week, so far'), findsOneWidget);
       expect(controller.state!.complete, isTrue);
       await tapVisible(tester, find.text('Personnel file'));
       expect(find.text('Your permanent record.'), findsOneWidget);
