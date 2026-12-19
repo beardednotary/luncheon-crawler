@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../game/story.dart';
+import 'stationery.dart';
 import 'theme.dart';
 
 /// Shared vocabulary for documents, badges and filing states. Color always
@@ -8,7 +9,7 @@ import 'theme.dart';
 enum FilingStatus { pending, ready, filed }
 
 extension FilingStatusStyle on FilingStatus {
-  Color get color => this == FilingStatus.pending ? rust : ink;
+  Color get color => this == FilingStatus.pending ? rust : forest;
   IconData get icon => switch (this) {
     FilingStatus.pending => Icons.pending_actions_outlined,
     FilingStatus.ready => Icons.task_alt,
@@ -38,39 +39,54 @@ String employeeClassification(Map<Attribute, int> attributes) {
   };
 }
 
+/// A rubber stamp: double border, typed capitals, ink that never quite
+/// lands evenly, and never perfectly straight.
 class RubberStamp extends StatelessWidget {
   const RubberStamp(
     this.label, {
     super.key,
     this.status = FilingStatus.pending,
+    this.tilt = -.05,
+    this.size = 13,
   });
   final String label;
   final FilingStatus status;
+  final double tilt;
+  final double size;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(3),
-    decoration: BoxDecoration(
-      border: Border.all(color: status.color, width: 1.5),
-    ),
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-      decoration: BoxDecoration(
-        border: Border.all(color: status.color, width: .5),
-      ),
-      child: Text(
-        label.toUpperCase(),
-        textAlign: TextAlign.center,
-        style: TextStyle(
-          color: status.color,
-          fontSize: 11,
-          height: 1.25,
-          fontWeight: FontWeight.w800,
-          letterSpacing: 1.1,
+  Widget build(BuildContext context) {
+    final color = status.color.withValues(alpha: .88);
+    return Transform.rotate(
+      angle: tilt,
+      child: Container(
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          border: Border.all(color: color, width: 2.4),
+          borderRadius: BorderRadius.circular(3),
+        ),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+          decoration: BoxDecoration(
+            border: Border.all(color: color, width: 1),
+            borderRadius: BorderRadius.circular(2),
+          ),
+          child: Text(
+            label.toUpperCase(),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: typed,
+              color: color,
+              fontSize: size,
+              height: 1.2,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.4,
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class BureaucraticStatus extends StatelessWidget {
@@ -88,10 +104,11 @@ class BureaucraticStatus extends StatelessWidget {
         child: Text(
           label,
           style: TextStyle(
+            fontFamily: typed,
             color: status.color,
-            fontSize: 12,
+            fontSize: 13,
             height: 1.35,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w700,
           ),
         ),
       ),
@@ -99,6 +116,7 @@ class BureaucraticStatus extends StatelessWidget {
   );
 }
 
+/// One entry in the personnel file, on an index card.
 class PersonnelRecord extends StatelessWidget {
   const PersonnelRecord({
     super.key,
@@ -107,37 +125,46 @@ class PersonnelRecord extends StatelessWidget {
     required this.child,
     this.status,
     this.padding = 20,
+    this.tilt = 0,
   });
   final String reference;
   final String title;
   final Widget child;
   final Widget? status;
   final double padding;
+  final double tilt;
 
   @override
-  Widget build(BuildContext context) => PaperPanel(
-    padding: padding,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Wrap(
-          spacing: 12,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [Eyebrow(reference), ?status],
-        ),
-        const SizedBox(height: 10),
-        Semantics(
-          header: true,
-          child: Text(title, style: Theme.of(context).textTheme.headlineSmall),
-        ),
-        const SizedBox(height: 14),
-        child,
-      ],
+  Widget build(BuildContext context) => IndexCard(
+    tilt: tilt,
+    child: Padding(
+      padding: EdgeInsets.fromLTRB(padding, padding, padding, padding),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [Eyebrow(reference), ?status],
+          ),
+          const SizedBox(height: 10),
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
+          ),
+          const SizedBox(height: 12),
+          child,
+        ],
+      ),
     ),
   );
 }
 
+/// The laminated ID badge, clipped to a lanyard.
 class EmployeeBadge extends StatelessWidget {
   const EmployeeBadge({
     super.key,
@@ -152,61 +179,107 @@ class EmployeeBadge extends StatelessWidget {
   final String statusLabel;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.all(14),
-    decoration: BoxDecoration(
-      color: sage,
-      border: Border.all(color: rule),
-      borderRadius: BorderRadius.circular(4),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
+  Widget build(BuildContext context) => Column(
+    children: [
+      // The lanyard clip.
+      ExcludeSemantics(
+        child: Container(
+          width: 34,
+          height: 12,
+          decoration: BoxDecoration(
+            color: const Color(0xFF9CA29A),
+            borderRadius: BorderRadius.circular(3),
+            boxShadow: paperShadow,
+          ),
+        ),
+      ),
+      Container(
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: cream,
+          borderRadius: BorderRadius.circular(6),
+          border: Border.all(color: const Color(0x33FFFFFF), width: 3),
+          boxShadow: paperShadow,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            ExcludeSemantics(
-              child: Container(
-                width: 34,
-                height: 42,
-                color: cream,
-                alignment: Alignment.center,
-                child: const Icon(Icons.badge_outlined, size: 24),
+            Container(
+              width: double.infinity,
+              color: forest,
+              padding: const EdgeInsets.fromLTRB(12, 7, 12, 6),
+              child: const Text(
+                'SYNERGENT SOLUTIONS',
+                style: TextStyle(
+                  fontFamily: typed,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 11,
+                  letterSpacing: 1.6,
+                  color: cream,
+                ),
               ),
             ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Eyebrow('Personnel · 001'),
-                  const SizedBox(height: 4),
-                  Text(
-                    name.trim().isEmpty ? 'New employee' : name.trim(),
-                    style: const TextStyle(
-                      fontSize: 17,
-                      height: 1.25,
-                      fontWeight: FontWeight.w600,
+                  ExcludeSemantics(
+                    child: Container(
+                      width: 42,
+                      height: 52,
+                      color: manila,
+                      alignment: Alignment.center,
+                      child: const Icon(Icons.person, size: 34, color: muted),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Eyebrow('Employee no. 001'),
+                        const SizedBox(height: 2),
+                        Text(
+                          name.trim().isEmpty ? 'New employee' : name.trim(),
+                          style: const TextStyle(
+                            fontFamily: display,
+                            fontSize: 20,
+                            height: 1.2,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          classification,
+                          style: const TextStyle(
+                            fontFamily: typed,
+                            fontSize: 13,
+                            height: 1.3,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+              decoration: const BoxDecoration(
+                border: Border(top: BorderSide(color: rule)),
+              ),
+              child: BureaucraticStatus(statusLabel, status: status),
+            ),
           ],
         ),
-        const SizedBox(height: 10),
-        Text(
-          classification,
-          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: 8),
-        BureaucraticStatus(statusLabel, status: status),
-      ],
-    ),
+      ),
+    ],
   );
 }
 
-/// Document routing, not a career XP meter. Each mark reflects a real form state.
+/// A routing slip. Each box is ticked by a real form state, not progress XP.
 class IntakeRouting extends StatelessWidget {
   const IntakeRouting({
     super.key,
@@ -218,7 +291,7 @@ class IntakeRouting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Wrap(
-    spacing: 16,
+    spacing: 18,
     runSpacing: 8,
     children: [
       for (final step in [
@@ -229,32 +302,41 @@ class IntakeRouting extends StatelessWidget {
         Semantics(
           label: '${step.label}, ${step.done ? 'complete' : 'pending'}',
           child: ExcludeSemantics(
-            child: Container(
-              padding: const EdgeInsets.only(bottom: 6),
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(color: step.done ? ink : rule, width: 2),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 18,
+                  height: 18,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: cream,
+                    border: Border.all(color: ink, width: 1.4),
+                  ),
+                  child: step.done
+                      ? const Text(
+                          'X',
+                          style: TextStyle(
+                            fontFamily: typed,
+                            fontWeight: FontWeight.w700,
+                            fontSize: 14,
+                            height: 1,
+                            color: forest,
+                          ),
+                        )
+                      : null,
                 ),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    step.done ? Icons.check : Icons.horizontal_rule,
-                    size: 14,
-                    color: step.done ? ink : muted,
+                const SizedBox(width: 7),
+                Text(
+                  step.label,
+                  style: const TextStyle(
+                    fontFamily: typed,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: ink,
                   ),
-                  const SizedBox(width: 4),
-                  Text(
-                    step.label,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: ink,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

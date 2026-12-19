@@ -5,6 +5,7 @@ import '../game/controller.dart';
 import '../game/story.dart';
 import 'office_scene.dart';
 import 'personnel_components.dart';
+import 'stationery.dart';
 import 'theme.dart';
 
 class CreationScreen extends StatefulWidget {
@@ -58,17 +59,19 @@ class _CreationScreenState extends State<CreationScreen> {
         ),
       ),
       const SizedBox(height: 8),
-      FilledButton(
-        onPressed: ready && widget.controller.canAct ? _submit : null,
-        child: const Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Flexible(
-              child: Text('Report for duty', textAlign: TextAlign.center),
-            ),
-            SizedBox(width: 12),
-            Icon(Icons.arrow_forward, size: 18),
-          ],
+      CardButton(
+        child: FilledButton(
+          onPressed: ready && widget.controller.canAct ? _submit : null,
+          child: const Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Flexible(
+                child: Text('Report for duty', textAlign: TextAlign.center),
+              ),
+              SizedBox(width: 12),
+              Icon(Icons.arrow_forward, size: 18),
+            ],
+          ),
         ),
       ),
       if (!compact) ...[
@@ -128,15 +131,16 @@ class _CreationScreenState extends State<CreationScreen> {
               header: true,
               child: const Text(
                 'Aptitude allocation',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
+                style: TextStyle(fontFamily: display, fontSize: 19),
               ),
             ),
             Text(
               '${4 - remaining} of 4 assigned',
               style: const TextStyle(
+                fontFamily: typed,
                 color: rust,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
               ),
             ),
           ],
@@ -144,7 +148,7 @@ class _CreationScreenState extends State<CreationScreen> {
         const SizedBox(height: 4),
         const Text(
           'Each skill starts at 2. Add 4 points; maximum 4 per skill.',
-          style: TextStyle(fontSize: 12, height: 1.4, color: muted),
+          style: TextStyle(fontFamily: typed, fontSize: 13, height: 1.4),
         ),
         const SizedBox(height: 8),
         for (final attribute in Attribute.values) ...[
@@ -158,13 +162,8 @@ class _CreationScreenState extends State<CreationScreen> {
           if (attribute != Attribute.grit) const Divider(height: 1),
         ],
         const SizedBox(height: 14),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.all(12),
-          decoration: const BoxDecoration(
-            color: sage,
-            border: Border(left: BorderSide(color: ink, width: 3)),
-          ),
+        StickyNote(
+          tilt: -.01,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -175,16 +174,21 @@ class _CreationScreenState extends State<CreationScreen> {
                 child: Text(
                   employeeClassification(attributes),
                   style: const TextStyle(
-                    fontSize: 16,
+                    fontFamily: display,
+                    fontSize: 20,
                     height: 1.3,
-                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),
               const SizedBox(height: 4),
               const Text(
                 'Based on your strongest skills. HR reserves the right to be impressed.',
-                style: TextStyle(fontSize: 12, height: 1.4, color: muted),
+                style: TextStyle(
+                  fontFamily: prose,
+                  fontStyle: FontStyle.italic,
+                  fontSize: 13,
+                  height: 1.5,
+                ),
               ),
             ],
           ),
@@ -219,9 +223,12 @@ class _CreationScreenState extends State<CreationScreen> {
         ),
       ),
       const SizedBox(width: 12),
-      SizedBox(
-        width: 68,
-        height: 90,
+      Container(
+        width: 76,
+        height: 98,
+        padding: const EdgeInsets.all(4),
+        transform: Matrix4.rotationZ(.04),
+        decoration: const BoxDecoration(color: cream, boxShadow: paperShadow),
         child: EmployeePortrait(
           npc: 'marlene',
           expression: ready
@@ -256,12 +263,21 @@ class _CreationScreenState extends State<CreationScreen> {
         style: TextStyle(fontSize: 15, height: 1.6, color: muted),
       ),
       const SizedBox(height: 22),
-      OfficeScene(
-        npc: 'marlene',
-        sign: 'YOUR POTENTIAL.\nOUR PAPERWORK.',
-        expression: ready
-            ? EmployeeExpression.amused
-            : EmployeeExpression.neutral,
+      Taped(
+        tilt: -.008,
+        child: DecoratedBox(
+          decoration: const BoxDecoration(color: cream, boxShadow: paperShadow),
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: OfficeScene(
+              npc: 'marlene',
+              sign: 'YOUR POTENTIAL.\nOUR PAPERWORK.',
+              expression: ready
+                  ? EmployeeExpression.amused
+                  : EmployeeExpression.neutral,
+            ),
+          ),
+        ),
       ),
       const SizedBox(height: 20),
       EmployeeBadge(
@@ -348,8 +364,10 @@ class _CreationScreenState extends State<CreationScreen> {
             Container(
               width: double.infinity,
               decoration: const BoxDecoration(
-                color: cream,
-                border: Border(top: BorderSide(color: rule)),
+                color: paper,
+                boxShadow: [
+                  BoxShadow(color: Color(0x4D1B140C), offset: Offset(0, -2)),
+                ],
               ),
               child: SafeArea(
                 top: false,
@@ -397,7 +415,8 @@ class AttributeAllocationRow extends StatelessWidget {
               Text(
                 attribute.label,
                 style: const TextStyle(
-                  fontSize: 14,
+                  fontFamily: typed,
+                  fontSize: 15,
                   height: 1.3,
                   fontWeight: FontWeight.w700,
                 ),
@@ -405,7 +424,13 @@ class AttributeAllocationRow extends StatelessWidget {
               const SizedBox(height: 3),
               Text(
                 attribute.description,
-                style: const TextStyle(fontSize: 12, height: 1.3, color: muted),
+                style: const TextStyle(
+                  fontFamily: prose,
+                  fontStyle: FontStyle.italic,
+                  fontSize: 13,
+                  height: 1.35,
+                  color: muted,
+                ),
               ),
             ],
           ),
@@ -432,14 +457,14 @@ class AttributeAllocationRow extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 36),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: sage,
-                border: Border.all(color: value > 2 ? ink : rule, width: 1.5),
-                borderRadius: BorderRadius.circular(3),
+                color: value > 2 ? manila : cream,
+                border: Border.all(color: value > 2 ? ink : muted, width: 1.5),
               ),
               child: Text(
                 '$value',
-                style: TextStyle(
-                  fontSize: 18,
+                style: const TextStyle(
+                  fontFamily: typed,
+                  fontSize: 19,
                   height: 1.6,
                   fontWeight: FontWeight.w700,
                   color: ink,
@@ -456,7 +481,7 @@ class AttributeAllocationRow extends StatelessWidget {
       ],
     );
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 7),
+      padding: const EdgeInsets.symmetric(vertical: 5),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final stacked =

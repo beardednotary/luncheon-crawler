@@ -1,25 +1,57 @@
-# Personnel interface
+# Personnel interface: desk stationery
 
-The interface is a fictional HR document system. Game mechanics appear through
-employee aptitude, classifications, and the consequences recorded in a personnel
-file. Use existing cream, sage, forest green, and rust tokens from `theme.dart`.
-Keep flat illustration, fine rules, restrained typography and document language.
+The interface is the player's desk. Everything on screen is an office supply
+cut from the same paper as the scenes: a kraft-card desk, typed memos, ruled
+index cards for choices, sticky notes, Dymo label tape, a crooked rubber stamp,
+a laminated badge and a manila personnel folder. Game mechanics appear through
+employee aptitude, classifications, and the consequences recorded in that file.
+
+Avoid the generic web-app look: no pale tinted panels with small uppercase
+labels, no pill chips, no soft blurred shadows, no rounded cards. If a piece
+of UI can't be named as a real thing on a desk, rethink it.
+
+## Material and type
+
+- **Colour** (`theme.dart`): kraft desk, paper and cream sheets, manila folders,
+  sticky yellow, index-card red and blue rules; forest green for the company
+  and primary actions, rust for stamps, labels and requirements, mustard for
+  the ruler. `sage` survives only as an alias of manila for older call sites.
+- **Shadow**: one hard, unblurred shadow down and to the right (`paperShadow`),
+  the same light as the scene art. Paper resting on the desk gets it; text
+  never does.
+- **Tilt**: pieces sit a fraction of a degree off square (`handTilt`), chosen
+  deterministically so a card doesn't twitch between rebuilds. Keep it under
+  about 1°: crooked, not seasick. Stamps may go to about 3°.
+- **Type**: Young Serif for titles and choices (the display face); Libre
+  Baskerville for prose; Courier Prime for anything typed, such as labels,
+  memo headers, ledgers and stats. Labels are typed in ordinary case. Only
+  Dymo tape and stamps are capitals. Fonts are OFL and bundled under
+  `assets/fonts/`, so the web build never falls back to a system face.
 
 ## Shared components
 
 | Component | Use |
 | --- | --- |
+| `DeskSurface` | The kraft desk behind every screen |
+| `PaperPanel` | A sheet of paper with the hard shadow and optional tilt |
+| `IndexCard` | A ruled card; a choice presses flat into the desk when tapped. Unavailable cards are blank grey stock |
+| `StickyNote` | Asides, variant passages, the supervisor's note and the staff notice |
+| `MemoHeader` | FROM / TO / RE heading for dialogue |
+| `LabelTape` | Encounter counters and section prompts |
+| `Tape`, `Taped` | Masking tape holding the scene photo to the desk |
+| `PunchCard`, `RulerMeter` | Energy (punched squares) and reputation (a ruler with a pointer) |
+| `LeaderRow` | Dot-leader ledger lines for stats and relationships |
 | `RubberStamp` | A short document disposition, in a double-rule rectangular frame |
 | `BureaucraticStatus` | An icon and written filing status; never color alone |
-| `PersonnelRecord` | Reference line, title, optional status, and record contents |
-| `EmployeeBadge` | Employee number, name, classification and current standing |
-| `IntakeRouting` | Identity, aptitude and clearance checks derived from actual form completion |
+| `PersonnelRecord` | An index card with reference line, title, optional status and contents |
+| `EmployeeBadge` | A laminated ID on a clip: employee number, name, classification and standing |
+| `IntakeRouting` | Typed checkboxes for identity, aptitude and clearance, derived from actual form completion |
 | `AttributeAllocationRow` | Attribute icon, label, explanation, value and 48-pixel allocation controls |
 
 Use `FilingStatus.pending`, `.ready`, and `.filed` consistently. A completed form
 is **ready for filing**; it is not filed until saved. Record entries and employee
 badges reuse the same components as onboarding. Avoid XP bars, achievement
-confetti, coins, fantasy motifs, gradients, blur or ornamental shadows.
+confetti, coins, fantasy motifs, gradients, blur or soft shadows.
 
 ## Onboarding layout
 
@@ -53,8 +85,12 @@ classes or save fields.
   Heading semantics distinguish form sections; decorative icons are excluded.
 - Use written status labels beside icons, and keep normal keyboard focus and
   button activation behavior. Name-field borders use the muted text color.
-- Existing text colors on cream, paper and sage meet 4.5:1 contrast. The tightest
-  pair is muted on sage at approximately 4.53:1; do not reduce its opacity.
+- Text colours on paper, cream, manila, sticky yellow and disabled card stock
+  meet 4.5:1 contrast. The tightest pairs are muted on manila (about 4.9:1)
+  and muted on disabled stock; do not lighten `muted` or the disabled fill.
+- Tilt, tape and shadow are decoration. Semantics, focus order and hit areas
+  follow the untilted layout, and the index-card press animation is skipped
+  under reduced motion.
 
 ## Scene art: cut paper
 
@@ -62,13 +98,19 @@ Office scenes use the cut-paper style from PonyUp's trail scene
 (`lib/ui/office_scene.dart`). Every piece is a flat fill with a slightly
 hand-cut edge and one hard shadow below and to the right â€” one light source,
 no blur. Card pieces (desks, plates, the cabinet) show a pale corrugated edge
-up and to the left. This hard cast shadow is the only shadow allowed, and only
-in scene art; documents and controls stay flat.
+up and to the left. The interface shares this one light: its paper casts the
+same hard shadow (`paperShadow`), and nothing anywhere uses a blurred one.
 
 Each scene has three layers, so commissioned art can replace any one: the
 room (`_RoomPainter`), the coworker (`_PuppetPainter`), and the desk and props
 in front of them (`_DeskPainter`). Coworkers are jointed puppets: torso, head
 and two-piece arms held with brass split pins. Shapes are cut once and cached.
+
+Coworkers change clothes every day. `outfit(npc, day)` picks a shirt from a
+five-colour working week per person (`_wardrobe`), with sleeves shaded from
+it, and the week repeats from day six. Keep each week's colours distinct from
+one another and from the room behind that coworker; `test/outfit_test.dart`
+checks that nobody repeats within a week.
 
 ## Character expressions and motion
 

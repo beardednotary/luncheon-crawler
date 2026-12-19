@@ -5,6 +5,7 @@ import 'game/controller.dart';
 import 'game/story.dart';
 import 'ui/creation_screen.dart';
 import 'ui/play_screen.dart';
+import 'ui/stationery.dart';
 import 'ui/theme.dart';
 
 class LuncheonApp extends StatelessWidget {
@@ -89,22 +90,24 @@ class _GameShellState extends State<GameShell> {
       final wide = MediaQuery.sizeOf(context).width >= 850;
       final hasGame = state != null && controller.loadError == null;
       return Scaffold(
+        // The desk blotter along the top of the desk.
         appBar: AppBar(
-          backgroundColor: paper,
+          backgroundColor: forest,
+          foregroundColor: cream,
           surfaceTintColor: Colors.transparent,
-          toolbarHeight: 78,
+          toolbarHeight: 74,
           title: const Row(
             children: [
-              Icon(Icons.lunch_dining_outlined, size: 28),
+              Icon(Icons.lunch_dining_outlined, size: 28, color: mustard),
               SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'LUNCHEON\nCRAWLER',
+                  'Luncheon Crawler',
                   style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w900,
-                    letterSpacing: 2,
-                    height: 1.15,
+                    fontFamily: display,
+                    fontSize: 24,
+                    height: 1.1,
+                    color: cream,
                   ),
                 ),
               ),
@@ -114,7 +117,15 @@ class _GameShellState extends State<GameShell> {
             if (wide)
               const Padding(
                 padding: EdgeInsets.only(right: 20),
-                child: Eyebrow('An ordinary day. An unreasonable quest.'),
+                child: Text(
+                  'An ordinary day. An unreasonable quest.',
+                  style: TextStyle(
+                    fontFamily: prose,
+                    fontStyle: FontStyle.italic,
+                    fontSize: 14,
+                    color: manila,
+                  ),
+                ),
               ),
             PopupMenuButton<String>(
               tooltip: 'Employee menu',
@@ -148,209 +159,223 @@ class _GameShellState extends State<GameShell> {
             ),
             const SizedBox(width: 12),
           ],
-          bottom: const PreferredSize(
-            preferredSize: Size.fromHeight(1),
-            child: Divider(height: 1),
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(5),
+            child: Container(height: 5, color: const Color(0xFF2E4639)),
           ),
         ),
-        body: controller.loading
-            ? const Center(child: CircularProgressIndicator())
-            : controller.loadError != null
-            ? Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 480),
-                    child: PaperPanel(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Icon(
-                            Icons.folder_off_outlined,
-                            size: 40,
-                            color: rust,
-                          ),
-                          const SizedBox(height: 16),
-                          Text(controller.loadError!),
-                          const SizedBox(height: 20),
-                          FilledButton(
-                            onPressed: controller.busy ? null : controller.load,
-                            child: const Text('Retry opening file'),
-                          ),
-                          TextButton(
-                            onPressed: controller.busy ? null : _restart,
-                            child: const Text('Start over'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              )
-            : Column(
-                children: [
-                  if (controller.saveError != null)
-                    Material(
-                      color: const Color(0xFFF2DDC9),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
-                        child: Row(
+        body: DeskSurface(
+          child: controller.loading
+              ? const Center(child: CircularProgressIndicator())
+              : controller.loadError != null
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 480),
+                      child: PaperPanel(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            Expanded(
-                              child: Semantics(
-                                liveRegion: true,
-                                child: Text(
-                                  controller.saveError!,
-                                  style: const TextStyle(fontSize: 12),
-                                ),
-                              ),
+                            const Icon(
+                              Icons.folder_off_outlined,
+                              size: 40,
+                              color: rust,
                             ),
-                            TextButton(
+                            const SizedBox(height: 16),
+                            Text(controller.loadError!),
+                            const SizedBox(height: 20),
+                            FilledButton(
                               onPressed: controller.busy
                                   ? null
-                                  : controller.retrySave,
-                              child: const Text('Retry save'),
+                                  : controller.load,
+                              child: const Text('Retry opening file'),
+                            ),
+                            TextButton(
+                              onPressed: controller.busy ? null : _restart,
+                              child: const Text('Start over'),
                             ),
                           ],
                         ),
                       ),
                     ),
-                  if (hasGame && !wide)
-                    Container(
-                      color: cream,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 10,
-                      ),
-                      width: double.infinity,
-                      child: Wrap(
-                        spacing: 14,
-                        runSpacing: 6,
-                        children: [
-                          Text(
-                            state.name,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 12,
-                            ),
-                          ),
-                          Text(
-                            'Energy ${state.energy}/10',
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                          Text(
-                            'Rep ${state.reputation}/100',
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                        ],
-                      ),
-                    ),
-                  Expanded(
-                    child: state == null
-                        ? CreationScreen(controller: controller)
-                        : SingleChildScrollView(
-                            key: ValueKey(
-                              '${state.encounterId}-${state.awaitingContinue}-$personnel',
-                            ),
-                            padding: EdgeInsets.symmetric(
-                              horizontal: wide ? 40 : 20,
-                              vertical: wide ? 44 : 28,
-                            ),
-                            child: Center(
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  maxWidth: 1080,
+                  ),
+                )
+              : Column(
+                  children: [
+                    if (controller.saveError != null)
+                      Material(
+                        color: const Color(0xFFF2DDC9),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Semantics(
+                                  liveRegion: true,
+                                  child: Text(
+                                    controller.saveError!,
+                                    style: const TextStyle(fontSize: 12),
+                                  ),
                                 ),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    if (wide) ...[
-                                      SizedBox(
-                                        width: 258,
-                                        child: Column(
-                                          children: [
-                                            _Navigation(
-                                              personnel: personnel,
-                                              onChanged: (value) => setState(
-                                                () => personnel = value,
+                              ),
+                              TextButton(
+                                onPressed: controller.busy
+                                    ? null
+                                    : controller.retrySave,
+                                child: const Text('Retry save'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    if (hasGame && !wide)
+                      // A strip of receipt paper: who you are and what's left.
+                      Container(
+                        decoration: const BoxDecoration(
+                          color: paper,
+                          boxShadow: paperShadow,
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 9,
+                        ),
+                        width: double.infinity,
+                        child: DefaultTextStyle.merge(
+                          style: const TextStyle(
+                            fontFamily: typed,
+                            fontSize: 13.5,
+                            color: ink,
+                          ),
+                          child: Wrap(
+                            spacing: 16,
+                            runSpacing: 6,
+                            children: [
+                              Text(
+                                state.name,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text('Energy ${state.energy}/10'),
+                              Text('Rep ${state.reputation}/100'),
+                            ],
+                          ),
+                        ),
+                      ),
+                    Expanded(
+                      child: state == null
+                          ? CreationScreen(controller: controller)
+                          : SingleChildScrollView(
+                              key: ValueKey(
+                                '${state.encounterId}-${state.awaitingContinue}-$personnel',
+                              ),
+                              padding: EdgeInsets.symmetric(
+                                horizontal: wide ? 40 : 20,
+                                vertical: wide ? 44 : 28,
+                              ),
+                              child: Center(
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    maxWidth: 1080,
+                                  ),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      if (wide) ...[
+                                        SizedBox(
+                                          width: 258,
+                                          child: Column(
+                                            children: [
+                                              _Navigation(
+                                                personnel: personnel,
+                                                onChanged: (value) => setState(
+                                                  () => personnel = value,
+                                                ),
                                               ),
-                                            ),
-                                            const SizedBox(height: 20),
-                                            EmployeeCard(state: state),
-                                            const SizedBox(height: 20),
-                                            const PaperPanel(
-                                              padding: 18,
-                                              color: sage,
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Eyebrow(
-                                                    'Notice to all staff',
-                                                  ),
-                                                  SizedBox(height: 12),
-                                                  Text(
-                                                    '“We optimize the way you optimize.”',
-                                                    style: TextStyle(
-                                                      fontFamily: 'Georgia',
-                                                      fontSize: 18,
-                                                      height: 1.4,
+                                              const SizedBox(height: 20),
+                                              EmployeeCard(state: state),
+                                              const SizedBox(height: 20),
+                                              const StickyNote(
+                                                tilt: .02,
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Eyebrow(
+                                                      'Notice to all staff',
+                                                      color: ink,
                                                     ),
-                                                  ),
-                                                  SizedBox(height: 8),
-                                                  Text(
-                                                    'Please do not ask what this means.',
-                                                    style: TextStyle(
-                                                      fontSize: 11,
-                                                      color: muted,
+                                                    SizedBox(height: 10),
+                                                    Text(
+                                                      '“We optimize the way you optimize.”',
+                                                      style: TextStyle(
+                                                        fontFamily: display,
+                                                        fontSize: 18,
+                                                        height: 1.35,
+                                                      ),
                                                     ),
-                                                  ),
-                                                ],
+                                                    SizedBox(height: 8),
+                                                    Text(
+                                                      'Please do not ask what this means.',
+                                                      style: TextStyle(
+                                                        fontFamily: typed,
+                                                        fontSize: 12.5,
+                                                        color: muted,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
-                                            ),
-                                          ],
+                                            ],
+                                          ),
                                         ),
+                                        const SizedBox(width: 44),
+                                      ],
+                                      Expanded(
+                                        child: personnel
+                                            ? PersonnelScreen(
+                                                state: state,
+                                                story: controller.engine.story,
+                                              )
+                                            : PlayScreen(
+                                                controller: controller,
+                                              ),
                                       ),
-                                      const SizedBox(width: 44),
                                     ],
-                                    Expanded(
-                                      child: personnel
-                                          ? PersonnelScreen(
-                                              state: state,
-                                              story: controller.engine.story,
-                                            )
-                                          : PlayScreen(controller: controller),
-                                    ),
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                  ),
-                  if (hasGame)
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 9),
-                      decoration: const BoxDecoration(
-                        border: Border(top: BorderSide(color: rule)),
-                      ),
-                      child: Text(
-                        controller.busy
-                            ? 'Filing your paperwork…'
-                            : controller.saveError != null
-                            ? 'Not saved · Retry above'
-                            : 'Filed on this device · Your lunch break, your pace',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 10, color: muted),
-                      ),
                     ),
-                ],
-              ),
+                    if (hasGame)
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(vertical: 9),
+                        decoration: const BoxDecoration(
+                          border: Border(top: BorderSide(color: kraftDeep)),
+                        ),
+                        child: Text(
+                          controller.busy
+                              ? 'Filing your paperwork…'
+                              : controller.saveError != null
+                              ? 'Not saved · Retry above'
+                              : 'Filed on this device · Your lunch break, your pace',
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            fontFamily: typed,
+                            fontSize: 12,
+                            color: ink,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+        ),
         bottomNavigationBar: hasGame && !wide
             ? NavigationBar(
                 selectedIndex: personnel ? 1 : 0,
-                backgroundColor: cream,
-                indicatorColor: sage,
                 onDestinationSelected: (index) =>
                     setState(() => personnel = index == 1),
                 destinations: const [
@@ -370,37 +395,58 @@ class _GameShellState extends State<GameShell> {
   );
 }
 
+/// Two folder tabs: the current assignment, and your file.
 class _Navigation extends StatelessWidget {
   const _Navigation({required this.personnel, required this.onChanged});
   final bool personnel;
   final ValueChanged<bool> onChanged;
   @override
   Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       for (final item in [false, true])
         Padding(
-          padding: const EdgeInsets.only(bottom: 6),
+          padding: EdgeInsets.only(
+            bottom: 8,
+            right: personnel == item ? 0 : 18,
+          ),
           child: Material(
-            color: personnel == item ? ink : Colors.transparent,
-            borderRadius: BorderRadius.circular(6),
-            child: ListTile(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(6),
-              ),
-              leading: Icon(
-                item ? Icons.folder_outlined : Icons.work_outline,
-                color: personnel == item ? cream : muted,
-                size: 20,
-              ),
-              title: Text(
-                item ? 'Personnel file' : 'Current assignment',
-                style: TextStyle(
-                  fontSize: 13,
-                  color: personnel == item ? cream : ink,
+            color: personnel == item ? manila : const Color(0xFFD9C08A),
+            shape: const BeveledRectangleBorder(
+              borderRadius: BorderRadius.only(topRight: Radius.circular(12)),
+            ),
+            elevation: 0,
+            child: InkWell(
+              onTap: () => onChanged(item),
+              child: Semantics(
+                selected: personnel == item,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 12, 18, 12),
+                  child: Row(
+                    children: [
+                      Icon(
+                        item ? Icons.folder_outlined : Icons.work_outline,
+                        color: ink,
+                        size: 20,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          item ? 'Personnel file' : 'Current assignment',
+                          style: TextStyle(
+                            fontFamily: typed,
+                            fontSize: 15,
+                            fontWeight: personnel == item
+                                ? FontWeight.w700
+                                : FontWeight.w400,
+                            color: ink,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-              selected: personnel == item,
-              onTap: () => onChanged(item),
             ),
           ),
         ),

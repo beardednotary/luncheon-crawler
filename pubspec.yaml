@@ -22,3 +22,21 @@ flutter:
   uses-material-design: true
   assets:
     - assets/story/week_one.json
+
+  # Open Font License; licences beside each file in assets/fonts.
+  fonts:
+    - family: YoungSerif
+      fonts:
+        - asset: assets/fonts/YoungSerif-Regular.ttf
+    - family: LibreBaskerville
+      fonts:
+        - asset: assets/fonts/LibreBaskerville.ttf
+        - asset: assets/fonts/LibreBaskerville-Italic.ttf
+          style: italic
+    - family: CourierPrime
+      fonts:
+        - asset: assets/fonts/CourierPrime-Regular.ttf
+        - asset: assets/fonts/CourierPrime-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/CourierPrime-Italic.ttf
+          style: italic

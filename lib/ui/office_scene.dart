@@ -29,11 +29,15 @@ class OfficeScene extends StatelessWidget {
     required this.sign,
     this.reaction,
     this.expression,
+    this.day = 1,
   });
   final String npc;
   final String sign;
   final bool? reaction;
   final EmployeeExpression? expression;
+
+  /// The story day, which decides what everyone is wearing.
+  final int day;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -54,6 +58,7 @@ class OfficeScene extends StatelessWidget {
             _CutoutStage(
               npc: npc,
               sign: sign,
+              day: day,
               expression:
                   expression ??
                   (reaction == true
@@ -61,20 +66,6 @@ class OfficeScene extends StatelessWidget {
                       : reaction == false
                       ? EmployeeExpression.skeptical
                       : EmployeeExpression.neutral),
-            ),
-            Positioned(
-              left: 14,
-              bottom: 12,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                decoration: const BoxDecoration(
-                  color: cream,
-                  boxShadow: [
-                    BoxShadow(color: _shadow, offset: Offset(1.2, 2.6)),
-                  ],
-                ),
-                child: const Eyebrow('Synergent Solutions', color: ink),
-              ),
             ),
           ],
         ),
@@ -89,9 +80,11 @@ class EmployeePortrait extends StatelessWidget {
     super.key,
     required this.npc,
     this.expression = EmployeeExpression.neutral,
+    this.day = 1,
   });
   final String npc;
   final EmployeeExpression expression;
+  final int day;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -109,6 +102,7 @@ class EmployeePortrait extends StatelessWidget {
         child: _CutoutStage(
           npc: npc,
           expression: expression,
+          day: day,
           portraitOnly: true,
         ),
       ),
@@ -143,10 +137,12 @@ class _CutoutStage extends StatefulWidget {
     required this.expression,
     this.sign = '',
     this.portraitOnly = false,
+    this.day = 1,
   });
 
   final String npc;
   final String sign;
+  final int day;
   final EmployeeExpression expression;
   final bool portraitOnly;
 
@@ -217,6 +213,7 @@ class _CutoutStageState extends State<_CutoutStage>
               _clock,
               w.npc,
               w.expression,
+              day: w.day,
               portraitOnly: w.portraitOnly,
             ),
           ),
@@ -242,6 +239,40 @@ const _mustard = Color(0xFFE4BC55);
 const _charcoal = Color(0xFF34443D);
 const _charcoalEdge = Color(0xFF5E7068);
 const _mouth = Color(0xFF5B2B22);
+
+/// What [npc] wears on story [day]: one colour per weekday, cycling.
+Color outfit(String npc, int day) {
+  final week = _wardrobe[npc] ?? _wardrobe['gary']!;
+  return week[(day - 1) % week.length];
+}
+
+/// Monday to Friday, per coworker.
+const _wardrobe = {
+  // Cardigans: forest, plum, mustard, teal, brick.
+  'marlene': [
+    Color(0xFF4E6A55),
+    Color(0xFF6E4A66),
+    Color(0xFFC0913A),
+    Color(0xFF3E6F75),
+    Color(0xFFA4553A),
+  ],
+  // Polos: grey-green, faded blue, maroon, olive, navy.
+  'gary': [
+    Color(0xFF667A73),
+    Color(0xFF5E7FA0),
+    Color(0xFF7D4646),
+    Color(0xFF77753F),
+    Color(0xFF3D4D66),
+  ],
+  // Cardigans: rust, lavender, forest, teal, cranberry.
+  'judy': [
+    Color(0xFFB06C4C),
+    Color(0xFF8A7BA8),
+    Color(0xFF5A7A5E),
+    Color(0xFF3F7A80),
+    Color(0xFF9E4153),
+  ],
+};
 
 // ---------------------------------------------------------------- shapes
 
@@ -965,11 +996,13 @@ class _PuppetPainter extends _Cutout {
     this.npc,
     this.expression, {
     this.portraitOnly = false,
+    this.day = 1,
   });
 
   final String npc;
   final EmployeeExpression expression;
   final bool portraitOnly;
+  final int day;
 
   late final TextPainter _no = label('NO.', size: 9, spacing: .4);
 
@@ -986,11 +1019,11 @@ class _PuppetPainter extends _Cutout {
     _ => const Color(0xFF5B4A3A),
   };
   Color get brow => npc == 'judy' ? const Color(0xFF8F8A7D) : hair;
-  Color get shirt => switch (npc) {
-    'marlene' => const Color(0xFF4E6A55),
-    'judy' => const Color(0xFFB06C4C),
-    _ => const Color(0xFF667A73),
-  };
+
+  /// Nobody wears the same thing two days running. One colour per weekday,
+  /// cycling after Friday; each set suits its wearer and reads against
+  /// their wall.
+  Color get shirt => outfit(npc, day);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1472,5 +1505,6 @@ class _PuppetPainter extends _Cutout {
   bool shouldRepaint(_PuppetPainter old) =>
       old.npc != npc ||
       old.expression != expression ||
-      old.portraitOnly != portraitOnly;
+      old.portraitOnly != portraitOnly ||
+      old.day != day;
 }

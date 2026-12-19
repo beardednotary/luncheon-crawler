@@ -74,7 +74,7 @@ void main() {
       // Tuesday. Judy's Monday trust opens her one locked choice.
       await tapVisible(tester, find.text('Start Tuesday'));
       expect(controller.state!.energy, 10);
-      expect(find.text('TUESDAY · OTHER DUTIES AS ASSIGNED'), findsOneWidget);
+      expect(find.text('Tuesday · Other duties as assigned'), findsOneWidget);
       expect(find.text('ENCOUNTER 01 / 04'), findsOneWidget);
       await tapVisible(
         tester,
