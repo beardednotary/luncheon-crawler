@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "id": "monday_v1",
+  "start": "mon_01",
+  "encounters": [
+    {
+      "id": "mon_01", "day": 1, "time": "9:02 AM", "title": "The Keeper of Credentials",
+      "npc": "marlene", "role": "Reception · Keeper of the visitor lanyards", "scene": "reception",
+      "quest": "Obtain your employee badge.", "sign": "EMPLOYEES MUST BE ACCOMPANIED BY EMPLOYEES",
+      "paragraphs": [
+        "The lobby smells like burnt coffee and freshly laminated disappointment. Somewhere, a printer is losing an argument.",
+        "Behind the reception desk sits a woman whose nameplate reads MARLENE. Beneath it, a smaller plaque reads: I JUST WORK HERE.",
+        "You explain that today is your first day. She gives you the look of someone who has survived several thousand of them."
+      ],
+      "dialogue": "“Wonderful. Employee ID?”\n\nYou explain that you haven't received one.\n\n“Well, I can't issue a badge without an employee ID.”\n\nHow do you get an employee ID?\n\n“You need a badge to access Human Resources.”",
+      "closing": "She smiles. The conversation appears to be over.",
+      "choices": [
+        {
+          "id": "temporary_badge", "text": "Ask about a temporary visitor badge.", "hint": "There has to be a loophole in the lanyard economy.",
+          "resolution": "stat_gate", "attribute": "wits", "threshold": 3,
+          "success": {"title": "Consultant. Technically.", "text": "Marlene opens a drawer that was apparently available this entire time. She hands you a badge labeled CONSULTANT. You are now technically more important than your supervisor.\n\n“Don't get comfortable,” she says. The badge expires at lunch.", "next": "mon_02", "effects": {"energy": -1, "flags": ["temp_badge"]}, "record": "Temporary Authority", "note": "Obtained a consultant badge without demonstrating a single consultable skill."},
+          "failure": {"title": "Employee retrieval service", "text": "“Visitors need a host.” You ask who your host is. “Someone with a badge.”\n\nTwenty-three minutes later, a manager finds you in the lobby. Your first official achievement is being retrieved.", "next": "mon_02", "effects": {"energy": -2, "flags": ["escorted"]}, "record": "Collected from Reception", "note": "Was located and delivered to the correct department. Like a parcel."}
+        },
+        {
+          "id": "compliment_procedure", "text": "Admire her impressive command of procedure.", "hint": "A little professional appreciation. Applied strategically.",
+          "resolution": "stat_gate", "attribute": "charm", "threshold": 3,
+          "success": {"title": "An undocumented exception", "text": "Marlene lowers her glasses. “At least somebody appreciates standards.”\n\nShe makes you a badge, then slides it under the desk divider as though she's moving contraband. “This never happened.”\n\nYou have been employed for four minutes and already have a secret.", "next": "mon_02", "effects": {"trust": {"marlene": 1}, "flags": ["marlene_favor"]}, "record": "Exception to the Rule", "note": "Established diplomatic relations with Reception. Officially, nothing happened."},
+          "failure": {"title": "Compliment under review", "text": "“Flattery isn't a form of identification.” Marlene writes something on a sticky note and attaches it to another sticky note.\n\nEventually, a manager escorts you upstairs. Your enthusiasm has been forwarded to the relevant department.", "next": "mon_02", "effects": {"energy": -2, "flags": ["escorted"]}, "record": "Unverified Enthusiasm", "note": "Submitted a compliment without the appropriate supporting documents."}
+        },
+        {
+          "id": "wait_patiently", "text": "Sit down. Become someone else's problem.", "hint": "Guaranteed entry. Eventually. Costs 2 Energy.",
+          "resolution": "automatic", "attribute": "grit",
+          "success": {"title": "Successfully retrieved", "text": "You sit beneath a poster reading TAKE OWNERSHIP. You take ownership of a chair.\n\nTwenty-three minutes later, a manager appears. “There you are!”\n\nYou have been in the same place the entire time. This is apparently excellent news.", "next": "mon_02", "effects": {"energy": -2, "flags": ["escorted"]}, "record": "Strategic Sitting", "note": "Let a broken process become a management problem."}
+        }
+      ]
+    },
+    {
+      "id": "mon_02", "day": 1, "time": "9:17 AM", "title": "The Ticketmaster",
+      "npc": "gary", "role": "IT Support · Has already tried turning it off", "scene": "it",
+      "quest": "Get a working computer. To request a working computer.", "sign": "HAVE YOU TRIED LOWERING YOUR EXPECTATIONS?",
+      "paragraphs": [
+        "Gary's cubicle is illuminated by three monitors, none of which appear to be doing anything useful. His mug says NO. It may be a mission statement.",
+        "He examines your onboarding paperwork with the weary concentration of a man identifying a new species of problem."
+      ],
+      "dialogue": "“Can't activate your computer. Your account doesn't exist.”\n\nYou explain that your account is supposed to be created today.\n\n“Correct. Through the employee portal.”\n\nYou stare at him.\n\n“Which you access from your computer,” he adds helpfully.",
+      "closing": "His cursor hovers over RESOLVED. You haven't asked a question yet.",
+      "variants": [
+        {"when": {"flag": "temp_badge"}, "text": "Gary spots your CONSULTANT badge. “Oh. They pay you to tell us this doesn't work?” For a moment, you have his attention."},
+        {"when": {"flag": "marlene_favor"}, "text": "Marlene has called ahead. “She doesn't do that for people,” Gary says. You decide not to explain."},
+        {"when": {"flag": "escorted"}, "text": "Your escort leaves you with Gary like an unattended suitcase. “This one's new,” they say. Gary had gathered that."}
+      ],
+      "choices": [
+        {
+          "id": "circular_dependency", "text": "Explain the circular dependency.", "hint": "The computer needs an account. The account needs a computer.",
+          "resolution": "dice", "attribute": "wits", "threshold": 12,
+          "modifiers": [{"when": {"flag": "temp_badge"}, "amount": 2, "reason": "Consultant badge: presumed expertise"}],
+          "success": {"title": "A ticket to nowhere, resolved", "text": "Gary looks between you and the screen. “Technically, that's a known issue.”\n\nHe types six characters. Your account appears.\n\n“Don't tell anyone I can do that.” The company now contains two systems: the official one and Gary.", "next": "mon_03", "effects": {"reputation": 2, "flags": ["computer_active", "spotted_dependency"]}, "record": "Circular Reasoning", "note": "Resolved an impossible IT dependency by explaining that it was impossible."},
+          "failure": {"title": "A workaround with wheels", "text": "“It's not circular. It's sequential.” Gary closes the ticket.\n\nHe lends you a laptop marked TRAINING ONLY. It runs, provided you don't unplug it or ask it to do anything ambitious. You can work. This is classified as a success by IT.", "next": "mon_03", "effects": {"energy": -1, "flags": ["temporary_workaround"]}, "record": "Known Issue", "note": "Became part of a workaround. Permanent resolution: pending."}
+        },
+        {
+          "id": "gary_expertise", "text": "Ask what someone with his expertise would do.", "hint": "Every wizard wants someone to notice the wizardry.",
+          "resolution": "dice", "attribute": "charm", "threshold": 12,
+          "modifiers": [{"when": {"flag": "marlene_favor"}, "amount": 1, "reason": "Marlene called ahead"}],
+          "success": {"title": "Technical debt. Personal debt.", "text": "Gary sits up a little. “Well, if it were me...”\n\nThree minutes later, your computer works. He describes the workaround in detail. You understand about a third of it and nod through the rest.\n\n“I might need a favor later.” He has not specified a deadline or a statute of limitations.", "next": "mon_03", "effects": {"trust": {"gary": 1}, "flags": ["computer_active", "gary_favor_owed"]}, "record": "Friends in Low Bandwidth", "note": "Made an ally in IT. Terms and conditions of the favor remain undisclosed."},
+          "failure": {"title": "Expertly deferred", "text": "“Someone with my expertise would submit a ticket.”\n\nHe does, however, find you a loaner. It bears the sticker PROPERTY OF A COMPANY WE ACQUIRED. Nobody remembers which one. You now have access and several follow-up questions.", "next": "mon_03", "effects": {"energy": -1, "flags": ["temporary_workaround"]}, "record": "Expert Advice Received", "note": "Learned that the answer to a ticket is frequently another ticket."}
+        },
+        {
+          "id": "paper_alternative", "text": "Request the paper-based alternative.", "hint": "You have hands. They have forms. This can be arranged.",
+          "resolution": "dice", "attribute": "grit", "threshold": 8,
+          "success": {"title": "Fourteen pages of progress", "text": "Gary produces a form so old it asks for your fax number. You fill in every box. Even the one marked OFFICE USE ONLY. You are in an office.\n\nGary activates your account while you sign the final page. The paperwork has won, but so have you.", "next": "mon_03", "effects": {"energy": -1, "flags": ["computer_active", "paperwork_pending"]}, "record": "Paper Trailblazer", "note": "Completed fourteen pages to receive six characters of computer access."},
+          "failure": {"title": "Please print legibly", "text": "Page eleven refers to an appendix that no longer exists. Gary accepts your partial submission and lends you the training laptop.\n\nYour permanent account is pending. Your paperwork is pending. You suspect the company itself may be pending.", "next": "mon_03", "effects": {"energy": -1, "flags": ["temporary_workaround", "paperwork_pending"]}, "record": "Appendix Not Found", "note": "Reached page eleven before discovering that page twelve was a philosophical question."}
+        }
+      ]
+    },
+    {
+      "id": "mon_03", "day": 1, "time": "11:43 AM", "title": "The Keeper of Institutional Knowledge",
+      "npc": "judy", "role": "Accounting · Twenty-seven years. She'll mention it.", "scene": "accounting",
+      "quest": "Obtain authorization for workstation supplies.", "sign": "A LACK OF PLANNING ON YOUR PART REQUIRES FORM 8B",
+      "paragraphs": [
+        "Judy has worked here for twenty-seven years. You know this because she tells you before you've finished introducing yourself.",
+        "Her desk contains seventeen framed photographs, a bowl of hard candy, and a rubber stamp the size of a paperback novel."
+      ],
+      "dialogue": "“Honey, I was here when this company was just three folding tables and a lawsuit.”\n\nShe examines your supply request.\n\n“Oh, sweetheart. That's the old form.”\n\nYou explain that Gary gave it to you eleven minutes ago.\n\n“Exactly.”",
+      "closing": "She hasn't denied your request yet. The stamp is simply resting in a threatening position.",
+      "variants": [
+        {"when": {"flag": "paperwork_pending"}, "text": "Judy recognizes the fourteen-page IT form. “Oh, you poor thing. We discontinued those in March.” She pushes the candy bowl toward you."},
+        {"when": {"flag": "computer_active"}, "text": "“You already have a working computer?” For the first time today, someone sounds impressed."},
+        {"when": {"flag": "temporary_workaround"}, "text": "Judy sees the loaner laptop. “That used to belong to our efficiency consultant.” She pauses. “We don't have one anymore.”"}
+      ],
+      "choices": [
+        {
+          "id": "learn_procedure", "text": "Ask Judy to teach you the correct procedure.", "hint": "Twenty-seven years of knowledge. One bowl of candy.",
+          "resolution": "dice", "attribute": "charm", "threshold": 12,
+          "modifiers": [{"when": {"flag": "paperwork_pending"}, "amount": 1, "reason": "Solidarity over obsolete paperwork"}],
+          "success": {"title": "The real employee handbook", "text": "Judy puts down the stamp. “Nobody asks anymore.”\n\nShe shows you the current form, the unofficial form, and the form you use when the current form is wrong. She tells you which manager actually signs things.\n\n“Come to me tomorrow. We'll sort you out.” You leave with supplies and something considerably more useful.", "next": "report", "effects": {"trust": {"judy": 2}, "flags": ["judy_ally", "supplies_authorized"]}, "record": "Institutional Ally", "note": "Asked before assuming. Judy has offered to help with tomorrow's paperwork."},
+          "failure": {"title": "An introductory seminar", "text": "Judy begins with the reorganization of 2009. Forty minutes later, you understand neither the form nor the reorganization, but you do understand why she keeps the stamp so close.\n\nShe signs your request anyway. “We'll get you there, honey.”", "next": "report", "effects": {"energy": -1, "trust": {"judy": 1}, "flags": ["heard_judy_history", "supplies_authorized"]}, "record": "Orientation, Extended", "note": "Heard the long version of Judy's story. There will be a longer version."}
+        },
+        {
+          "id": "find_form", "text": "Find the updated form yourself.", "hint": "Somewhere in this building, a filing system is telling the truth.",
+          "resolution": "dice", "attribute": "wits", "threshold": 12,
+          "modifiers": [{"when": {"flag": "computer_active"}, "amount": 1, "reason": "Working access to the document directory"}],
+          "success": {"title": "Version final. FINAL. v6.", "text": "You find the current form inside a folder called OLD / DO NOT USE.\n\nJudy inspects it. “Well, look at you.” Her approval is small, but unmistakable.\n\nYou bookmark the folder. Tomorrow's bureaucracy will have to find a new hiding place.", "next": "report", "effects": {"reputation": 2, "flags": ["knows_supply_process", "supplies_authorized"]}, "record": "Against All Filing Odds", "note": "Located the current supply form. Its location is now a professional advantage."},
+          "failure": {"title": "The archive strikes back", "text": "You return with a pristine copy of a form retired in 2017. Judy recognizes it fondly.\n\n“That was a good form.” She files it under NOSTALGIA, then hands you the correct one. Your supplies are approved. Your research methods require development.", "next": "report", "effects": {"energy": -1, "flags": ["archive_detour", "supplies_authorized"]}, "record": "Corporate Archaeologist", "note": "Unearthed a form from 2017. Historically significant. Administratively useless."}
+        },
+        {
+          "id": "challenge_paperwork", "text": "Calmly ask why a stapler needs authorization.", "hint": "Respect the keeper. Question the gate.",
+          "resolution": "dice", "attribute": "composure", "threshold": 16,
+          "success": {"title": "A reasonable question", "text": "Judy studies you. Then she laughs.\n\n“Because someone ordered two hundred in 2014, and now we all live like this.”\n\nShe stamps APPROVED so hard the candy shifts. “Ask good questions. Just make sure you're asking the right person.” You think you just did.", "next": "report", "effects": {"reputation": 1, "trust": {"judy": 1}, "flags": ["judy_respect", "supplies_authorized"]}, "record": "Respectful Dissent", "note": "Questioned the process without making the person the problem. Judy noticed."},
+          "failure": {"title": "Feedback has been noted", "text": "“I didn't invent the process, sweetheart. I just keep it from eating people.”\n\nThe silence that follows is educational. You apologize. She signs your request and gives you a peppermint.\n\nYou have your supplies, a small dent in your reputation, and a better idea of what Judy does all day.", "next": "report", "effects": {"reputation": -1, "flags": ["challenged_process", "supplies_authorized"]}, "record": "Process Improvement Suggestion", "note": "Learned that the gatekeeper is sometimes the only thing keeping the gate off your foot."}
+        }
+      ]
+    }
+  ]
+}
