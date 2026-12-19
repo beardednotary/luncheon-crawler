@@ -30,6 +30,20 @@ an iOS simulator/device. The generated iOS project is included; signing and
 native iOS builds must be configured and verified on macOS. Android is scaffolded
 but is not the initial release target.
 
+## Play online
+
+**https://luncheon-crawler.sendoff-web.workers.dev** — the web build, served as a
+static Cloudflare Worker ([wrangler.jsonc](wrangler.jsonc)). Anyone with the
+link can play; saves stay in each player's browser.
+
+Every push to `main` that passes CI deploys automatically (the last step of
+[flutter.yml](.github/workflows/flutter.yml)). It needs two repository secrets:
+`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` (a Cloudflare API token made
+from the **Edit Cloudflare Workers** template). Until the token exists, CI skips
+the deploy step. To deploy by hand: `flutter build web --release`, then
+`npx wrangler deploy`. On Windows, build from a `C:\` path, not `c:\`; see the
+note below.
+
 ## Play
 
 Enter a name and distribute four points among Wits, Charm, Composure and Grit.
@@ -46,6 +60,12 @@ Each day ends with a personalized report; Start Tuesday restores Energy and
 keeps everything else. Wednesday–Friday and the full-year campaign are future
 content, not hidden behind a working paywall. Saves from the Monday-only build
 are migrated.
+
+## Windows build note
+
+Building from a working directory whose drive letter is lowercase (`c:\...`,
+which some shells report) can leave `build/web/assets` empty, though the build
+reports success. Run `flutter clean`, then build from `C:\...`.
 
 ## Validate
 

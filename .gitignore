@@ -54,3 +54,6 @@ app.*.map.json
 
 # Local scratch screenshots, not part of the project
 Claude outputs/
+
+# Wrangler local state
+.wrangler/

@@ -1,0 +1,14 @@
+// The web build, served as a static Cloudflare Worker.
+// CI deploys it on every push to main (.github/workflows/flutter.yml);
+// by hand: flutter build web --release, then npx wrangler deploy.
+{
+  "name": "luncheon-crawler",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "send_metrics": false,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "./build/web",
+    "not_found_handling": "single-page-application"
+  }
+}
