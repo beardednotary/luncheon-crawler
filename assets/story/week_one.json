@@ -114,6 +114,12 @@
               },
               {
                 "when": {
+                  "flag": "credited_marlene_in_writing"
+                },
+                "text": "Handled by Marlene. Credited by you, in writing."
+              },
+              {
+                "when": {
                   "flag": "lobby_soil"
                 },
                 "text": "Repotted, mostly. Lobby carpet under review."
@@ -164,6 +170,12 @@
               "flag": "credited_marlene"
             },
             "text": "Employee gave credit to a colleague, voluntarily, on a recorded call. HR is reviewing whether this is allowed."
+          },
+          {
+            "when": {
+              "flag": "credited_marlene_in_writing"
+            },
+            "text": "Employee put a colleague’s name in an email, on purpose, as the person responsible for good work. IT has confirmed the message was not a phishing attempt."
           },
           {
             "when": {
@@ -1318,7 +1330,7 @@
               },
               "flags": [
                 "fern_saved",
-                "credited_marlene"
+                "credited_marlene_in_writing"
               ]
             },
             "record": "Message Delivered, Eventually",

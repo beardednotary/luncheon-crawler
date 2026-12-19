@@ -141,7 +141,9 @@ class GameState {
       energy: json['energy'] as int,
       reputation: json['reputation'] as int,
       trust: Map<String, int>.from(json['trust'] as Map),
-      flags: Set<String>.from(json['flags'] as List),
+      // Flags only come from outcomes, so rebuild them from the decisions:
+      // a story fix to an outcome's flags then reaches existing saves.
+      flags: {for (final d in history) ...d.outcome(story).effects.flags},
       history: history,
       awaitingContinue: json['awaiting_continue'] as bool,
       dayComplete: dayComplete,

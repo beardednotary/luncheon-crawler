@@ -329,6 +329,18 @@ void main() {
         if (state.complete) {
           expect(state.history.length, 7);
           expect(state.flags, contains('fern_saved'));
+          // The report must describe what actually happened to Keith's call.
+          final last = state.history.last;
+          if (last.choiceId == 'credit_marlene') {
+            final report = story.days[2]!.report;
+            final lines = [
+              report.note(state.flags, state.trust),
+              for (final fact in report.facts)
+                fact.value(state.flags, state.trust),
+            ].join(' ');
+            final didNot = last.succeeded ? 'in writing' : 'recorded call';
+            expect(lines, isNot(contains(didNot)));
+          }
           tuesdays++;
           return;
         }
@@ -371,6 +383,19 @@ void main() {
       expect(tuesdays, greaterThan(mondayEnds.length * 50));
     },
   );
+
+  test('loading a save rebuilds its flags from its decisions', () {
+    final monday = endMonday(start(), [
+      'temporary_badge',
+      'circular_dependency',
+      'find_form',
+    ]);
+    final stale = jsonDecode(monday.encode()) as Json;
+    stale['flags'] = [...stale['flags'] as List, 'credited_marlene'];
+    final restored = GameState.decode(jsonEncode(stale), story);
+    expect(restored.flags, monday.flags);
+    expect(restored.flags, isNot(contains('credited_marlene')));
+  });
 
   test('invalid narrative references and cycles fail before play', () {
     for (final target in ['missing', 'mon_01']) {
