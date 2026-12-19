@@ -90,6 +90,9 @@ class PlayScreen extends StatelessWidget {
                         key: EmployeeExpression.values.byName(value.name),
                     },
                     day: encounter.day,
+                    framing: encounter.framing,
+                    // A punchline or a discovery: the camera cuts to it.
+                    shot: outcome?.shot,
                   ),
                   const SizedBox(height: 6),
                   // Wraps rather than overflowing at large text sizes.
@@ -182,12 +185,14 @@ class PlayScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 16),
+                // People talking: the reading face. Typewriter type is for
+                // the memo's header, and for things that were typed.
                 Text(
                   encounter.dialogue,
                   style: const TextStyle(
-                    fontFamily: typed,
-                    fontSize: 15.5,
-                    height: 1.6,
+                    fontFamily: prose,
+                    fontSize: 16,
+                    height: 1.65,
                     color: ink,
                   ),
                 ),
@@ -288,6 +293,11 @@ class PlayScreen extends StatelessWidget {
               ),
             ],
           ),
+          if (story.encounters[outcome.next] case final next?
+              when next.day == encounter.day && next.passing != null) ...[
+            const SizedBox(height: 30),
+            _Passing(next.passing!),
+          ],
           const SizedBox(height: 28),
           SizedBox(
             width: double.infinity,
@@ -310,6 +320,54 @@ class PlayScreen extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Something seen on the way to the next encounter: a snapshot of the
+/// building, taped to the page, with a line of caption.
+class _Passing extends StatelessWidget {
+  const _Passing(this.passing);
+  final Passing passing;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Eyebrow('On the way', color: ink),
+      const SizedBox(height: 16),
+      ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: Taped(
+          tilt: .012,
+          child: DecoratedBox(
+            decoration: const BoxDecoration(
+              color: cream,
+              boxShadow: paperShadow,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 8, 8, 10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  VignetteScene(scene: passing.scene),
+                  const SizedBox(height: 8),
+                  Text(
+                    passing.caption,
+                    style: const TextStyle(
+                      fontFamily: prose,
+                      fontStyle: FontStyle.italic,
+                      fontSize: 14,
+                      height: 1.5,
+                      color: muted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 class _ChoiceCard extends StatelessWidget {

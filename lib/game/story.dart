@@ -28,6 +28,81 @@ const npcNames = {
 
 typedef Json = Map<String, dynamic>;
 
+/// The rooms a scene can be set in, each with the props the camera can cut
+/// to. The art draws every one of them; a test holds it to that.
+const sceneProps = <String, Set<String>>{
+  'reception': {'visitor_log', 'nameplate', 'awards'},
+  'it': {'monitor', 'box'},
+  'accounting': {'drawers', 'pen_mug', 'trays', 'photos'},
+  'strategy': {'door_note', 'chart'},
+  'whiteboard': {},
+  'conference': {'napkins', 'screen'},
+  'conference_call': {'screen'},
+};
+
+/// Small pictures of the building, seen in passing between encounters.
+const vignettes = {'copier', 'break_room', 'employee_of_month', 'org_chart'};
+
+/// How the camera frames a scene.
+enum Framing {
+  /// The usual mid shot: the room and whoever is in it.
+  standard,
+
+  /// The whole room, for meetings and big moments.
+  wide,
+
+  /// A reaction close-up on one person in the picture.
+  close,
+
+  /// A cut to one prop, for a discovery.
+  insert,
+}
+
+/// A camera direction: [framing], and who or what it is on.
+class Shot {
+  const Shot(this.framing, [this.subject]);
+
+  /// Reads `standard`, `wide`, `close:<coworker>` or `insert:<prop>`.
+  factory Shot.parse(String source) {
+    final [name, ...rest] = source.split(':');
+    final framing = Framing.values.asNameMap()[name];
+    final subject = rest.isEmpty ? null : rest.join(':');
+    final needsSubject = framing == Framing.close || framing == Framing.insert;
+    if (framing == null || needsSubject != (subject != null)) {
+      throw FormatException('Unknown shot: $source.');
+    }
+    return Shot(framing, subject);
+  }
+
+  final Framing framing;
+  final String? subject;
+
+  @override
+  bool operator ==(Object other) =>
+      other is Shot && other.framing == framing && other.subject == subject;
+
+  @override
+  int get hashCode => Object.hash(framing, subject);
+
+  @override
+  String toString() =>
+      subject == null ? framing.name : '${framing.name}:$subject';
+}
+
+/// Something the player walks past on the way to an encounter: a picture
+/// of the building, with a line of caption.
+class Passing {
+  Passing.fromJson(Json json)
+    : scene = json['scene'] as String,
+      caption = json['caption'] as String {
+    if (!vignettes.contains(scene)) {
+      throw FormatException('Unknown vignette: $scene.');
+    }
+  }
+  final String scene;
+  final String caption;
+}
+
 /// What a condition can see of the player: flags, trust and energy.
 abstract interface class Standing {
   Set<String> get flags;
@@ -369,6 +444,7 @@ class Outcome {
       effects = Effects.fromJson(json['effects'] as Json),
       record = json['record'] as String,
       note = json['note'] as String,
+      shot = json['shot'] == null ? null : Shot.parse(json['shot'] as String),
       reactions = Map.unmodifiable({
         for (final MapEntry(:key, :value)
             in (json['reactions'] as Json? ?? {}).entries)
@@ -379,6 +455,11 @@ class Outcome {
     if (reactions.keys.any((id) => !npcNames.containsKey(id))) {
       throw const FormatException('Reaction from an unknown coworker.');
     }
+    if (shot case Shot(
+      :final framing,
+    ) when framing != Framing.close && framing != Framing.insert) {
+      throw FormatException('An outcome cuts to close or insert, not $shot.');
+    }
   }
   final String title;
   final String text;
@@ -386,6 +467,10 @@ class Outcome {
   final Effects effects;
   final String record;
   final String note;
+
+  /// Where the camera cuts when this happens: a reaction close-up or a prop.
+  /// The encounter checks that the person or prop is in the picture.
+  final Shot? shot;
 
   /// Who in the picture reacts how, when it isn't simply pleased on a
   /// success and doubtful on a failure.
@@ -462,6 +547,10 @@ class Encounter {
       role = json['role'] as String,
       arrival = json['arrival'] as String?,
       scene = json['scene'] as String,
+      shot = json['shot'] == null ? null : Shot.parse(json['shot'] as String),
+      passing = json['passing'] == null
+          ? null
+          : Passing.fromJson(json['passing'] as Json),
       quest = json['quest'] as String,
       sign = json['sign'] as String,
       paragraphs = List.unmodifiable(
@@ -483,6 +572,25 @@ class Encounter {
         choices.map((c) => c.id).toSet().length != choices.length) {
       throw FormatException('Invalid encounter $id.');
     }
+    final props = sceneProps[scene];
+    if (props == null) throw FormatException('Unknown scene $scene in $id.');
+    if (shot case Shot(
+      :final framing,
+    ) when framing != Framing.standard && framing != Framing.wide) {
+      throw FormatException('$id opens on a standard or wide shot.');
+    }
+    for (final choice in choices) {
+      for (final outcome in [choice.success, ?choice.failure]) {
+        final cut = outcome.shot;
+        if (cut == null) continue;
+        final ok = cut.framing == Framing.close
+            ? cast.contains(cut.subject)
+            : props.contains(cut.subject);
+        if (!ok) {
+          throw FormatException('${choice.id} cuts to $cut, not in the room.');
+        }
+      }
+    }
   }
   final String id;
   final int day;
@@ -501,6 +609,20 @@ class Encounter {
   /// the same person again, or a whole room.
   final String? arrival;
   final String scene;
+
+  /// How the scene is framed while the player decides. Left out, meetings
+  /// and close-ups get the whole room, and everything else a mid shot.
+  final Shot? shot;
+
+  /// What the player walks past on the way here, shown before they arrive.
+  final Passing? passing;
+
+  /// The framing this encounter opens on.
+  Framing get framing =>
+      shot?.framing ??
+      (scene.startsWith('conference') || scene == 'whiteboard'
+          ? Framing.wide
+          : Framing.standard);
   final String quest;
   final String sign;
   final List<String> paragraphs;

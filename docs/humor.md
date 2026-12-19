@@ -65,18 +65,19 @@ needs a new angle each time, and *at its limit* should pay off or rest.
 
 | Joke | First | Uses | Status |
 | --- | --- | --- | --- |
-| Keith is at an offsite | Tue | ~8 | Paid off Wednesday (it's the lobby). Thursday has to deal with that. |
+| Keith is at an offsite | Tue | ~10 | Paid off Wednesday (it's the lobby). Thursday has to deal with that. The art adds two silent ones: his birthday cake, abandoned, and the org chart with him in three boxes. |
 | "Love that" (Keith) | Tue | 6 | At its limit. Next use should be a change, e.g. he says something else. |
 | Priya laminates things | Wed | 13 | At its limit after one day. Cut some before adding any. |
 | 2009 reorganization (Judy) | Mon | 11 | At its limit. Reserve it for one payoff. |
 | The Henderson fern, Thursdays | Tue | ~70 | The spine of the week. Thursday is watering day: collect. |
-| Martin Henderson, retired 2016, still on lists | Tue | 3 | Fresh. He accepted Thursday's invite. |
-| Gary's box (DO NOT DISPOSE) | Tue | 3 | Established. |
+| Martin Henderson, retired 2016, still on lists | Tue | 5 | Established. He accepted Thursday's invite; he is still on the org chart, and still the only Employee of the Month. |
+| Gary's box (DO NOT DISPOSE) | Tue | 3 | Established. It sits on his shelf in every IT scene, from Monday. |
 | The light-up reindeer | Tue | 8 | Established. It blinked behind Keith in the lobby. |
 | Sticky notes (Keith's, Marlene's) | Mon | 10 | Established. |
 | Forms and boxes (Box 7, 41-C, OFFICE USE ONLY) | Mon | — | Established; one new form a day at most. |
 | Things that are "pending" | Mon | 5 | Established. |
 | The NO. mug | Mon | 5 | Visual: let the art carry it. |
+| Things nobody updates (12:00 clock, 2004 award, price tag on the ficus) | Mon | — | Visual only. Fine as set dressing; don't write them up. |
 
 ## Images already spent
 
@@ -92,6 +93,13 @@ One-off comic images. Don't reuse them, or anything with the same build.
   needs a reason; the K on the projector.
 - Gestures: Marlene takes off her headset (Tuesday, credited). Wednesday's
   toast gives her a different one.
+- In the art, not the text: the copier's OUT OF ORDER sign corrected by hand
+  to TONER, PAPER, then OPTIONS; HAPPY BIRTHDAY KEITH!, with his slice saved
+  and labelled; Employee of the Month 1998, one frame filled; the org chart
+  with Keith reporting to Keith; a fake ficus healthier than the real fern;
+  SYNERGY over a mountain; a chart of Synergy against Alignment with an
+  arrow to Q5; a screensaver bouncing the company logo. Don't describe these
+  in prose as if they were new; a character may refer to one.
 
 ## Shapes to ration
 
@@ -117,13 +125,20 @@ reminders; Marlene's 25th year since 1998).
 - Synergent Solutions has 1,412 employees and seven floors. Strategy is on the
   fourth. The large conference room seats twenty.
 - Marlene has been at reception since 1998. Her daughter texts her. The paging
-  system was last used in 2011, and it wasn't a drill.
+  system was last used in 2011, and it wasn't a drill. Her reading glasses
+  live pushed up in her hair (she "lowers her glasses").
+- IT is on the second floor. The large conference room is on the fourth,
+  with Strategy. The company was a regional Workplace of the Year finalist
+  in 2004.
+- Keith's birthday was the Friday before the week began. The cake is still
+  in the break room.
 - Gary has been in IT nineteen years. He'd never restarted anything until
   Wednesday (on one route).
 - Judy: twenty-seven years. She has been acting manager since 2009, and
   nobody revoked it.
-- Martin Henderson: twenty-two years in Accounts, retired in 2016. He left a
-  fern, now fourteen years old and in its fourth office. It's watered on
+- Martin Henderson: twenty-two years in Accounts, retired in 2016, and
+  Employee of the Month in March 1998, the only month the scheme ran. He
+  left a fern, now fourteen years old and in its fourth office. It's watered on
   Thursdays, and has been at reception since 2019.
 - Henderson the client left in 2011 and still gets a holiday card.
 - Priya has run forty-one icebreakers and never had a turn.

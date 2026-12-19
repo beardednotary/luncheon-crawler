@@ -447,7 +447,8 @@
               ]
             },
             "record": "Temporary Authority",
-            "note": "Obtained a consultant badge without demonstrating a single consultable skill."
+            "note": "Obtained a consultant badge without demonstrating a single consultable skill.",
+            "shot": "close:marlene"
           },
           "failure": {
             "title": "Employee retrieval service",
@@ -529,6 +530,10 @@
       "npc": "gary",
       "role": "IT Support · Has already tried turning it off",
       "scene": "it",
+      "passing": {
+        "scene": "copier",
+        "caption": "Second floor, outside IT."
+      },
       "quest": "Get a working computer. To request a working computer.",
       "sign": "HAVE YOU TRIED LOWERING YOUR EXPECTATIONS?",
       "paragraphs": [
@@ -586,7 +591,8 @@
               ]
             },
             "record": "Circular Reasoning",
-            "note": "Resolved an impossible IT dependency by explaining that it was impossible."
+            "note": "Resolved an impossible IT dependency by explaining that it was impossible.",
+            "shot": "close:gary"
           },
           "failure": {
             "title": "A workaround with wheels",
@@ -801,7 +807,8 @@
               ]
             },
             "record": "Against All Filing Odds",
-            "note": "Located the current supply form. Its location is now a professional advantage."
+            "note": "Located the current supply form. Its location is now a professional advantage.",
+            "shot": "insert:drawers"
           },
           "failure": {
             "title": "The archive strikes back",
@@ -840,7 +847,8 @@
               ]
             },
             "record": "Respectful Dissent",
-            "note": "Questioned the process without making the person the problem. Judy noticed."
+            "note": "Questioned the process without making the person the problem. Judy noticed.",
+            "shot": "close:judy"
           },
           "failure": {
             "title": "Feedback has been noted",
@@ -959,7 +967,8 @@
               ]
             },
             "record": "Pattern Recognition",
-            "note": "Noticed a weekly visitor nobody has seen. Filed the observation under “later.”"
+            "note": "Noticed a weekly visitor nobody has seen. Filed the observation under “later.”",
+            "shot": "insert:visitor_log"
           },
           "failure": {
             "title": "Organized by mood",
@@ -972,7 +981,8 @@
               ]
             },
             "record": "A Very Good Horse",
-            "note": "Reviewed the visitor log in full. Discovered one artist and zero answers."
+            "note": "Reviewed the visitor log in full. Discovered one artist and zero answers.",
+            "shot": "insert:visitor_log"
           }
         },
         {
@@ -1006,6 +1016,10 @@
       "npc": "gary",
       "role": "IT Support · Knows where the bodies are networked",
       "scene": "it",
+      "passing": {
+        "scene": "break_room",
+        "caption": "The break room. The cake has been there since Friday."
+      },
       "quest": "Ask IT what “Henderson” means. Survive the answer.",
       "sign": "IF IT ISN’T BROKEN, DON’T TICKET IT",
       "paragraphs": [
@@ -1137,7 +1151,8 @@
               ]
             },
             "record": "Reading the Machine",
-            "note": "Found a weekly reminder addressed to a retired employee. Did not delete it. Showed restraint."
+            "note": "Found a weekly reminder addressed to a retired employee. Did not delete it. Showed restraint.",
+            "shot": "close:gary"
           },
           "failure": {
             "title": "Status: OK",
@@ -1163,6 +1178,10 @@
       "npc": "judy",
       "role": "Accounting · Was here before Henderson. Was here after.",
       "scene": "accounting",
+      "passing": {
+        "scene": "employee_of_month",
+        "caption": "The corridor outside Accounts."
+      },
       "quest": "Get the Henderson story from the one person who remembers it.",
       "sign": "THE ANSWER IS IN THE FILE. THE FILE IS IN THE OTHER FILE.",
       "paragraphs": [
@@ -1235,7 +1254,8 @@
               ]
             },
             "record": "The Long Version, Abridged",
-            "note": "Heard the true story of the Henderson thing. Was trusted with a watering can."
+            "note": "Heard the true story of the Henderson thing. Was trusted with a watering can.",
+            "shot": "close:judy"
           }
         },
         {
@@ -1280,7 +1300,8 @@
               ]
             },
             "record": "RE: RE: RE: Found It",
-            "note": "Located a nine-reply email thread about a plant. Read all nine replies."
+            "note": "Located a nine-reply email thread about a plant. Read all nine replies.",
+            "shot": "insert:drawers"
           },
           "failure": {
             "title": "The other Henderson",
@@ -1420,7 +1441,8 @@
               ]
             },
             "record": "Root Cause Analysis",
-            "note": "Repotted a fourteen-year-old fern. Now shares custody with Reception."
+            "note": "Repotted a fourteen-year-old fern. Now shares custody with Reception.",
+            "shot": "close:marlene"
           },
           "failure": {
             "title": "Soil distribution event",
@@ -1716,7 +1738,8 @@
               ]
             },
             "record": "The Facilitator’s Turn",
-            "note": "Asked the icebreaker’s organizer for her icebreaker. Learned something nobody else had."
+            "note": "Asked the icebreaker’s organizer for her icebreaker. Learned something nobody else had.",
+            "shot": "close:priya"
           },
           "failure": {
             "title": "We’re not here to talk about me",
@@ -1895,7 +1918,8 @@
               ]
             },
             "record": "The One Adapter",
-            "note": "Recovered a working adapter from a box that must not be disposed of. Disposed of nothing."
+            "note": "Recovered a working adapter from a box that must not be disposed of. Disposed of nothing.",
+            "shot": "close:gary"
           },
           "failure": {
             "title": "Thirty adapters",
@@ -1986,7 +2010,8 @@
               ]
             },
             "record": "Ticket #4812",
-            "note": "Closed fourteen IT tickets, including one from IT. The projector remained someone else’s problem."
+            "note": "Closed fourteen IT tickets, including one from IT. The projector remained someone else’s problem.",
+            "shot": "insert:monitor"
           }
         },
         {
@@ -2131,7 +2156,8 @@
               ]
             },
             "record": "Acting Manager, Since 2009",
-            "note": "Obtained a manager’s signature from Accounting. It was valid. It had always been valid."
+            "note": "Obtained a manager’s signature from Accounting. It was valid. It had always been valid.",
+            "shot": "insert:pen_mug"
           }
         },
         {
@@ -2154,7 +2180,8 @@
               ]
             },
             "record": "Expense Report Pending",
-            "note": "Paid for a company luncheon personally. Reimbursement is in progress, in the geological sense."
+            "note": "Paid for a company luncheon personally. Reimbursement is in progress, in the geological sense.",
+            "shot": "insert:trays"
           }
         },
         {
@@ -2321,7 +2348,8 @@
               ]
             },
             "record": "Twenty-Five Years",
-            "note": "Learned that a colleague’s work anniversary is today. Was asked not to tell anyone."
+            "note": "Learned that a colleague’s work anniversary is today. Was asked not to tell anyone.",
+            "shot": "close:marlene"
           },
           "failure": {
             "title": "Nobody you know",
@@ -2404,6 +2432,10 @@
       ],
       "role": "Large conference room · The one where the projector works",
       "scene": "conference",
+      "passing": {
+        "scene": "org_chart",
+        "caption": "Fourth floor, outside the large conference room."
+      },
       "arrival": "On to the luncheon",
       "quest": "Survive the icebreaker.",
       "sign": "WELCOME TO LUNCH! ATTENDANCE IS BEING RECORDED",
@@ -2575,7 +2607,8 @@
               ]
             },
             "record": "Dead Air",
-            "note": "Shared an interesting thing at a mandatory luncheon. The room is still processing it."
+            "note": "Shared an interesting thing at a mandatory luncheon. The room is still processing it.",
+            "shot": "close:priya"
           }
         },
         {
@@ -2672,7 +2705,8 @@
               ]
             },
             "record": "The Facilitator Speaks",
-            "note": "Gave up a turn so the organizer could finally take one."
+            "note": "Gave up a turn so the organizer could finally take one.",
+            "shot": "close:priya"
           }
         },
         {
@@ -2956,7 +2990,8 @@
               ]
             },
             "record": "Offsite",
-            "note": "Observed that the offsite was the lobby. The Synergy Initiative went unassigned."
+            "note": "Observed that the offsite was the lobby. The Synergy Initiative went unassigned.",
+            "shot": "insert:screen"
           },
           "failure": {
             "title": "A virtual background",
@@ -2977,7 +3012,8 @@
               ]
             },
             "record": "Last to Speak",
-            "note": "Asked a question during a call for volunteers. Was taken to be volunteering."
+            "note": "Asked a question during a call for volunteers. Was taken to be volunteering.",
+            "shot": "insert:screen"
           }
         },
         {
@@ -3016,7 +3052,8 @@
               ]
             },
             "record": "Perfectly Still",
-            "note": "Did not volunteer. Someone else was volunteered instead."
+            "note": "Did not volunteer. Someone else was volunteered instead.",
+            "shot": "close:gary"
           },
           "failure": {
             "title": "A hand, apparently",

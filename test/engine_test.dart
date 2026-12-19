@@ -335,6 +335,54 @@ void main() {
     }
   });
 
+  test('the camera only cuts to someone or something in the picture', () {
+    Json fresh() =>
+        jsonDecode(File('assets/story/week_one.json').readAsStringSync())
+            as Json;
+    Json encounter(Json json, String id) =>
+        (json['encounters'] as List).firstWhere((e) => e['id'] == id) as Json;
+
+    final judy = story.encounters['wed_03_judy']!;
+    expect(
+      judy.choices.firstWhere((c) => c.id == 'judy_signs').success.shot,
+      const Shot(Framing.insert, 'pen_mug'),
+    );
+    expect(judy.framing, Framing.standard);
+    expect(story.encounters['wed_04']!.framing, Framing.wide);
+    expect(story.encounters['tue_03']!.passing?.scene, 'employee_of_month');
+
+    for (final (id, shot) in [
+      // Keith is not in Accounting.
+      ('wed_03_judy', 'close:keith'),
+      // Accounting has no visitor log.
+      ('wed_03_judy', 'insert:visitor_log'),
+      // An outcome cuts in; it does not cut back out.
+      ('wed_03_judy', 'wide'),
+      ('wed_03_judy', 'close'),
+      ('wed_03_judy', 'pan:left'),
+    ]) {
+      final json = fresh();
+      encounter(json, id)['choices'][0]['success']['shot'] = shot;
+      expect(
+        () => Story.decode(jsonEncode(json)),
+        throwsFormatException,
+        reason: shot,
+      );
+    }
+    final opensClose = fresh();
+    encounter(opensClose, 'mon_01')['shot'] = 'close:marlene';
+    expect(() => Story.decode(jsonEncode(opensClose)), throwsFormatException);
+    final unknownRoom = fresh();
+    encounter(unknownRoom, 'mon_01')['scene'] = 'roof';
+    expect(() => Story.decode(jsonEncode(unknownRoom)), throwsFormatException);
+    final unknownSight = fresh();
+    encounter(unknownSight, 'mon_02')['passing'] = {
+      'scene': 'fire_drill',
+      'caption': 'It was not a drill.',
+    };
+    expect(() => Story.decode(jsonEncode(unknownSight)), throwsFormatException);
+  });
+
   test('resolved encounters cannot pay out twice', () {
     final state = engine.resolve(start(), 'wait_patiently');
     expect(() => engine.resolve(state, 'wait_patiently'), throwsStateError);

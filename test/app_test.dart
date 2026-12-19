@@ -67,7 +67,16 @@ void main() {
         find.text('Ask about a temporary visitor badge.'),
       );
       expect(find.text('Consultant. Technically.'), findsOneWidget);
+      // The camera cuts to Marlene for the punchline, in the same frame.
+      final cut = tester.widget<OfficeScene>(find.byType(OfficeScene));
+      expect(cut.shot, const Shot(Framing.close, 'marlene'));
+      expect(cut.framing, Framing.standard);
+      // On the way to IT, the player passes the copier.
+      expect(find.byType(VignetteScene), findsOneWidget);
+      expect(find.text('Second floor, outside IT.'), findsOneWidget);
       await tapVisible(tester, find.text('On to Gary'));
+      expect(tester.widget<OfficeScene>(find.byType(OfficeScene)).shot, isNull);
+      expect(find.byType(VignetteScene), findsNothing);
       await tapVisible(tester, find.text('Explain the circular dependency.'));
       await tapVisible(tester, find.text('On to Judy'));
       await tapVisible(

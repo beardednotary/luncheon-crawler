@@ -12,7 +12,7 @@ the ChangeNotifier controller and the storage adapter.
 | `lib/game/engine.dart` | Checks, modifiers, resource bounds and day transitions |
 | `lib/game/save_store.dart` | Storage interface and SharedPreferencesAsync JSON adapter |
 | `lib/game/controller.dart` | Serialized actions, loading, saving and retry behavior |
-| `lib/ui/` | Creation, play, personnel file, reports, styling and placeholder art |
+| `lib/ui/` | Creation, play, personnel file, reports, styling and scene art |
 | `lib/app.dart` | Responsive shell, handbook, restart confirmation and debug inspector |
 
 ## State transition
@@ -74,10 +74,17 @@ an ID, day, time, title, NPC (the speaker), role, scene, quest, wall sign,
 prose paragraphs, dialogue, closing line, optional conditional passages, and
 choices. Optional `cast` lists who is in the picture (default: the speaker;
 empty for a close-up), and optional `arrival` labels the Continue button that
-leads here when "On to <speaker>" won't do.
+leads here when "On to <speaker>" won't do. Optional `shot` (`standard` or
+`wide`) frames the scene while the player decides; left out, meetings and
+the whiteboard are wide and everything else standard. Optional `passing`
+(`scene`, one of `vignettes`, and a `caption`) is a picture of something the
+player walks past on the way here, shown on the outcome screen before it
+when both are on the same day.
 
 Scenes are `reception`, `it`, `accounting`, `strategy`, `whiteboard` (a
-close-up), `conference` (Keith's camera off) and `conference_call` (camera on).
+close-up), `conference` (Keith's camera off) and `conference_call` (camera
+on). `sceneProps` in `story.dart` lists them with the props the camera can
+cut to; an unknown scene fails to load.
 
 A day may branch, but every route through it must have the same number of
 encounters and start at a single encounter, so the encounter counter means
@@ -94,7 +101,10 @@ Each choice contains:
   `record`, and `note`. `next: report` ends the written content. Optional
   `reactions` maps coworkers in the picture to `neutral`, `amused`,
   `skeptical` or `dismayed`; anyone unlisted looks pleased on a success and
-  doubtful on a failure. Group scenes should list everyone.
+  doubtful on a failure. Group scenes should list everyone. Optional
+  `shot` cuts the camera when the outcome appears: `close:<coworker>` for a
+  reaction close-up (they must be in the `cast`) or `insert:<prop>` for a
+  discovery (a prop of the encounter's scene).
 - Optional `modifiers` with `when`, integer `amount`, and human-readable `reason`.
 - Optional `requires` (a condition) with `locked`, the reason shown on the
   disabled card. Locked choices stay visible so players know the path exists.
@@ -114,8 +124,9 @@ passages use the same `when` object and a `text` string.
 
 The parser rejects missing destinations, cycles, duplicate IDs, unreachable
 scenes, unknown NPCs, checks without failure outcomes, encounters on a day with
-no `days` entry, outcomes that go back to an earlier day, and `requires`
-without `locked`. All authored paths
+no `days` entry, outcomes that go back to an earlier day, `requires`
+without `locked`, unknown rooms and vignettes, and camera cuts to someone or
+something not in the picture. All authored paths
 must terminate at `report`. New story versions require an explicit save
 migration if existing IDs or outcomes change incompatibly. Adding a day is
 content only: a `days` entry, its encounters and its next-day invitation,
