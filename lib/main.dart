@@ -25,7 +25,7 @@ class _BootstrapState extends State<_Bootstrap> {
 
   Future<GameController> _load() async {
     final story = Story.decode(
-      await rootBundle.loadString('assets/story/monday.json'),
+      await rootBundle.loadString('assets/story/week_one.json'),
     );
     final next = GameController(GameEngine(story), PreferencesSaveStore());
     await next.load();

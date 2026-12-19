@@ -66,10 +66,30 @@ layers remain separate replacement points for commissioned art. There is no
 Rive dependency or final art claim.
 Launcher icons remain Flutter's generated placeholders until branding is finalized.
 
+## Implemented milestone: Tuesday, “Other Duties as Assigned”
+
+Keith in Strategy, your manager, who is always at an offsite, leaves a sticky
+note: “Can you take care of the Henderson thing? Thx.” Nobody knows what it is.
+
+1. **The Sticky Note of Destiny** — Marlene, 8:56 AM.
+2. **The Server Nobody Turns Off** — Gary, 10:22 AM.
+3. **The Henderson File** — Judy, 1:34 PM.
+4. **The Henderson Thing** — Marlene, 4:47 PM: it is the lobby fern Martin
+   Henderson left when he retired in 2016, and Marlene has quietly watered it
+   for five years.
+
+Energy restores at the start of Tuesday. Checks favor deterministic stat
+gates (threshold 4 is a specialist's; Monday choices add +1s); only the final
+encounter rolls. Monday carries through: Gary's owed favor unlocks settling
+it (and learning Martin's name); Judy's trust of 2 (her Monday ally path)
+unlocks the whole story; Monday's supply-form and archive paths, Marlene's
+favor and Judy's respect each add modifiers; ten Monday flags change
+passages. Tuesday's report records how the Henderson thing was handled.
+
 ## Next milestones
 
 1. Playtest Monday's jokes, pacing and difficulty; adjust content before adding systems.
-2. Write Tuesday, with meaningful Judy trust/knowledge branches.
+2. Playtest Tuesday; check that threshold-4 gates feel fair for balanced builds.
 3. Wednesday's mandatory voluntary luncheon; Thursday's Reply All catastrophe.
 4. Friday's performance-review boss and a Week One report with milestone allocation.
 5. Cut-paper scenes and puppet animation are in place; commission final

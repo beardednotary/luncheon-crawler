@@ -75,6 +75,7 @@ class GameState {
     Set<String> flags = const {},
     List<Decision> history = const [],
     this.awaitingContinue = false,
+    this.dayComplete = false,
   }) : attributes = Map.unmodifiable(attributes),
        trust = Map.unmodifiable(trust),
        flags = Set.unmodifiable(flags),
@@ -104,17 +105,36 @@ class GameState {
     );
   }
 
+  static const saveVersion = 2;
+
+  /// Reads a save. Version 1 saves came from the Monday-only story, whose
+  /// final report was the end of the game; they are migrated so a finished
+  /// Monday becomes a Monday report with Tuesday waiting behind it.
   static GameState decode(String source, Story story) {
     final json = jsonDecode(source) as Json;
-    if (json['version'] != 1 || json['story'] != story.id) {
+    final version = json['version'];
+    final legacy = version == 1 && story.replaces.contains(json['story']);
+    if (!legacy && (version != saveVersion || json['story'] != story.id)) {
       throw const FormatException(
         'This save belongs to a different story version.',
       );
     }
+    var encounterId = json['encounter'] as String;
+    var dayComplete = json['day_complete'] as bool? ?? false;
+    final history = (json['history'] as List)
+        .map((d) => Decision.fromJson(d as Json))
+        .toList();
+    if (legacy && encounterId == 'report' && history.isNotEmpty) {
+      final next = history.last.outcome(story).next;
+      if (next != 'report') {
+        encounterId = next;
+        dayComplete = true;
+      }
+    }
     final state = GameState(
-      storyId: json['story'] as String,
+      storyId: story.id,
       name: json['name'] as String,
-      encounterId: json['encounter'] as String,
+      encounterId: encounterId,
       attributes: (json['attributes'] as Json).map(
         (key, value) => MapEntry(Attribute.values.byName(key), value as int),
       ),
@@ -122,10 +142,9 @@ class GameState {
       reputation: json['reputation'] as int,
       trust: Map<String, int>.from(json['trust'] as Map),
       flags: Set<String>.from(json['flags'] as List),
-      history: (json['history'] as List)
-          .map((d) => Decision.fromJson(d as Json))
-          .toList(),
+      history: history,
       awaitingContinue: json['awaiting_continue'] as bool,
+      dayComplete: dayComplete,
     );
     state.validate(story);
     return state;
@@ -141,6 +160,10 @@ class GameState {
   final Set<String> flags;
   final List<Decision> history;
   final bool awaitingContinue;
+
+  /// A day has ended: its report shows until the player starts the next
+  /// day, whose first encounter is already the cursor.
+  final bool dayComplete;
   bool get complete => encounterId == 'report';
   bool get depleted => energy == 0;
   Decision? get pending => awaitingContinue ? history.last : null;
@@ -153,6 +176,7 @@ class GameState {
     Set<String>? flags,
     List<Decision>? history,
     bool? awaitingContinue,
+    bool? dayComplete,
   }) => GameState(
     storyId: storyId,
     name: name,
@@ -164,6 +188,7 @@ class GameState {
     flags: flags ?? this.flags,
     history: history ?? this.history,
     awaitingContinue: awaitingContinue ?? this.awaitingContinue,
+    dayComplete: dayComplete ?? this.dayComplete,
   );
 
   void validate(Story story) {
@@ -180,10 +205,14 @@ class GameState {
         trust.keys.any((id) => !npcNames.containsKey(id)) ||
         trust.values.any((v) => v < -5 || v > 5) ||
         (!complete && !story.encounters.containsKey(encounterId)) ||
-        (awaitingContinue && (history.isEmpty || complete))) {
+        (awaitingContinue && (history.isEmpty || complete)) ||
+        (dayComplete && (awaitingContinue || complete || history.isEmpty))) {
       throw const FormatException('Save state is invalid.');
     }
     var expected = story.start;
+    // Replay what each decision knew, so a locked choice can't be forged.
+    final knownFlags = <String>{};
+    final knownTrust = {for (final id in npcNames.keys) id: 0};
     for (final decision in history) {
       if (decision.encounterId != expected ||
           decision.attributeValue < 1 ||
@@ -191,6 +220,13 @@ class GameState {
         throw const FormatException('Invalid decision history.');
       }
       final choice = decision.choice(story);
+      if (!choice.available(knownFlags, knownTrust)) {
+        throw const FormatException('Saved choice was not available.');
+      }
+      knownFlags.addAll(decision.outcome(story).effects.flags);
+      for (final entry in decision.trustChanges.entries) {
+        knownTrust[entry.key] = (knownTrust[entry.key] ?? 0) + entry.value;
+      }
       if ((choice.resolution == Resolution.dice) != (decision.roll != null) ||
           (decision.roll != null &&
               (decision.roll! < 1 || decision.roll! > 20)) ||
@@ -205,10 +241,21 @@ class GameState {
         (awaitingContinue ? history.last.encounterId : expected)) {
       throw const FormatException('Save cursor does not match history.');
     }
+    // A day report only sits on a day boundary. After the player starts
+    // the next day, the cursor is still on that boundary, without a report.
+    final crossed =
+        history.isNotEmpty &&
+        !awaitingContinue &&
+        !complete &&
+        story.encounters[encounterId]!.day >
+            story.encounters[history.last.encounterId]!.day;
+    if (dayComplete && !crossed) {
+      throw const FormatException('Save day does not match history.');
+    }
   }
 
   String encode() => jsonEncode({
-    'version': 1,
+    'version': saveVersion,
     'story': storyId,
     'name': name,
     'encounter': encounterId,
@@ -219,5 +266,6 @@ class GameState {
     'flags': flags.toList()..sort(),
     'history': history.map((decision) => decision.toJson()).toList(),
     'awaiting_continue': awaitingContinue,
+    'day_complete': dayComplete,
   });
 }

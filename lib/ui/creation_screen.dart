@@ -272,7 +272,7 @@ class _CreationScreenState extends State<CreationScreen> {
       ),
       const SizedBox(height: 16),
       const Text(
-        'One playable Monday. Three coworkers.\nNo timers. Your choices are saved.',
+        'Monday and Tuesday. Three coworkers.\nNo timers. Your choices are saved.',
         style: TextStyle(fontSize: 12, height: 1.6, color: muted),
       ),
     ],
@@ -294,7 +294,7 @@ class _CreationScreenState extends State<CreationScreen> {
                 form,
                 const SizedBox(height: 16),
                 const Text(
-                  'One playable Monday. Three coworkers. Your choices are saved.',
+                  'Monday and Tuesday. Three coworkers. Your choices are saved.',
                   style: TextStyle(fontSize: 12, height: 1.5, color: muted),
                 ),
                 const SizedBox(height: 12),

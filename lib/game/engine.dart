@@ -27,7 +27,7 @@ class GameEngine {
   }
 
   GameState resolve(GameState state, String choiceId, {int? forcedRoll}) {
-    if (state.awaitingContinue || state.complete) {
+    if (state.awaitingContinue || state.complete || state.dayComplete) {
       throw StateError('The current encounter is already resolved.');
     }
     final encounter = story.encounters[state.encounterId]!;
@@ -35,6 +35,9 @@ class GameEngine {
       (c) => c.id == choiceId,
       orElse: () => throw ArgumentError('Unknown choice: $choiceId'),
     );
+    if (!choice.available(state.flags, state.trust)) {
+      throw ArgumentError('Choice is not available: $choiceId');
+    }
     final mods = modifiers(state, choice);
     final roll = choice.resolution == Resolution.dice
         ? (forcedRoll ?? rollD20())
@@ -90,7 +93,13 @@ class GameEngine {
     return state.copyWith(
       encounterId: next,
       awaitingContinue: false,
-      energy: newDay ? 10 : state.energy,
+      dayComplete: newDay,
     );
+  }
+
+  /// Leaves the day report. Energy restores overnight; nothing else does.
+  GameState beginDay(GameState state) {
+    if (!state.dayComplete) throw StateError('No day has ended.');
+    return state.copyWith(dayComplete: false, energy: 10);
   }
 }

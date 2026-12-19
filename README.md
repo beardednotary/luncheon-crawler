@@ -3,9 +3,10 @@
 **No dragons. Just middle management.**
 
 A Flutter narrative comedy RPG about surviving your first year at Synergent
-Solutions. This initial build is a complete, replayable Monday: create an
-employee, meet Marlene, Gary and Judy, navigate nine possible choices, and receive
-a performance report based on what actually happened.
+Solutions. This build plays Monday and Tuesday: create an employee, meet
+Marlene, Gary and Judy, get your badge, computer and supplies, then spend
+Tuesday working out what “the Henderson thing” is. Each day ends with a
+performance report based on what actually happened.
 
 ## Run
 
@@ -41,8 +42,10 @@ result before Continue. Reopening resumes that outcome. There is no account,
 backend, timer, energy purchase, or payment integration. Browser saves belong to
 the current browser and origin; a different port/profile has a separate save.
 
-The Monday prototype ends with a personalized report. Tuesday–Friday and the
-full-year campaign are future content, not hidden behind a working paywall.
+Each day ends with a personalized report; Start Tuesday restores Energy and
+keeps everything else. Wednesday–Friday and the full-year campaign are future
+content, not hidden behind a working paywall. Saves from the Monday-only build
+are migrated.
 
 ## Validate
 
@@ -53,8 +56,9 @@ flutter test
 flutter build web --release
 ```
 
-The tests cover the narrative engine, 19 valid starting builds and 2,052 complete
-branch/extreme-roll combinations, persistence and error recovery, and the main
+The tests cover the narrative engine, 19 valid starting builds, 2,052 complete
+Monday branch/extreme-roll combinations and every distinct Monday ending through
+Tuesday, save migration, locked choices, persistence and error recovery, and the main
 phone/desktop UI flow. GitHub Actions runs formatting, analysis, tests and the
 web build. Native platform builds and device storage still need device testing.
 
@@ -67,7 +71,7 @@ builds exclude these controls.
 - [Product baseline and roadmap](docs/product.md)
 - [Architecture, save behavior and story format](docs/architecture.md)
 - [Personnel interface visual system](docs/visual-system.md)
-- [Authored Monday encounters](assets/story/monday.json)
+- [Authored Monday and Tuesday encounters](assets/story/week_one.json)
 
 Narrative JSON, game rules, storage and UI are separate. Scene/portrait artwork
 is code-drawn cut paper with light puppet animation (it stops under reduced

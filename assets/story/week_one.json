@@ -1,0 +1,1331 @@
+{
+  "version": 1,
+  "id": "week_one_v1",
+  "replaces": [
+    "monday_v1"
+  ],
+  "start": "mon_01",
+  "days": [
+    {
+      "day": 1,
+      "name": "Monday",
+      "theme": "Welcome aboard",
+      "report": {
+        "eyebrow": "Monday complete · You made it",
+        "title": "Congratulations.\nStill employed.",
+        "subtitle": "The bar was low. The paperwork was not.",
+        "facts": [
+          {
+            "label": "Computer access",
+            "cases": [
+              {
+                "when": {
+                  "flag": "computer_active"
+                },
+                "text": "Active. An organizational first."
+              }
+            ],
+            "otherwise": "Loaner provided. Permanence pending."
+          },
+          {
+            "label": "Badge",
+            "cases": [
+              {
+                "when": {
+                  "flag": "temp_badge"
+                },
+                "text": "Consultant. Allegedly."
+              },
+              {
+                "when": {
+                  "flag": "marlene_favor"
+                },
+                "text": "Issued through an unofficial exception."
+              }
+            ],
+            "otherwise": "Access by managerial escort."
+          }
+        ],
+        "notes": [
+          {
+            "when": {
+              "flag": "judy_ally"
+            },
+            "text": "Employee demonstrated the rare ability to ask for help. Judy has informally adopted them. This is not covered by our benefits package."
+          },
+          {
+            "when": {
+              "flag": "knows_supply_process"
+            },
+            "text": "Employee located a current form without supervision. We will be moving it immediately to preserve organizational balance."
+          },
+          {
+            "when": {
+              "flag": "judy_respect"
+            },
+            "text": "Employee asked a reasonable question about an unreasonable process. Management is monitoring this development."
+          },
+          {
+            "when": {
+              "flag": "heard_judy_history"
+            },
+            "text": "Employee sat through the full history of the 2009 reorganization. We consider this sufficient evidence of commitment."
+          },
+          {
+            "when": {
+              "flag": "archive_detour"
+            },
+            "text": "Employee recovered an obsolete form. Their contribution to corporate archaeology has been noted."
+          }
+        ],
+        "otherwise_note": "Employee survived an encounter with the supply authorization process. Supplies have been approved. Opinions remain under review.",
+        "stamp": "Continued employment approved"
+      }
+    },
+    {
+      "day": 2,
+      "name": "Tuesday",
+      "theme": "Other duties as assigned",
+      "report": {
+        "eyebrow": "Tuesday complete · Other duties performed",
+        "title": "Two days in.\nStill employed.",
+        "subtitle": "Nobody knows exactly what you do. That is job security.",
+        "facts": [
+          {
+            "label": "The Henderson thing",
+            "cases": [
+              {
+                "when": {
+                  "flag": "fern_procedure"
+                },
+                "text": "Documented. One page. Initialed."
+              },
+              {
+                "when": {
+                  "flag": "shared_custody"
+                },
+                "text": "Repotted. Under joint custody with Reception."
+              },
+              {
+                "when": {
+                  "flag": "credited_marlene"
+                },
+                "text": "Handled by Marlene. Credited by you."
+              },
+              {
+                "when": {
+                  "flag": "lobby_soil"
+                },
+                "text": "Repotted, mostly. Lobby carpet under review."
+              }
+            ],
+            "otherwise": "Handled. Documentation is eleven pages."
+          },
+          {
+            "label": "IT relations",
+            "cases": [
+              {
+                "when": {
+                  "flag": "favor_repaid"
+                },
+                "text": "Favor repaid in boxes."
+              },
+              {
+                "when": {
+                  "flag": "henderson_reminder"
+                },
+                "text": "A seven-year reminder, finally answered."
+              },
+              {
+                "when": {
+                  "flag": "freed_reindeer"
+                },
+                "text": "One reindeer liberated from the server closet."
+              }
+            ],
+            "otherwise": "Status: OK."
+          }
+        ],
+        "notes": [
+          {
+            "when": {
+              "flag": "judy_confidant"
+            },
+            "text": "Employee was told the full Henderson story. Judy does not tell it to just anyone. Please do not ask her to tell it to you."
+          },
+          {
+            "when": {
+              "flag": "fern_procedure"
+            },
+            "text": "Employee converted a vague request into a one-page procedure. Strategy has asked to borrow the template for their own vague requests."
+          },
+          {
+            "when": {
+              "flag": "credited_marlene"
+            },
+            "text": "Employee gave credit to a colleague, voluntarily, on a recorded call. HR is reviewing whether this is allowed."
+          },
+          {
+            "when": {
+              "flag": "shared_custody"
+            },
+            "text": "Employee repotted a fourteen-year-old fern and negotiated a custody arrangement with Reception. Facilities maintains that plants are not in scope."
+          },
+          {
+            "when": {
+              "flag": "lobby_soil"
+            },
+            "text": "Employee completed the assignment and a significant portion of the lobby. Results were mixed. The fern’s were excellent."
+          }
+        ],
+        "otherwise_note": "Employee took care of the Henderson thing. Nobody is completely sure what it was. This is consistent with company tradition.",
+        "stamp": "Other duties: performed"
+      },
+      "teaser": {
+        "title": "Next on the agenda: The Mandatory Voluntary Luncheon.",
+        "text": "Wednesday is still being written. Your personnel file is saved. You can revisit it, or start a new career from the menu to try a different approach."
+      }
+    }
+  ],
+  "encounters": [
+    {
+      "id": "mon_01",
+      "day": 1,
+      "time": "9:02 AM",
+      "title": "The Keeper of Credentials",
+      "npc": "marlene",
+      "role": "Reception · Keeper of the visitor lanyards",
+      "scene": "reception",
+      "quest": "Obtain your employee badge.",
+      "sign": "EMPLOYEES MUST BE ACCOMPANIED BY EMPLOYEES",
+      "paragraphs": [
+        "The lobby smells like burnt coffee and freshly laminated disappointment. Somewhere, a printer is losing an argument.",
+        "Behind the reception desk sits a woman whose nameplate reads MARLENE. Beneath it, a smaller plaque reads: I JUST WORK HERE.",
+        "You explain that today is your first day. She gives you the look of someone who has survived several thousand of them."
+      ],
+      "dialogue": "“Wonderful. Employee ID?”\n\nYou explain that you haven't received one.\n\n“Well, I can't issue a badge without an employee ID.”\n\nHow do you get an employee ID?\n\n“You need a badge to access Human Resources.”",
+      "closing": "She smiles. The conversation appears to be over.",
+      "choices": [
+        {
+          "id": "temporary_badge",
+          "text": "Ask about a temporary visitor badge.",
+          "hint": "There has to be a loophole in the lanyard economy.",
+          "resolution": "stat_gate",
+          "attribute": "wits",
+          "threshold": 3,
+          "success": {
+            "title": "Consultant. Technically.",
+            "text": "Marlene opens a drawer that was apparently available this entire time. She hands you a badge labeled CONSULTANT. You are now technically more important than your supervisor.\n\n“Don't get comfortable,” she says. The badge expires at lunch.",
+            "next": "mon_02",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "temp_badge"
+              ]
+            },
+            "record": "Temporary Authority",
+            "note": "Obtained a consultant badge without demonstrating a single consultable skill."
+          },
+          "failure": {
+            "title": "Employee retrieval service",
+            "text": "“Visitors need a host.” You ask who your host is. “Someone with a badge.”\n\nTwenty-three minutes later, a manager finds you in the lobby. Your first official achievement is being retrieved.",
+            "next": "mon_02",
+            "effects": {
+              "energy": -2,
+              "flags": [
+                "escorted"
+              ]
+            },
+            "record": "Collected from Reception",
+            "note": "Was located and delivered to the correct department. Like a parcel."
+          }
+        },
+        {
+          "id": "compliment_procedure",
+          "text": "Admire her impressive command of procedure.",
+          "hint": "A little professional appreciation. Applied strategically.",
+          "resolution": "stat_gate",
+          "attribute": "charm",
+          "threshold": 3,
+          "success": {
+            "title": "An undocumented exception",
+            "text": "Marlene lowers her glasses. “At least somebody appreciates standards.”\n\nShe makes you a badge, then slides it under the desk divider as though she's moving contraband. “This never happened.”\n\nYou have been employed for four minutes and already have a secret.",
+            "next": "mon_02",
+            "effects": {
+              "trust": {
+                "marlene": 1
+              },
+              "flags": [
+                "marlene_favor"
+              ]
+            },
+            "record": "Exception to the Rule",
+            "note": "Established diplomatic relations with Reception. Officially, nothing happened."
+          },
+          "failure": {
+            "title": "Compliment under review",
+            "text": "“Flattery isn't a form of identification.” Marlene writes something on a sticky note and attaches it to another sticky note.\n\nEventually, a manager escorts you upstairs. Your enthusiasm has been forwarded to the relevant department.",
+            "next": "mon_02",
+            "effects": {
+              "energy": -2,
+              "flags": [
+                "escorted"
+              ]
+            },
+            "record": "Unverified Enthusiasm",
+            "note": "Submitted a compliment without the appropriate supporting documents."
+          }
+        },
+        {
+          "id": "wait_patiently",
+          "text": "Sit down. Become someone else's problem.",
+          "hint": "Guaranteed entry. Eventually. Costs 2 Energy.",
+          "resolution": "automatic",
+          "attribute": "grit",
+          "success": {
+            "title": "Successfully retrieved",
+            "text": "You sit beneath a poster reading TAKE OWNERSHIP. You take ownership of a chair.\n\nTwenty-three minutes later, a manager appears. “There you are!”\n\nYou have been in the same place the entire time. This is apparently excellent news.",
+            "next": "mon_02",
+            "effects": {
+              "energy": -2,
+              "flags": [
+                "escorted"
+              ]
+            },
+            "record": "Strategic Sitting",
+            "note": "Let a broken process become a management problem."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mon_02",
+      "day": 1,
+      "time": "9:17 AM",
+      "title": "The Ticketmaster",
+      "npc": "gary",
+      "role": "IT Support · Has already tried turning it off",
+      "scene": "it",
+      "quest": "Get a working computer. To request a working computer.",
+      "sign": "HAVE YOU TRIED LOWERING YOUR EXPECTATIONS?",
+      "paragraphs": [
+        "Gary's cubicle is illuminated by three monitors, none of which appear to be doing anything useful. His mug says NO. It may be a mission statement.",
+        "He examines your onboarding paperwork with the weary concentration of a man identifying a new species of problem."
+      ],
+      "dialogue": "“Can't activate your computer. Your account doesn't exist.”\n\nYou explain that your account is supposed to be created today.\n\n“Correct. Through the employee portal.”\n\nYou stare at him.\n\n“Which you access from your computer,” he adds helpfully.",
+      "closing": "His cursor hovers over RESOLVED. You haven't asked a question yet.",
+      "variants": [
+        {
+          "when": {
+            "flag": "temp_badge"
+          },
+          "text": "Gary spots your CONSULTANT badge. “Oh. They pay you to tell us this doesn't work?” For a moment, you have his attention."
+        },
+        {
+          "when": {
+            "flag": "marlene_favor"
+          },
+          "text": "Marlene has called ahead. “She doesn't do that for people,” Gary says. You decide not to explain."
+        },
+        {
+          "when": {
+            "flag": "escorted"
+          },
+          "text": "Your escort leaves you with Gary like an unattended suitcase. “This one's new,” they say. Gary had gathered that."
+        }
+      ],
+      "choices": [
+        {
+          "id": "circular_dependency",
+          "text": "Explain the circular dependency.",
+          "hint": "The computer needs an account. The account needs a computer.",
+          "resolution": "dice",
+          "attribute": "wits",
+          "threshold": 12,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "temp_badge"
+              },
+              "amount": 2,
+              "reason": "Consultant badge: presumed expertise"
+            }
+          ],
+          "success": {
+            "title": "A ticket to nowhere, resolved",
+            "text": "Gary looks between you and the screen. “Technically, that's a known issue.”\n\nHe types six characters. Your account appears.\n\n“Don't tell anyone I can do that.” The company now contains two systems: the official one and Gary.",
+            "next": "mon_03",
+            "effects": {
+              "reputation": 2,
+              "flags": [
+                "computer_active",
+                "spotted_dependency"
+              ]
+            },
+            "record": "Circular Reasoning",
+            "note": "Resolved an impossible IT dependency by explaining that it was impossible."
+          },
+          "failure": {
+            "title": "A workaround with wheels",
+            "text": "“It's not circular. It's sequential.” Gary closes the ticket.\n\nHe lends you a laptop marked TRAINING ONLY. It runs, provided you don't unplug it or ask it to do anything ambitious. You can work. This is classified as a success by IT.",
+            "next": "mon_03",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "temporary_workaround"
+              ]
+            },
+            "record": "Known Issue",
+            "note": "Became part of a workaround. Permanent resolution: pending."
+          }
+        },
+        {
+          "id": "gary_expertise",
+          "text": "Ask what someone with his expertise would do.",
+          "hint": "Every wizard wants someone to notice the wizardry.",
+          "resolution": "dice",
+          "attribute": "charm",
+          "threshold": 12,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "marlene_favor"
+              },
+              "amount": 1,
+              "reason": "Marlene called ahead"
+            }
+          ],
+          "success": {
+            "title": "Technical debt. Personal debt.",
+            "text": "Gary sits up a little. “Well, if it were me...”\n\nThree minutes later, your computer works. He describes the workaround in detail. You understand about a third of it and nod through the rest.\n\n“I might need a favor later.” He has not specified a deadline or a statute of limitations.",
+            "next": "mon_03",
+            "effects": {
+              "trust": {
+                "gary": 1
+              },
+              "flags": [
+                "computer_active",
+                "gary_favor_owed"
+              ]
+            },
+            "record": "Friends in Low Bandwidth",
+            "note": "Made an ally in IT. Terms and conditions of the favor remain undisclosed."
+          },
+          "failure": {
+            "title": "Expertly deferred",
+            "text": "“Someone with my expertise would submit a ticket.”\n\nHe does, however, find you a loaner. It bears the sticker PROPERTY OF A COMPANY WE ACQUIRED. Nobody remembers which one. You now have access and several follow-up questions.",
+            "next": "mon_03",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "temporary_workaround"
+              ]
+            },
+            "record": "Expert Advice Received",
+            "note": "Learned that the answer to a ticket is frequently another ticket."
+          }
+        },
+        {
+          "id": "paper_alternative",
+          "text": "Request the paper-based alternative.",
+          "hint": "You have hands. They have forms. This can be arranged.",
+          "resolution": "dice",
+          "attribute": "grit",
+          "threshold": 8,
+          "success": {
+            "title": "Fourteen pages of progress",
+            "text": "Gary produces a form so old it asks for your fax number. You fill in every box. Even the one marked OFFICE USE ONLY. You are in an office.\n\nGary activates your account while you sign the final page. The paperwork has won, but so have you.",
+            "next": "mon_03",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "computer_active",
+                "paperwork_pending"
+              ]
+            },
+            "record": "Paper Trailblazer",
+            "note": "Completed fourteen pages to receive six characters of computer access."
+          },
+          "failure": {
+            "title": "Please print legibly",
+            "text": "Page eleven refers to an appendix that no longer exists. Gary accepts your partial submission and lends you the training laptop.\n\nYour permanent account is pending. Your paperwork is pending. You suspect the company itself may be pending.",
+            "next": "mon_03",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "temporary_workaround",
+                "paperwork_pending"
+              ]
+            },
+            "record": "Appendix Not Found",
+            "note": "Reached page eleven before discovering that page twelve was a philosophical question."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mon_03",
+      "day": 1,
+      "time": "11:43 AM",
+      "title": "The Keeper of Institutional Knowledge",
+      "npc": "judy",
+      "role": "Accounting · Twenty-seven years. She'll mention it.",
+      "scene": "accounting",
+      "quest": "Obtain authorization for workstation supplies.",
+      "sign": "A LACK OF PLANNING ON YOUR PART REQUIRES FORM 8B",
+      "paragraphs": [
+        "Judy has worked here for twenty-seven years. You know this because she tells you before you've finished introducing yourself.",
+        "Her desk contains seventeen framed photographs, a bowl of hard candy, and a rubber stamp the size of a paperback novel."
+      ],
+      "dialogue": "“Honey, I was here when this company was just three folding tables and a lawsuit.”\n\nShe examines your supply request.\n\n“Oh, sweetheart. That's the old form.”\n\nYou explain that Gary gave it to you eleven minutes ago.\n\n“Exactly.”",
+      "closing": "She hasn't denied your request yet. The stamp is simply resting in a threatening position.",
+      "variants": [
+        {
+          "when": {
+            "flag": "paperwork_pending"
+          },
+          "text": "Judy recognizes the fourteen-page IT form. “Oh, you poor thing. We discontinued those in March.” She pushes the candy bowl toward you."
+        },
+        {
+          "when": {
+            "flag": "computer_active"
+          },
+          "text": "“You already have a working computer?” For the first time today, someone sounds impressed."
+        },
+        {
+          "when": {
+            "flag": "temporary_workaround"
+          },
+          "text": "Judy sees the loaner laptop. “That used to belong to our efficiency consultant.” She pauses. “We don't have one anymore.”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "learn_procedure",
+          "text": "Ask Judy to teach you the correct procedure.",
+          "hint": "Twenty-seven years of knowledge. One bowl of candy.",
+          "resolution": "dice",
+          "attribute": "charm",
+          "threshold": 12,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "paperwork_pending"
+              },
+              "amount": 1,
+              "reason": "Solidarity over obsolete paperwork"
+            }
+          ],
+          "success": {
+            "title": "The real employee handbook",
+            "text": "Judy puts down the stamp. “Nobody asks anymore.”\n\nShe shows you the current form, the unofficial form, and the form you use when the current form is wrong. She tells you which manager actually signs things.\n\n“Come to me tomorrow. We'll sort you out.” You leave with supplies and something considerably more useful.",
+            "next": "tue_01",
+            "effects": {
+              "trust": {
+                "judy": 2
+              },
+              "flags": [
+                "judy_ally",
+                "supplies_authorized"
+              ]
+            },
+            "record": "Institutional Ally",
+            "note": "Asked before assuming. Judy has offered to help with tomorrow's paperwork."
+          },
+          "failure": {
+            "title": "An introductory seminar",
+            "text": "Judy begins with the reorganization of 2009. Forty minutes later, you understand neither the form nor the reorganization, but you do understand why she keeps the stamp so close.\n\nShe signs your request anyway. “We'll get you there, honey.”",
+            "next": "tue_01",
+            "effects": {
+              "energy": -1,
+              "trust": {
+                "judy": 1
+              },
+              "flags": [
+                "heard_judy_history",
+                "supplies_authorized"
+              ]
+            },
+            "record": "Orientation, Extended",
+            "note": "Heard the long version of Judy's story. There will be a longer version."
+          }
+        },
+        {
+          "id": "find_form",
+          "text": "Find the updated form yourself.",
+          "hint": "Somewhere in this building, a filing system is telling the truth.",
+          "resolution": "dice",
+          "attribute": "wits",
+          "threshold": 12,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "computer_active"
+              },
+              "amount": 1,
+              "reason": "Working access to the document directory"
+            }
+          ],
+          "success": {
+            "title": "Version final. FINAL. v6.",
+            "text": "You find the current form inside a folder called OLD / DO NOT USE.\n\nJudy inspects it. “Well, look at you.” Her approval is small, but unmistakable.\n\nYou bookmark the folder. Tomorrow's bureaucracy will have to find a new hiding place.",
+            "next": "tue_01",
+            "effects": {
+              "reputation": 2,
+              "flags": [
+                "knows_supply_process",
+                "supplies_authorized"
+              ]
+            },
+            "record": "Against All Filing Odds",
+            "note": "Located the current supply form. Its location is now a professional advantage."
+          },
+          "failure": {
+            "title": "The archive strikes back",
+            "text": "You return with a pristine copy of a form retired in 2017. Judy recognizes it fondly.\n\n“That was a good form.” She files it under NOSTALGIA, then hands you the correct one. Your supplies are approved. Your research methods require development.",
+            "next": "tue_01",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "archive_detour",
+                "supplies_authorized"
+              ]
+            },
+            "record": "Corporate Archaeologist",
+            "note": "Unearthed a form from 2017. Historically significant. Administratively useless."
+          }
+        },
+        {
+          "id": "challenge_paperwork",
+          "text": "Calmly ask why a stapler needs authorization.",
+          "hint": "Respect the keeper. Question the gate.",
+          "resolution": "dice",
+          "attribute": "composure",
+          "threshold": 16,
+          "success": {
+            "title": "A reasonable question",
+            "text": "Judy studies you. Then she laughs.\n\n“Because someone ordered two hundred in 2014, and now we all live like this.”\n\nShe stamps APPROVED so hard the candy shifts. “Ask good questions. Just make sure you're asking the right person.” You think you just did.",
+            "next": "tue_01",
+            "effects": {
+              "reputation": 1,
+              "trust": {
+                "judy": 1
+              },
+              "flags": [
+                "judy_respect",
+                "supplies_authorized"
+              ]
+            },
+            "record": "Respectful Dissent",
+            "note": "Questioned the process without making the person the problem. Judy noticed."
+          },
+          "failure": {
+            "title": "Feedback has been noted",
+            "text": "“I didn't invent the process, sweetheart. I just keep it from eating people.”\n\nThe silence that follows is educational. You apologize. She signs your request and gives you a peppermint.\n\nYou have your supplies, a small dent in your reputation, and a better idea of what Judy does all day.",
+            "next": "tue_01",
+            "effects": {
+              "reputation": -1,
+              "flags": [
+                "challenged_process",
+                "supplies_authorized"
+              ]
+            },
+            "record": "Process Improvement Suggestion",
+            "note": "Learned that the gatekeeper is sometimes the only thing keeping the gate off your foot."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tue_01",
+      "day": 2,
+      "time": "8:56 AM",
+      "title": "The Sticky Note of Destiny",
+      "npc": "marlene",
+      "role": "Reception · Routes the calls. Does not explain them.",
+      "scene": "reception",
+      "quest": "Find out what “the Henderson thing” is.",
+      "sign": "PLEASE SIGN IN. PLEASE SIGN OUT. PLEASE.",
+      "paragraphs": [
+        "Tuesday arrives on schedule, which makes it the only thing in the building that does.",
+        "Marlene waves you over with a yellow sticky note held at arm’s length, as though it might be contagious. It is from Keith in Strategy. Keith is your manager. You have not met Keith. Keith is at an offsite. Keith is always at an offsite."
+      ],
+      "dialogue": "The note reads: “Can you take care of the Henderson thing? Thx. —K”\n\n“He left it on my monitor at six this morning,” Marlene says. “On top of my other sticky notes.”\n\nYou ask what the Henderson thing is.\n\n“Honey, I just route them.”",
+      "closing": "She turns back to the phones. Somewhere in this building, a Henderson thing is waiting for you.",
+      "variants": [
+        {
+          "when": {
+            "flag": "temp_badge"
+          },
+          "text": "Your CONSULTANT badge expired at lunch yesterday. Marlene notices you are still wearing it. “Bold,” she says, and lets it go."
+        },
+        {
+          "when": {
+            "flag": "marlene_favor"
+          },
+          "text": "Marlene slides a coffee across the desk without comment. Yesterday’s exception appears to have become a policy."
+        },
+        {
+          "when": {
+            "flag": "escorted"
+          },
+          "text": "“Look at you, arriving all on your own,” Marlene says. She sounds genuinely proud."
+        }
+      ],
+      "choices": [
+        {
+          "id": "ask_marlene",
+          "text": "Ask Marlene who Henderson is.",
+          "hint": "She has routed every call in this building since 1998.",
+          "resolution": "stat_gate",
+          "attribute": "charm",
+          "threshold": 4,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "marlene_favor"
+              },
+              "amount": 1,
+              "reason": "Yesterday’s undocumented exception"
+            }
+          ],
+          "success": {
+            "title": "Switchboard intelligence",
+            "text": "Marlene lowers her voice. “Henderson. Accounts. Left in... 2016? Before the carpet.”\n\nShe considers. “Judy would know. Judy knows where everyone is buried.” A pause. “Figuratively.”",
+            "next": "tue_02",
+            "effects": {
+              "trust": {
+                "marlene": 1
+              },
+              "flags": [
+                "lead_judy"
+              ]
+            },
+            "record": "Switchboard Intelligence",
+            "note": "Learned from Reception that Henderson was a person. Possibly in Accounts. Definitely before the carpet."
+          },
+          "failure": {
+            "title": "Not a directory",
+            "text": "“Do I look like a directory?” She is, in fact, the directory.\n\nShe hands you the other directory, a binder last updated when the binder was purchased. It lists four Hendersons. None of them has a phone number.",
+            "next": "tue_02",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "four_hendersons"
+              ]
+            },
+            "record": "Four Hendersons, No Numbers",
+            "note": "Consulted the official staff directory. The official staff directory consulted no one."
+          }
+        },
+        {
+          "id": "visitor_log",
+          "text": "Check the visitor log for a Henderson.",
+          "hint": "Paper never forgets. It just misfiles.",
+          "resolution": "stat_gate",
+          "attribute": "wits",
+          "threshold": 3,
+          "success": {
+            "title": "Every Thursday at four",
+            "text": "Henderson, M. has signed in every Thursday at 4 p.m. for seven years. Same handwriting. Same pen. The host field says SERVER ROOM.\n\nThe most recent entry is next Thursday. You decide not to think about that yet.",
+            "next": "tue_02",
+            "effects": {
+              "reputation": 1,
+              "flags": [
+                "henderson_thursdays"
+              ]
+            },
+            "record": "Pattern Recognition",
+            "note": "Noticed a weekly visitor nobody has seen. Filed the observation under “later.”"
+          },
+          "failure": {
+            "title": "Organized by mood",
+            "text": "The visitor log appears to be organized by mood. You find a Henderson, a Hendricks, and a doodle of a horse.\n\nThe horse is quite good. The Hendersons remain at large.",
+            "next": "tue_02",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "four_hendersons"
+              ]
+            },
+            "record": "A Very Good Horse",
+            "note": "Reviewed the visitor log in full. Discovered one artist and zero answers."
+          }
+        },
+        {
+          "id": "nod_knowingly",
+          "text": "Nod like you know exactly what it means.",
+          "hint": "Confidence is a kind of information. Guaranteed. Costs 1 Energy.",
+          "resolution": "automatic",
+          "attribute": "composure",
+          "success": {
+            "title": "Assumed command",
+            "text": "“Great,” Marlene says. “Because he asked me to ask you how it’s going.”\n\nBy ten o’clock, three people have stopped you in the hall to ask about the Henderson thing. You tell each of them it is going well. You have no idea what it is. You have never been more of a manager.",
+            "next": "tue_02",
+            "effects": {
+              "energy": -1,
+              "reputation": 1,
+              "flags": [
+                "henderson_owner"
+              ]
+            },
+            "record": "Assumed Command",
+            "note": "Took ownership of a task before learning what it was. Management material."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tue_02",
+      "day": 2,
+      "time": "10:22 AM",
+      "title": "The Server Nobody Turns Off",
+      "npc": "gary",
+      "role": "IT Support · Knows where the bodies are networked",
+      "scene": "it",
+      "quest": "Ask IT what “Henderson” means. Survive the answer.",
+      "sign": "IF IT ISN’T BROKEN, DON’T TICKET IT",
+      "paragraphs": [
+        "Gary is eating a yogurt with the focus of a man defusing it. You say the word “Henderson.” He stops."
+      ],
+      "dialogue": "“Where did you hear that?”\n\nYou show him the sticky note.\n\n“HENDERSON is a server. In the closet behind the copier. Nobody’s allowed to turn it off.”\n\nYou ask why.\n\n“Nobody knows,” Gary says. “That’s why nobody’s allowed to turn it off.”",
+      "closing": "He goes back to his yogurt. The conversation has not ended. It is buffering.",
+      "variants": [
+        {
+          "when": {
+            "flag": "gary_favor_owed"
+          },
+          "text": "“Actually,” Gary says, “good timing. About that favor.” He nods at a box labeled HARDWARE DISPOSAL — DO NOT DISPOSE."
+        },
+        {
+          "when": {
+            "flag": "computer_active"
+          },
+          "text": "Your working computer received fourteen calendar invitations overnight. One is called HENDERSON SYNC. It recurs every Thursday. It has no end date."
+        },
+        {
+          "when": {
+            "flag": "temporary_workaround"
+          },
+          "text": "The training laptop has restarted itself twice this morning. Gary says that means it likes you."
+        },
+        {
+          "when": {
+            "flag": "henderson_thursdays"
+          },
+          "text": "You mention the Thursday entries in the visitor log. Gary goes very still. “The server runs a job every Thursday at four.”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "open_closet",
+          "text": "Ask to see the server closet.",
+          "hint": "It’s only scary until someone finds the light switch.",
+          "resolution": "stat_gate",
+          "attribute": "grit",
+          "threshold": 4,
+          "success": {
+            "title": "Into the closet",
+            "text": "Behind the copier, behind a coat rack, behind a door marked JANITOR (NOT ANYMORE), HENDERSON hums.\n\nTaped to its case is an index card in faded ballpoint: “Water Thursdays. —M.H.”\n\nGary reads it twice. “That can’t be about the server.” You agree. Servers do not need water. Some of them have needed prayer.",
+            "next": "tue_03",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "henderson_card"
+              ]
+            },
+            "record": "Into the Closet",
+            "note": "Located HENDERSON and a handwritten instruction that IT has decided not to apply to the hardware."
+          },
+          "failure": {
+            "title": "Seasonal obstruction",
+            "text": "The closet door is jammed shut by a box of 2012 holiday decorations. You spend twenty minutes freeing a light-up reindeer.\n\nHENDERSON remains unseen behind the door, humming smugly. The reindeer, at least, is grateful.",
+            "next": "tue_03",
+            "effects": {
+              "energy": -2,
+              "flags": [
+                "freed_reindeer"
+              ]
+            },
+            "record": "Seasonal Obstruction",
+            "note": "Liberated one reindeer from the server closet. The server itself was not available for comment."
+          }
+        },
+        {
+          "id": "repay_favor",
+          "text": "Settle yesterday’s favor first.",
+          "hint": "He did say he’d need something. He didn’t say it was a box. Guaranteed. Costs 2 Energy.",
+          "resolution": "automatic",
+          "attribute": "grit",
+          "requires": {
+            "flag": "gary_favor_owed"
+          },
+          "locked": "Only if Gary did you a favor yesterday.",
+          "success": {
+            "title": "Debt settled, box delivered",
+            "text": "The box weighs as much as a regret. You carry it to the loading dock, where a sign reads HARDWARE DISPOSAL — NOT HERE.\n\nWhen you get back, Gary is a changed man. “Henderson was a guy. Martin. Accounts. When he retired, they kept his server running because his login still owns the payroll macro.”\n\nHe lowers his voice. “Judy was his deputy.”",
+            "next": "tue_03",
+            "effects": {
+              "energy": -2,
+              "trust": {
+                "gary": 1
+              },
+              "flags": [
+                "favor_repaid",
+                "knows_martin",
+                "lead_judy"
+              ]
+            },
+            "record": "Debt Settled, Box Delivered",
+            "note": "Repaid an IT favor in physical labor. Received, in exchange, the name Martin."
+          }
+        },
+        {
+          "id": "read_logs",
+          "text": "Ask Gary to show you HENDERSON’s logs.",
+          "hint": "Somewhere in the logs, a pattern is hiding in plain text.",
+          "resolution": "stat_gate",
+          "attribute": "wits",
+          "threshold": 4,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "computer_active"
+              },
+              "amount": 1,
+              "reason": "Your computer can actually open the logs"
+            },
+            {
+              "when": {
+                "flag": "henderson_thursdays"
+              },
+              "amount": 1,
+              "reason": "You already spotted the Thursday pattern"
+            }
+          ],
+          "success": {
+            "title": "Reading the machine",
+            "text": "The logs are mostly silence, interrupted once a week: THURSDAY 16:00 — REMINDER SENT: water.txt. The reminder goes to m.henderson, a mailbox nobody has opened since 2016.\n\nGary leans back. “Seven years of a server reminding a man who isn’t here to water something.” He seems genuinely moved. Then he eats more yogurt.",
+            "next": "tue_03",
+            "effects": {
+              "reputation": 1,
+              "flags": [
+                "henderson_reminder"
+              ]
+            },
+            "record": "Reading the Machine",
+            "note": "Found a weekly reminder addressed to a retired employee. Did not delete it. Showed restraint."
+          },
+          "failure": {
+            "title": "Status: OK",
+            "text": "The logs are 3.2 gigabytes of the word OK. Gary says it is the healthiest thing he has seen all week.\n\nYou come away knowing that HENDERSON is fine, and nothing else about it.",
+            "next": "tue_03",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "logs_ok"
+              ]
+            },
+            "record": "Status: OK",
+            "note": "Reviewed the server logs. Confirmed that everything is fine, in the most unhelpful possible way."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tue_03",
+      "day": 2,
+      "time": "1:34 PM",
+      "title": "The Henderson File",
+      "npc": "judy",
+      "role": "Accounting · Was here before Henderson. Was here after.",
+      "scene": "accounting",
+      "quest": "Get the Henderson story from the one person who remembers it.",
+      "sign": "THE ANSWER IS IN THE FILE. THE FILE IS IN THE OTHER FILE.",
+      "paragraphs": [
+        "Judy is eating soup at her desk with a napkin tucked into her cardigan. The stamp stays within reach of her left hand at all times.",
+        "You say “Henderson.” Judy puts down her spoon."
+      ],
+      "dialogue": "“Martin Henderson,” she says. “Twenty-two years in Accounts. Retired in 2016. Wonderful man. Terrible handwriting.”\n\nShe reads your sticky note.\n\n“Keith sent you? Keith has never met Martin.”\n\nYou ask what the Henderson thing is.\n\n“Well,” Judy says, “that depends on how much you want to know.”",
+      "closing": "The stamp is resting. Judy is waiting to see what kind of question you ask.",
+      "variants": [
+        {
+          "when": {
+            "flag": "judy_ally"
+          },
+          "text": "“I told you to come see me today.” She already has a folder out. It is labeled HENDERSON, in her handwriting, which is excellent."
+        },
+        {
+          "when": {
+            "flag": "judy_respect"
+          },
+          "text": "“You’re the one who asked about the stapler,” Judy says. She seems pleased you have come back with another question."
+        },
+        {
+          "when": {
+            "flag": "heard_judy_history"
+          },
+          "text": "“Did I tell you about the 2009 reorganization?” You confirm that she did, at length. “Then you already know half of this.”"
+        },
+        {
+          "when": {
+            "flag": "challenged_process"
+          },
+          "text": "Judy gives you a peppermint before you say anything. Yesterday is forgiven. It is not forgotten."
+        },
+        {
+          "when": {
+            "flag": "henderson_card"
+          },
+          "text": "You mention the index card taped to the server: Water Thursdays. Judy’s expression softens. “Oh, Martin.”"
+        },
+        {
+          "when": {
+            "flag": "henderson_reminder"
+          },
+          "text": "You mention the reminder the server sends every Thursday. “I set that up,” Judy says. “Before they moved me to the third floor.”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "whole_story",
+          "text": "Ask Judy to tell you the whole story.",
+          "hint": "Not everyone gets the true version. You’ve earned it. Guaranteed.",
+          "resolution": "automatic",
+          "attribute": "charm",
+          "requires": {
+            "npc": "judy",
+            "trust_at_least": 2
+          },
+          "locked": "Judy only tells this one to people she trusts.",
+          "success": {
+            "title": "The long version, abridged",
+            "text": "Judy closes her office door, which you did not know she had.\n\n“When Martin retired, he left the company the one thing he cared about here. A fern. Fourteen years old. He asked that someone water it on Thursdays. Facilities said plants weren’t in scope. IT said it could send a reminder. I said I’d make sure.”\n\nShe sighs. “Then they moved me upstairs, and the fern went down to reception. Keith must have found Martin’s note in an old file.”\n\nShe hands you a small watering can. It is labeled HENDERSON.",
+            "next": "tue_04",
+            "effects": {
+              "trust": {
+                "judy": 1
+              },
+              "flags": [
+                "knows_fern",
+                "judy_confidant"
+              ]
+            },
+            "record": "The Long Version, Abridged",
+            "note": "Heard the true story of the Henderson thing. Was trusted with a watering can."
+          }
+        },
+        {
+          "id": "find_file",
+          "text": "Look for Henderson’s file in the archive.",
+          "hint": "Somewhere between MISC and MISC (2), the truth is filed.",
+          "resolution": "stat_gate",
+          "attribute": "wits",
+          "threshold": 4,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "knows_supply_process"
+              },
+              "amount": 1,
+              "reason": "You know where the current folders hide"
+            },
+            {
+              "when": {
+                "flag": "archive_detour"
+              },
+              "amount": 1,
+              "reason": "Experienced corporate archaeologist"
+            },
+            {
+              "when": {
+                "flag": "knows_martin"
+              },
+              "amount": 1,
+              "reason": "Gary gave you a first name"
+            }
+          ],
+          "success": {
+            "title": "RE: RE: RE: Fern",
+            "text": "The file is in a drawer labeled MISC (2). Inside: a retirement card, a pension form, and a memo titled RE: RE: RE: FERN.\n\nThe memo explains everything in nine replies. The Henderson thing is a fern. It lives in reception. It is fourteen years old and on its fourth office.\n\nJudy reads over your shoulder. “I wrote reply six,” she says, with some pride.",
+            "next": "tue_04",
+            "effects": {
+              "reputation": 1,
+              "flags": [
+                "knows_fern",
+                "read_fern_memo"
+              ]
+            },
+            "record": "RE: RE: RE: Found It",
+            "note": "Located a nine-reply email thread about a plant. Read all nine replies."
+          },
+          "failure": {
+            "title": "The other Henderson",
+            "text": "You find a file labeled HENDERSON. It concerns the Henderson account, a client that left in 2011 and still receives a holiday card every year.\n\nJudy gently takes it from you. “Wrong Henderson, sweetheart. Good guess, though.” She points down the stairs. “Go and look at the plant in reception.”",
+            "next": "tue_04",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "fern_hint"
+              ]
+            },
+            "record": "The Other Henderson",
+            "note": "Found the wrong Henderson. Judy redirected you toward the right one, and a plant."
+          }
+        },
+        {
+          "id": "ask_plainly",
+          "text": "Ask Judy plainly what Keith wants done.",
+          "hint": "Sometimes the shortest question is the hardest one to ask.",
+          "resolution": "stat_gate",
+          "attribute": "composure",
+          "threshold": 4,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "judy_respect"
+              },
+              "amount": 1,
+              "reason": "She liked your last question"
+            }
+          ],
+          "success": {
+            "title": "Requirements gathered",
+            "text": "“Keith wants it handled so he can stop thinking about it,” Judy says. “Which means he wants somebody to care about it so he doesn’t have to.”\n\nShe writes on a fresh sticky note and presses it over Keith’s: THE FERN. RECEPTION. THURSDAYS.\n\n“There,” she says. “Now it’s a task. Before, it was a feeling.”",
+            "next": "tue_04",
+            "effects": {
+              "trust": {
+                "judy": 1
+              },
+              "flags": [
+                "fern_hint",
+                "clear_brief"
+              ]
+            },
+            "record": "Requirements Gathered",
+            "note": "Asked what the task actually was. Received a sticky note that answered it in four words."
+          },
+          "failure": {
+            "title": "Strategic ambiguity",
+            "text": "“What does Keith want?” Judy repeats. She laughs until she has to take her glasses off.\n\n“Oh, honey. Nobody knows what Keith wants.” She dabs her eyes and points toward the stairs. “Start with the plant in reception.”",
+            "next": "tue_04",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "fern_hint"
+              ]
+            },
+            "record": "Strategic Ambiguity",
+            "note": "Asked what management wanted. Learned that this is the question."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tue_04",
+      "day": 2,
+      "time": "4:47 PM",
+      "title": "The Henderson Thing",
+      "npc": "marlene",
+      "role": "Reception · Unofficial custodian of the lobby fern",
+      "scene": "reception",
+      "quest": "Take care of the Henderson thing before Keith’s five o’clock check-in.",
+      "sign": "PLANTS ARE NOT IN SCOPE",
+      "paragraphs": [
+        "The fern sits beside the reception desk, where it has always been, if by always you mean since 2019. It is brown at the edges and green at the heart, like most of the staff.",
+        "Taped to its pot is a new label in Keith’s handwriting: CARE OF: NEW HIRE."
+      ],
+      "dialogue": "Marlene watches you walk up to it. “Oh. So that’s the Henderson thing.”\n\nYou ask if she knew.\n\n“I’ve been watering it for five years,” she says. “Nobody asked. I just didn’t want it to die in front of me.”\n\nKeith’s check-in is at five. It is 4:47.",
+      "closing": "The fern waits. It has been waiting since 2016.",
+      "variants": [
+        {
+          "when": {
+            "flag": "knows_fern"
+          },
+          "text": "You know the whole story now: Martin, the Thursdays, the four offices. The fern seems to know that you know."
+        },
+        {
+          "when": {
+            "flag": "henderson_owner"
+          },
+          "text": "Nine people asked you about the Henderson thing today. You told all of them it was going well. You are about to find out whether it is."
+        },
+        {
+          "when": {
+            "flag": "freed_reindeer"
+          },
+          "text": "Someone has placed the light-up reindeer from the server closet beside the fern. Nobody admits to doing this."
+        }
+      ],
+      "choices": [
+        {
+          "id": "repot",
+          "text": "Water it properly, and repot it while you’re at it.",
+          "hint": "Fourteen years in the same pot. It’s time.",
+          "resolution": "dice",
+          "attribute": "grit",
+          "threshold": 12,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "knows_fern"
+              },
+              "amount": 2,
+              "reason": "You know exactly what this plant has been through"
+            },
+            {
+              "when": {
+                "flag": "freed_reindeer"
+              },
+              "amount": 1,
+              "reason": "Recent experience extracting things from tight spaces"
+            }
+          ],
+          "success": {
+            "title": "Root cause analysis",
+            "text": "You find a bigger pot in the supply closet, on the shelf Judy authorized yesterday without either of you knowing why. The fern comes out root-bound and furious. It goes back in with room to grow.\n\nMarlene applauds once, very quietly. “I’ll do Thursdays,” she says. “You do the hard parts.”",
+            "next": "report",
+            "effects": {
+              "energy": -2,
+              "reputation": 2,
+              "trust": {
+                "marlene": 1
+              },
+              "flags": [
+                "fern_saved",
+                "shared_custody"
+              ]
+            },
+            "record": "Root Cause Analysis",
+            "note": "Repotted a fourteen-year-old fern. Now shares custody with Reception."
+          },
+          "failure": {
+            "title": "Soil distribution event",
+            "text": "The fern does not want to leave its pot. The pot does not want to leave the fern. The soil, it turns out, wants to see the lobby.\n\nThe fern is fine. If anything, it looks delighted. Marlene hands you a dustpan. “Every hero starts somewhere.”",
+            "next": "report",
+            "effects": {
+              "energy": -2,
+              "reputation": -1,
+              "flags": [
+                "fern_saved",
+                "lobby_soil"
+              ]
+            },
+            "record": "Soil Distribution Event",
+            "note": "Repotted the fern, and a portion of the lobby. The fern’s outcome was excellent."
+          }
+        },
+        {
+          "id": "write_procedure",
+          "text": "Write a one-page care procedure so it never gets lost again.",
+          "hint": "Make it a process. This building respects processes.",
+          "resolution": "dice",
+          "attribute": "wits",
+          "threshold": 12,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "knows_fern"
+              },
+              "amount": 1,
+              "reason": "You know the full history"
+            },
+            {
+              "when": {
+                "flag": "henderson_reminder"
+              },
+              "amount": 2,
+              "reason": "IT’s Thursday reminder already exists"
+            },
+            {
+              "when": {
+                "flag": "clear_brief"
+              },
+              "amount": 1,
+              "reason": "Judy’s four-word brief"
+            }
+          ],
+          "success": {
+            "title": "Standard operating fern",
+            "text": "One page. Water Thursdays. Turn it monthly. Do not move it to the third floor. You have Gary forward the server’s reminder to the reception inbox, and you add Marlene, Judy and yourself.\n\nAt 4:59 the procedure is printed, initialed and taped to the pot. It is now the most functional document at Synergent Solutions.",
+            "next": "report",
+            "effects": {
+              "reputation": 3,
+              "flags": [
+                "fern_saved",
+                "fern_procedure"
+              ]
+            },
+            "record": "Standard Operating Fern",
+            "note": "Turned a vague request into a one-page procedure. Copied the right people."
+          },
+          "failure": {
+            "title": "Comprehensive documentation",
+            "text": "Your procedure is thorough. It is eleven pages long. It has a glossary. Marlene tapes it to the pot, where it blocks the fern’s only window.\n\n“It’s a start,” she says, and moves it to the wall.",
+            "next": "report",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "fern_saved",
+                "fern_manual"
+              ]
+            },
+            "record": "Comprehensive Documentation",
+            "note": "Produced an eleven-page plant procedure, with glossary. It is now on the wall."
+          }
+        },
+        {
+          "id": "credit_marlene",
+          "text": "Tell Keith it’s handled, and that Marlene has been handling it.",
+          "hint": "Credit where it’s due. Even when it isn’t due to you.",
+          "resolution": "dice",
+          "attribute": "charm",
+          "threshold": 12,
+          "modifiers": [
+            {
+              "when": {
+                "npc": "marlene",
+                "trust_at_least": 1
+              },
+              "amount": 1,
+              "reason": "Marlene trusts you"
+            }
+          ],
+          "success": {
+            "title": "Credit where due",
+            "text": "At five, Keith calls in from the offsite. “Henderson thing sorted?”\n\n“Handled,” you say. “Marlene’s been handling it for five years. I just found out.”\n\nA pause. “Great. Love that. Let’s get her on a slide.”\n\nMarlene, who has heard every word, takes off her headset and looks at you as if you have returned her wallet.",
+            "next": "report",
+            "effects": {
+              "reputation": 1,
+              "trust": {
+                "marlene": 2
+              },
+              "flags": [
+                "fern_saved",
+                "credited_marlene"
+              ]
+            },
+            "record": "Credit Where Due",
+            "note": "Gave a colleague credit for five years of unasked-for work. On a recorded call."
+          },
+          "failure": {
+            "title": "Message delivered, eventually",
+            "text": "Keith’s call drops after “Hen—”. When it reconnects, he is talking to someone else about a different Henderson.\n\nYou send a short email instead. Marlene reads it over your shoulder. “Nobody’s ever put my name in an email before,” she says. “Not on purpose.”",
+            "next": "report",
+            "effects": {
+              "trust": {
+                "marlene": 1
+              },
+              "flags": [
+                "fern_saved",
+                "credited_marlene"
+              ]
+            },
+            "record": "Message Delivered, Eventually",
+            "note": "Credited Marlene in writing after the call failed. She noticed."
+          }
+        }
+      ]
+    }
+  ]
+}

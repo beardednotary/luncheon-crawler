@@ -19,9 +19,20 @@ typedef Json = Map<String, dynamic>;
 
 /// Content is parsed once, before any player state is loaded or modified.
 class Story {
-  Story({required this.id, required this.start, required this.encounters}) {
+  Story({
+    required this.id,
+    required this.start,
+    required this.encounters,
+    required this.days,
+    this.replaces = const {},
+  }) {
     if (encounters.isEmpty || !encounters.containsKey(start)) {
       throw const FormatException('Missing opening encounter.');
+    }
+    for (final encounter in encounters.values) {
+      if (!days.containsKey(encounter.day)) {
+        throw FormatException('No day ${encounter.day} for ${encounter.id}.');
+      }
     }
     final visited = <String>{};
     void visit(String id, Set<String> path) {
@@ -31,8 +42,14 @@ class Story {
       if (scene == null) throw FormatException('Unknown destination: $id.');
       if (visited.contains(id)) return;
       for (final choice in scene.choices) {
-        visit(choice.success.next, {...path, id});
-        if (choice.failure != null) visit(choice.failure!.next, {...path, id});
+        for (final outcome in [choice.success, ?choice.failure]) {
+          final next = encounters[outcome.next];
+          // Days only run forward; a day ends before the next one starts.
+          if (next != null && next.day < scene.day) {
+            throw FormatException('${choice.id} goes back to day ${next.day}.');
+          }
+          visit(outcome.next, {...path, id});
+        }
       }
       visited.add(id);
     }
@@ -48,6 +65,14 @@ class Story {
     if (json['version'] != 1) {
       throw const FormatException('Unknown story version.');
     }
+    final days = <int, StoryDay>{};
+    for (final value in json['days'] as List) {
+      final day = StoryDay.fromJson(value as Json);
+      if (days.containsKey(day.day)) {
+        throw FormatException('Duplicate day: ${day.day}.');
+      }
+      days[day.day] = day;
+    }
     final encounters = <String, Encounter>{};
     for (final value in json['encounters'] as List) {
       final encounter = Encounter.fromJson(value as Json);
@@ -60,12 +85,88 @@ class Story {
       id: json['id'] as String,
       start: json['start'] as String,
       encounters: Map.unmodifiable(encounters),
+      days: Map.unmodifiable(days),
+      replaces: Set.unmodifiable(
+        List<String>.from(json['replaces'] as List? ?? []),
+      ),
     );
   }
 
   final String id;
   final String start;
   final Map<String, Encounter> encounters;
+  final Map<int, StoryDay> days;
+
+  /// Earlier story IDs whose saves can be migrated into this story.
+  final Set<String> replaces;
+
+  /// The day's encounters, in authored order.
+  List<Encounter> encountersOn(int day) =>
+      encounters.values.where((e) => e.day == day).toList();
+}
+
+/// A story day: its name, and the report filed when it ends.
+class StoryDay {
+  StoryDay.fromJson(Json json)
+    : day = json['day'] as int,
+      name = json['name'] as String,
+      theme = json['theme'] as String,
+      report = DayReport.fromJson(json['report'] as Json),
+      teaser = json['teaser'] == null
+          ? null
+          : Passage.titled(json['teaser'] as Json);
+  final int day;
+  final String name;
+  final String theme;
+  final DayReport report;
+
+  /// Shown when this is the last day written so far.
+  final ({String title, String text})? teaser;
+}
+
+class DayReport {
+  DayReport.fromJson(Json json)
+    : eyebrow = json['eyebrow'] as String,
+      title = json['title'] as String,
+      subtitle = json['subtitle'] as String,
+      facts = List.unmodifiable(
+        (json['facts'] as List).map((f) => ReportFact.fromJson(f as Json)),
+      ),
+      notes = List.unmodifiable(
+        (json['notes'] as List).map((n) => Passage.fromJson(n as Json)),
+      ),
+      otherwiseNote = json['otherwise_note'] as String,
+      stamp = json['stamp'] as String;
+  final String eyebrow;
+  final String title;
+  final String subtitle;
+  final List<ReportFact> facts;
+
+  /// The supervisor's note: the first that matches, else [otherwiseNote].
+  final List<Passage> notes;
+  final String otherwiseNote;
+  final String stamp;
+
+  String note(Set<String> flags, Map<String, int> trust) =>
+      notes.where((n) => n.when.matches(flags, trust)).firstOrNull?.text ??
+      otherwiseNote;
+}
+
+/// One line of a day report, such as "Badge: Consultant. Allegedly."
+class ReportFact {
+  ReportFact.fromJson(Json json)
+    : label = json['label'] as String,
+      cases = List.unmodifiable(
+        (json['cases'] as List).map((c) => Passage.fromJson(c as Json)),
+      ),
+      otherwise = json['otherwise'] as String;
+  final String label;
+  final List<Passage> cases;
+  final String otherwise;
+
+  String value(Set<String> flags, Map<String, int> trust) =>
+      cases.where((c) => c.when.matches(flags, trust)).firstOrNull?.text ??
+      otherwise;
 }
 
 class Condition {
@@ -93,6 +194,9 @@ class Passage {
       text = json['text'] as String;
   final Condition when;
   final String text;
+
+  static ({String title, String text}) titled(Json json) =>
+      (title: json['title'] as String, text: json['text'] as String);
 }
 
 class Modifier {
@@ -154,6 +258,10 @@ class Choice {
         _ => throw const FormatException('Unknown resolution type.'),
       },
       threshold = json['threshold'] as int? ?? 0,
+      requires = json['requires'] == null
+          ? null
+          : Condition.fromJson(json['requires'] as Json),
+      locked = json['locked'] as String?,
       modifiers = List.unmodifiable(
         (json['modifiers'] as List? ?? []).map(
           (m) => Modifier.fromJson(m as Json),
@@ -167,6 +275,9 @@ class Choice {
         (failure == null || threshold <= 0)) {
       throw FormatException('Missing failure or threshold for $id.');
     }
+    if ((requires == null) != (locked == null)) {
+      throw FormatException('$id needs both requires and locked, or neither.');
+    }
   }
   final String id;
   final String text;
@@ -174,7 +285,15 @@ class Choice {
   final Attribute attribute;
   final Resolution resolution;
   final int threshold;
+
+  /// Only someone who has earned it may take this choice. Others see it,
+  /// with [locked] explaining why, so they know the path exists.
+  final Condition? requires;
+  final String? locked;
   final List<Modifier> modifiers;
+
+  bool available(Set<String> flags, Map<String, int> trust) =>
+      requires?.matches(flags, trust) ?? true;
   final Outcome success;
   final Outcome? failure;
 }

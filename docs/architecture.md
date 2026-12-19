@@ -6,7 +6,7 @@ the ChangeNotifier controller and the storage adapter.
 
 | Location | Responsibility |
 | --- | --- |
-| `assets/story/monday.json` | Authored scenes, choices, conditions and outcomes |
+| `assets/story/week_one.json` | Authored scenes, choices, conditions and outcomes |
 | `lib/game/story.dart` | Typed story parsing and graph validation |
 | `lib/game/state.dart` | Immutable state snapshots, decision events and versioned save parsing |
 | `lib/game/engine.dart` | Checks, modifiers, resource bounds and day transitions |
@@ -17,7 +17,13 @@ the ChangeNotifier controller and the storage adapter.
 
 ## State transition
 
-`unstarted → encounter → resolved outcome → next encounter → report`
+`unstarted → encounter → resolved outcome → next encounter → … → day report
+→ (Start next day) → encounter → … → report`
+
+A day ends when an outcome's `next` is an encounter on a later day. The cursor
+moves to that encounter with `day_complete` set, and the day's report shows.
+Starting the next day clears `day_complete` and restores Energy to 10; trust,
+flags and reputation carry over. `next: report` ends the written content.
 
 Resolving records one `Decision` (including the die roll, modifiers, reasons,
 actual resource deltas and success) and applies its effects exactly once. That
@@ -34,9 +40,15 @@ Malformed, incompatible or unreadable saves display a recovery screen and are
 never silently overwritten. Reset requires a separate in-app confirmation.
 An unsupported version deliberately fails closed until a migration is authored.
 
-Storage key: `luncheon_crawler.save.v1`. The JSON contains `version`, `story`,
-employee identity and attributes, resources, trust, flags, history, cursor and
-`awaiting_continue`. It is device-local (browser-origin-local for web previews).
+Storage key: `luncheon_crawler.save.v1` (unchanged across save versions). The
+JSON contains `version` (2), `story`, employee identity and attributes,
+resources, trust, flags, history, cursor, `awaiting_continue` and
+`day_complete`. Validation replays history, including the flags and trust each
+decision could see, so a save cannot claim a locked choice.
+
+**Migration.** Version 1 saves came from the Monday-only story (`monday_v1`,
+listed in the story's `replaces`). They load unchanged, except that a finished
+Monday (cursor `report`) becomes the Monday report with Tuesday waiting. It is device-local (browser-origin-local for web previews).
 This prototype uses [SharedPreferencesAsync](https://pub.dev/packages/shared_preferences)
 for a small JSON save. The package does not guarantee disk durability after its
 write future returns; it is not cloud sync, a transactional save database, or
@@ -45,7 +57,12 @@ and migration/backup strategy before a paid release.
 
 ## Story contract
 
-Root: `version: 1`, a content `id`, `start`, and `encounters`. Each encounter has
+Root: `version: 1`, a content `id`, optional `replaces` (earlier story IDs whose
+saves migrate), `start`, `days`, and `encounters`. Each day has a number, `name`,
+`theme`, a `report` and an optional `teaser` (shown when it is the last day
+written). A report has `eyebrow`, `title`, `subtitle`, `facts` (each a `label`,
+conditional `cases` and an `otherwise`), supervisor `notes` (first match wins,
+else `otherwise_note`) and a `stamp`. Each encounter has
 an ID, day, time, title, NPC, role, scene, quest, wall sign, prose paragraphs,
 dialogue, closing line, optional conditional passages, and choices.
 
@@ -55,8 +72,11 @@ Each choice contains:
 - `resolution`: `automatic`, `stat_gate`, or `dice`.
 - A positive `threshold` and a `failure` outcome for nonautomatic checks.
 - `success` (and optionally `failure`) with `title`, `text`, `next`, `effects`,
-  `record`, and `note`. `next: report` ends the current slice.
+  `record`, and `note`. `next: report` ends the written content.
 - Optional `modifiers` with `when`, integer `amount`, and human-readable `reason`.
+- Optional `requires` (a condition) with `locked`, the reason shown on the
+  disabled card. Locked choices stay visible so players know the path exists;
+  they mark something earned (trust, an earlier choice), never Energy.
 
 Effects accept `energy`, `reputation`, `trust` (NPC → delta), and a `flags` list.
 Energy clamps to 0–10, reputation to 0–100, trust to −5…+5. History records
@@ -65,11 +85,13 @@ actual deltas after clamping. Conditions accept `flag`, or `npc` together with
 passages use the same `when` object and a `text` string.
 
 The parser rejects missing destinations, cycles, duplicate IDs, unreachable
-scenes, unknown NPCs, and checks without failure outcomes. All authored paths
+scenes, unknown NPCs, checks without failure outcomes, encounters on a day with
+no `days` entry, outcomes that go back to an earlier day, and `requires`
+without `locked`. All authored paths
 must terminate at `report`. New story versions require an explicit save
-migration if existing IDs or outcomes change incompatibly. Adding later days
-requires a deliberate revision of the end-of-Monday report flow and its UI;
-daily reports, milestone allocation and cross-day routing are not fully built.
+migration if existing IDs or outcomes change incompatibly. Adding a day is
+content only: a `days` entry, its encounters, and moving the previous day's
+`teaser` to the new last day. Milestone allocation is not built.
 
 ## Debugging and validation
 
@@ -78,8 +100,9 @@ trust, flags and check calculations; edit energy/reputation; force the next D20.
 Forced rolls are consumed only by a dice choice. Developer controls are excluded
 from release builds. Debug resource edits persist and can affect a playthrough.
 
-`flutter test` covers all 19 starting distributions and 2,052 complete branch /
-extreme-roll combinations, exact save round trips, natural 1/20 rules, zero-energy
+`flutter test` covers all 19 starting distributions and 2,052 complete Monday
+branch / extreme-roll combinations, every distinct Monday ending walked through
+all of Tuesday, legacy-save migration, locked choices in play and in saves, exact save round trips, natural 1/20 rules, zero-energy
 play, resource bounds, earlier-choice modifiers, concurrent taps, storage errors,
 reloads before Continue, report completion, restart cancellation, phone/desktop
 layouts, and large-text overflow. Native persistence and iOS accessibility still

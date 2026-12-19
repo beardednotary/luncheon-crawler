@@ -45,11 +45,13 @@ class GameController extends ChangeNotifier {
     if (!canAct ||
         state == null ||
         state!.awaitingContinue ||
-        state!.complete) {
+        state!.complete ||
+        state!.dayComplete) {
       return;
     }
     final choice = engine.story.encounters[state!.encounterId]!.choices
         .firstWhere((choice) => choice.id == id);
+    if (!choice.available(state!.flags, state!.trust)) return;
     state = engine.resolve(state!, id, forcedRoll: nextRoll);
     if (choice.resolution == Resolution.dice) nextRoll = null;
     await _persist();
@@ -58,6 +60,12 @@ class GameController extends ChangeNotifier {
   Future<void> advance() async {
     if (!canAct || state?.awaitingContinue != true) return;
     state = engine.advance(state!);
+    await _persist();
+  }
+
+  Future<void> beginDay() async {
+    if (!canAct || state?.dayComplete != true) return;
+    state = engine.beginDay(state!);
     await _persist();
   }
 

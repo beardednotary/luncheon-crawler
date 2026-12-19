@@ -5,7 +5,7 @@ import 'package:luncheon_crawler/game/save_store.dart';
 import 'package:luncheon_crawler/game/story.dart';
 
 Story loadStory() =>
-    Story.decode(File('assets/story/monday.json').readAsStringSync());
+    Story.decode(File('assets/story/week_one.json').readAsStringSync());
 
 Map<Attribute, int> balanced() => {for (final a in Attribute.values) a: 3};
 

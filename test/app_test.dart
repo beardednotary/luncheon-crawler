@@ -38,7 +38,7 @@ void main() {
   }
 
   testWidgets(
-    'phone: create employee, complete Monday, inspect file, cancel reset',
+    'phone: complete Monday and Tuesday, inspect file, cancel reset',
     (tester) async {
       final controller = await setup(tester, const Size(390, 844));
       final start = find.widgetWithText(FilledButton, 'Report for duty');
@@ -63,11 +63,55 @@ void main() {
       );
       await tapVisible(tester, find.text('Clock out · Read your report'));
       expect(find.text('Congratulations.\nStill employed.'), findsOneWidget);
-      expect(controller.state!.complete, isTrue);
+      expect(controller.state!.dayComplete, isTrue);
       expect(controller.state!.trust['judy'], 2);
+      final energyAfterMonday = controller.state!.energy;
+      expect(
+        find.text('Energy remaining: $energyAfterMonday/10'),
+        findsOneWidget,
+      );
+
+      // Tuesday. Judy's Monday trust opens her one locked choice.
+      await tapVisible(tester, find.text('Start Tuesday'));
+      expect(controller.state!.energy, 10);
+      expect(find.text('TUESDAY · OTHER DUTIES AS ASSIGNED'), findsOneWidget);
+      expect(find.text('ENCOUNTER 01 / 04'), findsOneWidget);
+      await tapVisible(
+        tester,
+        find.text('Nod like you know exactly what it means.'),
+      );
+      await tapVisible(tester, find.text('On to Gary'));
+      // No favor is owed on this path, so settling one is locked.
+      expect(
+        find.text('Not available · Only if Gary did you a favor yesterday.'),
+        findsOneWidget,
+      );
+      await tapVisible(tester, find.text('Settle yesterday’s favor first.'));
+      expect(controller.state!.pending, isNull);
+      await tapVisible(tester, find.text('Ask to see the server closet.'));
+      await tapVisible(tester, find.text('On to Judy'));
+      await tapVisible(
+        tester,
+        find.text('Ask Judy to tell you the whole story.'),
+      );
+      expect(controller.state!.flags, contains('judy_confidant'));
+      await tapVisible(tester, find.text('On to Marlene'));
+      await tapVisible(
+        tester,
+        find.text('Water it properly, and repot it while you’re at it.'),
+      );
+      await tapVisible(tester, find.text('Clock out · Read your report'));
+      expect(find.text('Two days in.\nStill employed.'), findsOneWidget);
+      expect(find.text('Day 2 performance summary'), findsOneWidget);
+      expect(
+        find.text('Next on the agenda: The Mandatory Voluntary Luncheon.'),
+        findsOneWidget,
+      );
+      expect(controller.state!.complete, isTrue);
       await tapVisible(tester, find.text('Personnel file'));
       expect(find.text('Your permanent record.'), findsOneWidget);
       expect(find.text('Institutional Ally'), findsOneWidget);
+      expect(find.text('Root Cause Analysis'), findsOneWidget);
       await tapVisible(tester, find.byTooltip('Employee menu'));
       await tapVisible(tester, find.text('Start a new career'));
       await tapVisible(tester, find.text('Keep my career'));
@@ -239,6 +283,23 @@ void main() {
       await controller.choose('challenge_paperwork');
       await controller.advance();
       await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await controller.beginDay();
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      for (final id in [
+        'visitor_log',
+        'read_logs',
+        'ask_plainly',
+        'write_procedure',
+      ]) {
+        await controller.choose(id);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await controller.advance();
+      }
+      await tester.pumpAndSettle();
+      expect(controller.state!.complete, isTrue);
       expect(tester.takeException(), isNull);
     },
   );
