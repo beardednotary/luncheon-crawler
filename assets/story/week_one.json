@@ -351,15 +351,33 @@
           },
           {
             "when": {
+              "flag": "gary_lead"
+            },
+            "text": "Employee kept perfectly still during a call for volunteers. Gary is now leading the Synergy Initiative. He has asked for a meeting with Employee. He did not say what about."
+          },
+          {
+            "when": {
               "flag": "keith_in_building"
             },
             "text": "Employee observed that the offsite and the lobby are the same place. Strategy has asked that this not be observed."
           },
           {
             "when": {
+              "flag": "overextended"
+            },
+            "text": "Employee arranged the catering, the projector and the guest list before noon, alone. Management is grateful, and has noted that Employee is available for this sort of thing."
+          },
+          {
+            "when": {
               "flag": "priya_shared"
             },
             "text": "Employee asked the organizer of the icebreaker for her icebreaker. It was the most interesting thing anyone shared."
+          },
+          {
+            "when": {
+              "flag": "synergy_colead"
+            },
+            "text": "Employee nominated a colleague to lead the Synergy Initiative and was appointed alongside her. Strategy considers this a strong start."
           },
           {
             "when": {
@@ -1974,7 +1992,7 @@
         {
           "id": "call_and_more",
           "text": "Fix this, then run the other two errands as well.",
-          "hint": "Lunch, the projector and the guest list, all by noon. Costs 4 Energy.",
+          "hint": "Lunch, the projector and the guest list, all by noon. Costs 5 Energy.",
           "resolution": "automatic",
           "attribute": "grit",
           "requires": {
@@ -1983,13 +2001,13 @@
           "locked": "Needs 7 Energy. You don’t have three errands in you today.",
           "success": {
             "title": "All of it, at once",
-            "text": "You find the adapter in the box, call catering from the stairwell, and invite every floor in person on the way back up.\n\nNothing is done properly. Everything is done. By 11:58 you have the hollow, shaky feeling of someone who said yes to too much and got away with it, for now.",
+            "text": "You tape the least wrong adapter into place, call catering from the stairwell, and invite every floor in person on the way back up.\n\nNothing is done properly. Everything is done. By 11:58 you have the hollow, shaky feeling of someone who said yes to too much and got away with it, for now.",
             "next": "wed_04",
             "effects": {
-              "energy": -4,
+              "energy": -5,
               "reputation": 1,
               "flags": [
-                "call_ready",
+                "call_patchy",
                 "food_sorted",
                 "attendance_rallied",
                 "overextended"
@@ -2142,7 +2160,7 @@
         {
           "id": "food_and_more",
           "text": "Fix this, then run the other two errands as well.",
-          "hint": "Lunch, the projector and the guest list, all by noon. Costs 4 Energy.",
+          "hint": "Lunch, the projector and the guest list, all by noon. Costs 5 Energy.",
           "resolution": "automatic",
           "attribute": "grit",
           "requires": {
@@ -2154,7 +2172,7 @@
             "text": "Form 41-C goes through on the second attempt. On the way back you sweet-talk a cable out of IT, and invite every floor in person by taking the stairs. All of them.\n\nNothing is done properly. Everything is done. By 11:58 you have the hollow, shaky feeling of someone who said yes to too much and got away with it, for now.",
             "next": "wed_04",
             "effects": {
-              "energy": -4,
+              "energy": -5,
               "reputation": 1,
               "flags": [
                 "call_patchy",
@@ -2344,7 +2362,7 @@
         {
           "id": "people_and_more",
           "text": "Fix this, then run the other two errands as well.",
-          "hint": "Lunch, the projector and the guest list, all by noon. Costs 4 Energy.",
+          "hint": "Lunch, the projector and the guest list, all by noon. Costs 5 Energy.",
           "resolution": "automatic",
           "attribute": "grit",
           "requires": {
@@ -2356,7 +2374,7 @@
             "text": "Marlene makes the announcement while you call catering from the stairwell, and on the way back up you sweet-talk a cable out of IT.\n\nNothing is done properly. Everything is done. By 11:58 you have the hollow, shaky feeling of someone who said yes to too much and got away with it, for now.",
             "next": "wed_04",
             "effects": {
-              "energy": -4,
+              "energy": -5,
               "reputation": 1,
               "flags": [
                 "call_patchy",
@@ -2400,7 +2418,7 @@
           "when": {
             "flag": "food_sorted"
           },
-          "text": "The tray holds sandwiches. Assorted. Gary has already eaten one with the focus of a man defusing it."
+          "text": "The tray holds sandwiches. Assorted. Gary has taken two, in case the first one fails."
         },
         {
           "when": {
@@ -2516,6 +2534,13 @@
               },
               "amount": -1,
               "reason": "A lie, out loud"
+            },
+            {
+              "when": {
+                "flag": "overextended"
+              },
+              "amount": -1,
+              "reason": "Running on empty"
             }
           ],
           "success": {
@@ -2535,6 +2560,12 @@
           "failure": {
             "title": "Dead air",
             "text": "You read your card. Then you read it again, because nobody reacted the first time. The air conditioning reacts.\n\nPriya claps, alone, with enormous loyalty. “Thank you for sharing!” The K on the projector says nothing at all.",
+            "reactions": {
+              "priya": "amused",
+              "marlene": "neutral",
+              "gary": "neutral",
+              "judy": "skeptical"
+            },
             "next": "wed_05",
             "effects": {
               "energy": -2,
@@ -2569,11 +2600,18 @@
               },
               "amount": 1,
               "reason": "Marlene trusts you"
+            },
+            {
+              "when": {
+                "flag": "overextended"
+              },
+              "amount": -1,
+              "reason": "Running on empty"
             }
           ],
           "success": {
-            "title": "Twenty-five years",
-            "text": "You stand up and say that you have only been here three days, and that Marlene has been here for every one of them, and for about six thousand others.\n\nJudy starts the applause. The room joins in. Marlene takes off her headset and puts it on the table, which you have never seen her do. “Well,” she says. “Well.”",
+            "title": "Twenty-five years, noticed",
+            "text": "You stand up and say that you have only been here three days, and that Marlene has been here for every one of them, and for about six thousand others.\n\nJudy starts the applause. The room joins in. Marlene sets her headset on the table and lets her phone ring. “Well,” she says. “Well.”",
             "next": "wed_05",
             "effects": {
               "energy": -1,
@@ -2591,6 +2629,12 @@
           "failure": {
             "title": "A slow clap",
             "text": "You start a round of applause for Marlene. Only Gary joins, and he claps very slowly, which makes it sound sarcastic, which it isn’t.\n\nMarlene laughs anyway. “That’s the nicest thing to happen in this room since 2009,” she says, and Judy, for once, does not correct her.",
+            "reactions": {
+              "marlene": "amused",
+              "priya": "amused",
+              "gary": "neutral",
+              "judy": "neutral"
+            },
             "next": "wed_05",
             "effects": {
               "energy": -1,
@@ -2641,6 +2685,12 @@
           "success": {
             "title": "Pass",
             "text": "“Pass,” you say pleasantly, and take a bite of whatever is nearest, which may be a napkin. Priya moves on without blinking.\n\nNobody remembers who passed. That is the whole point of passing.",
+            "reactions": {
+              "priya": "neutral",
+              "marlene": "neutral",
+              "gary": "neutral",
+              "judy": "neutral"
+            },
             "next": "wed_05",
             "effects": {
               "energy": 1,
@@ -2654,6 +2704,9 @@
           "failure": {
             "title": "A pass, examined",
             "text": "“Pass,” you say. Priya smiles and waits. Everyone waits. The K waits. It becomes clear that at Synergent Solutions, a pass requires a reason.\n\nYou say you are saving it for Thursday. Priya writes that down.",
+            "reactions": {
+              "priya": "amused"
+            },
             "next": "wed_05",
             "effects": {
               "reputation": -1,
@@ -2755,6 +2808,13 @@
           "success": {
             "title": "Love that energy",
             "text": "You raise your hand. Keith unfreezes at exactly that moment. “Love that,” he says. “Love that energy.”\n\nYou do not have any energy. You have given all of it to the Synergy Initiative, which you will learn about tomorrow. Priya writes your name on the whiteboard, in the marker that doesn’t erase.",
+            "reactions": {
+              "keith": "amused",
+              "priya": "neutral",
+              "gary": "amused",
+              "judy": "skeptical",
+              "marlene": "neutral"
+            },
             "next": "report",
             "effects": {
               "energy": -3,
@@ -2799,11 +2859,21 @@
               },
               "amount": 1,
               "reason": "Priya trusts you"
+            },
+            {
+              "when": {
+                "flag": "overextended"
+              },
+              "amount": -1,
+              "reason": "Running on empty"
             }
           ],
           "success": {
             "title": "Led by Priya",
             "text": "“Priya should lead it,” you say. “She’s been running things for three years. She just hasn’t been allowed to call it that.”\n\nKeith unfreezes. “Priya. Yes. Love that.” He freezes again, smiling.\n\nPriya says nothing. She takes the laminated agenda, turns it over, and starts writing a new one on the back.",
+            "reactions": {
+              "keith": "amused"
+            },
             "next": "report",
             "effects": {
               "energy": -1,
@@ -2821,6 +2891,13 @@
           "failure": {
             "title": "Co-leads",
             "text": "“Priya should—” you begin. The call cuts out. When Keith comes back, he has heard “Priya” and seen your hand.\n\n“Great. Priya and the new hire. Co-leads. Love that.” Priya looks at you with enormous gratitude and some alarm. You have both been given something. Neither of you knows what.",
+            "reactions": {
+              "keith": "amused",
+              "priya": "amused",
+              "gary": "amused",
+              "judy": "skeptical",
+              "marlene": "neutral"
+            },
             "next": "report",
             "effects": {
               "energy": -2,
@@ -2861,6 +2938,13 @@
           "success": {
             "title": "Offsite",
             "text": "“Is Keith,” you ask the room, “in the lobby?”\n\nEveryone looks at the screen. The fern. The sign: PLEASE SIGN IN. PLEASE SIGN OUT. PLEASE. Marlene stands up very slowly.\n\nKeith’s camera goes off. Thirty seconds later, through the glass wall of the conference room, you all watch a man in a quarter-zip walk very quickly to the elevator and press the button for the roof.\n\nIn the confusion, nobody is assigned to the Synergy Initiative.",
+            "reactions": {
+              "keith": "dismayed",
+              "priya": "dismayed",
+              "marlene": "skeptical",
+              "gary": "amused",
+              "judy": "amused"
+            },
             "next": "report",
             "effects": {
               "trust": {
@@ -2877,6 +2961,13 @@
           "failure": {
             "title": "A virtual background",
             "text": "“Is Keith in the lobby?” you ask.\n\n“It’s a virtual background,” Priya says quickly. “He uses a photo of our lobby, so he feels close to us.” Everyone nods. It is a lovely thought.\n\nKeith unfreezes. “—great, so that’s the new hire volunteering?” You were the last person to speak. At Synergent, that counts.",
+            "reactions": {
+              "keith": "amused",
+              "priya": "amused",
+              "gary": "neutral",
+              "judy": "neutral",
+              "marlene": "neutral"
+            },
             "next": "report",
             "effects": {
               "energy": -2,
@@ -2908,6 +2999,13 @@
           "success": {
             "title": "Perfectly still",
             "text": "You hold still. Everyone holds still. It is a long minute.\n\nThen Judy says, “Gary will do it,” and Gary, who was mid-sip, is now leading the Synergy Initiative. He lowers his mug very slowly. He looks at you. He knows.",
+            "reactions": {
+              "gary": "dismayed",
+              "judy": "neutral",
+              "keith": "amused",
+              "priya": "neutral",
+              "marlene": "neutral"
+            },
             "next": "report",
             "effects": {
               "trust": {
@@ -2923,6 +3021,13 @@
           "failure": {
             "title": "A hand, apparently",
             "text": "You hold very still. Then you blink. On a video call with a two-second delay, a blink is a raised hand.\n\n“Great,” Keith says. “I see a hand. The new hire. Love that.”",
+            "reactions": {
+              "keith": "amused",
+              "gary": "amused",
+              "priya": "neutral",
+              "judy": "neutral",
+              "marlene": "neutral"
+            },
             "next": "report",
             "effects": {
               "energy": -2,

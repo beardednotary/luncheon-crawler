@@ -93,6 +93,7 @@ builds exclude these controls.
 - [Product baseline and roadmap](docs/product.md)
 - [Architecture, save behavior and story format](docs/architecture.md)
 - [Personnel interface visual system](docs/visual-system.md)
+- [Humor continuity: voices, running jokes, established facts](docs/humor.md)
 - [Authored Monday to Wednesday encounters](assets/story/week_one.json)
 
 Narrative JSON, game rules, storage and UI are separate. Scene/portrait artwork

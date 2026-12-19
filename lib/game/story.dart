@@ -13,6 +13,10 @@ enum Attribute {
 
 enum Resolution { automatic, statGate, dice }
 
+/// How one coworker in the picture takes an outcome. A good result for the
+/// player is not always a good result for everyone in the room.
+enum Reaction { neutral, amused, skeptical, dismayed }
+
 /// Everyone the player can earn trust with, in the order they are met.
 const npcNames = {
   'marlene': 'Marlene',
@@ -364,13 +368,28 @@ class Outcome {
       next = json['next'] as String,
       effects = Effects.fromJson(json['effects'] as Json),
       record = json['record'] as String,
-      note = json['note'] as String;
+      note = json['note'] as String,
+      reactions = Map.unmodifiable({
+        for (final MapEntry(:key, :value)
+            in (json['reactions'] as Json? ?? {}).entries)
+          key:
+              Reaction.values.asNameMap()[value] ??
+              (throw FormatException('Unknown reaction: $value')),
+      }) {
+    if (reactions.keys.any((id) => !npcNames.containsKey(id))) {
+      throw const FormatException('Reaction from an unknown coworker.');
+    }
+  }
   final String title;
   final String text;
   final String next;
   final Effects effects;
   final String record;
   final String note;
+
+  /// Who in the picture reacts how, when it isn't simply pleased on a
+  /// success and doubtful on a failure.
+  final Map<String, Reaction> reactions;
 }
 
 class Choice {

@@ -47,8 +47,12 @@ resources, trust, flags, history, cursor, `awaiting_continue` and
 decision could see, so a save cannot claim a locked choice.
 
 **Migration.** Version 1 saves came from the Monday-only story (`monday_v1`,
-listed in the story's `replaces`). They load unchanged, except that a finished
-Monday (cursor `report`) becomes the Monday report with Tuesday waiting. It is device-local (browser-origin-local for web previews).
+listed in the story's `replaces`). A save made when its day was the last one
+written has its cursor at `report`. When a later day is added, that day's last
+outcome leads somewhere new, so on load the save becomes the finished day's
+report with the new day waiting. This applies to every save version: a
+Monday-only save opens on Tuesday, and a save that finished Tuesday before
+Wednesday existed opens on Wednesday. It is device-local (browser-origin-local for web previews).
 This prototype uses [SharedPreferencesAsync](https://pub.dev/packages/shared_preferences)
 for a small JSON save. The package does not guarantee disk durability after its
 write future returns; it is not cloud sync, a transactional save database, or
@@ -87,7 +91,10 @@ Each choice contains:
 - `resolution`: `automatic`, `stat_gate`, or `dice`.
 - A positive `threshold` and a `failure` outcome for nonautomatic checks.
 - `success` (and optionally `failure`) with `title`, `text`, `next`, `effects`,
-  `record`, and `note`. `next: report` ends the written content.
+  `record`, and `note`. `next: report` ends the written content. Optional
+  `reactions` maps coworkers in the picture to `neutral`, `amused`,
+  `skeptical` or `dismayed`; anyone unlisted looks pleased on a success and
+  doubtful on a failure. Group scenes should list everyone.
 - Optional `modifiers` with `when`, integer `amount`, and human-readable `reason`.
 - Optional `requires` (a condition) with `locked`, the reason shown on the
   disabled card. Locked choices stay visible so players know the path exists.

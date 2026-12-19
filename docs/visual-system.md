@@ -138,12 +138,18 @@ checks that nobody repeats within a week.
 
 ## Character expressions and motion
 
-`EmployeeExpression` names neutral, amused and skeptical states.
+`EmployeeExpression` names neutral, amused, skeptical and dismayed states.
 `OfficeScene` and `EmployeePortrait` reuse the same puppet; the compact
 portrait is a different framing, not a new illustration. Marlene becomes
 amused when an application is ready; encounter success/complication sets
 amused/skeptical. A change of expression plays a short pop (a hop when amused,
-a pull back when skeptical).
+a pull back when skeptical, a small sink when dismayed).
+
+A group shot gives each person their own face. An outcome's `reactions`
+says who takes it how, over the success/complication default: when Judy
+volunteers Gary, the player has succeeded, but Gary is dismayed (wide eyes,
+worried brows, a frown, and he stops sipping) while Keith is delighted.
+Keith's frozen video feed stays neutral unless an outcome says otherwise.
 
 Idle motion is restrained and stepped at 12 drawings a second, like shot
 cut-out animation: breathing, blinks, glances, and one gesture loop each —

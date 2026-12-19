@@ -37,6 +37,19 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  // How far down the page the player is.
+  double scrolled(WidgetTester tester) => tester
+      .state<ScrollableState>(
+        find
+            .descendant(
+              of: find.byType(SingleChildScrollView),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      )
+      .position
+      .pixels;
+
   testWidgets(
     'phone: complete Monday to Wednesday, inspect file, cancel reset',
     (tester) async {
@@ -76,6 +89,8 @@ void main() {
 
       // Tuesday. Judy's Monday trust opens her one locked choice.
       await tapVisible(tester, find.text('Start Tuesday'));
+      // The report was scrolled to its button; the new day starts at the top.
+      expect(scrolled(tester), 0);
       expect(controller.state!.energy, 10);
       expect(find.text('Tuesday · Other duties as assigned'), findsOneWidget);
       expect(find.text('ENCOUNTER 01 / 04'), findsOneWidget);
@@ -116,6 +131,7 @@ void main() {
 
       // Wednesday. Knowing the fern's story opens a card of its own.
       await tapVisible(tester, find.text('Start Wednesday'));
+      expect(scrolled(tester), 0);
       expect(
         find.text('Wednesday · The mandatory voluntary luncheon'),
         findsOneWidget,

@@ -109,9 +109,13 @@ class GameState implements Standing {
 
   static const saveVersion = 2;
 
-  /// Reads a save. Version 1 saves came from the Monday-only story, whose
-  /// final report was the end of the game; they are migrated so a finished
-  /// Monday becomes a Monday report with Tuesday waiting behind it.
+  /// Reads a save. Version 1 saves came from the Monday-only story.
+  ///
+  /// A save made when its day was the last one written ends at `report`.
+  /// Once a later day is added, that day's final outcome leads somewhere,
+  /// so the save becomes the finished day's report with the new day
+  /// waiting behind it. This covers Monday-only saves and every day added
+  /// since.
   static GameState decode(String source, Story story) {
     final json = jsonDecode(source) as Json;
     final version = json['version'];
@@ -126,11 +130,17 @@ class GameState implements Standing {
     final history = (json['history'] as List)
         .map((d) => Decision.fromJson(d as Json))
         .toList();
-    if (legacy && encounterId == 'report' && history.isNotEmpty) {
-      final next = history.last.outcome(story).next;
-      if (next != 'report') {
-        encounterId = next;
-        dayComplete = true;
+    if (encounterId == 'report' && history.isNotEmpty) {
+      final last = history.last;
+      // An unknown choice is left for validation to reject.
+      final choice = story.encounters[last.encounterId]?.choices
+          .where((c) => c.id == last.choiceId)
+          .firstOrNull;
+      final outcome = last.succeeded ? choice?.success : choice?.failure;
+      final resumes = story.encounters[outcome?.next];
+      if (resumes != null) {
+        encounterId = resumes.id;
+        dayComplete = resumes.day > story.encounters[last.encounterId]!.day;
       }
     }
     final state = GameState(

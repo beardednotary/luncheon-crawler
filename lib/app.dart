@@ -268,8 +268,11 @@ class _GameShellState extends State<GameShell> {
                       child: state == null
                           ? CreationScreen(controller: controller)
                           : SingleChildScrollView(
+                              // A new page starts at the top. The day's report
+                              // and the next day's first encounter share a
+                              // cursor, so the report flag is part of the key.
                               key: ValueKey(
-                                '${state.encounterId}-${state.awaitingContinue}-$personnel',
+                                '${state.encounterId}-${state.awaitingContinue}-${state.dayComplete}-$personnel',
                               ),
                               padding: EdgeInsets.symmetric(
                                 horizontal: wide ? 40 : 20,

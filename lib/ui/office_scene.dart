@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
@@ -12,7 +13,10 @@ import 'theme.dart';
 ///
 /// Three layers, so commissioned art can replace any one of them: the room
 /// behind, the coworker, and the desk and props in front.
-enum EmployeeExpression { neutral, amused, skeptical }
+///
+/// Dismayed is for the person a good outcome happened to: the colleague who
+/// was just volunteered, the manager who was just found out.
+enum EmployeeExpression { neutral, amused, skeptical, dismayed }
 
 /// Switches the idle animation off everywhere. Widget tests turn it off so
 /// `pumpAndSettle` can settle; reduced-motion settings stop it per scene.
@@ -30,6 +34,7 @@ class OfficeScene extends StatelessWidget {
     required this.sign,
     this.reaction,
     this.expression,
+    this.reactions = const {},
     this.day = 1,
   });
 
@@ -42,6 +47,10 @@ class OfficeScene extends StatelessWidget {
   final String sign;
   final bool? reaction;
   final EmployeeExpression? expression;
+
+  /// Faces for particular people in the picture, over [reaction]. A group
+  /// shot needs these: one person's good news can be another's bad news.
+  final Map<String, EmployeeExpression> reactions;
 
   /// The story day, which decides what everyone is wearing.
   final int day;
@@ -62,6 +71,7 @@ class OfficeScene extends StatelessWidget {
               cast: cast,
               sign: sign,
               day: day,
+              reactions: reactions,
               expression:
                   expression ??
                   (reaction == true
@@ -234,6 +244,7 @@ class _CutoutStage extends StatefulWidget {
     required this.scene,
     required this.cast,
     required this.expression,
+    this.reactions = const {},
     this.sign = '',
     this.portraitOnly = false,
     this.day = 1,
@@ -244,6 +255,7 @@ class _CutoutStage extends StatefulWidget {
   final String sign;
   final int day;
   final EmployeeExpression expression;
+  final Map<String, EmployeeExpression> reactions;
   final bool portraitOnly;
 
   @override
@@ -286,7 +298,9 @@ class _CutoutStageState extends State<_CutoutStage>
   @override
   void didUpdateWidget(_CutoutStage old) {
     super.didUpdateWidget(old);
-    if (old.expression != widget.expression && _ticker.isActive) {
+    if ((old.expression != widget.expression ||
+            !mapEquals(old.reactions, widget.reactions)) &&
+        _ticker.isActive) {
       _clock.reactAt = _clock.t;
     }
   }
@@ -324,7 +338,10 @@ class _CutoutStageState extends State<_CutoutStage>
                 painter: _PuppetPainter(
                   _clock,
                   place.npc,
-                  place.laggy ? EmployeeExpression.neutral : w.expression,
+                  // A frozen video feed keeps its face, unless the story
+                  // says how this person took it.
+                  w.reactions[place.npc] ??
+                      (place.laggy ? EmployeeExpression.neutral : w.expression),
                   day: w.day,
                   place: place,
                 ),
@@ -1642,7 +1659,12 @@ class _PuppetPainter extends _Cutout {
         .008 * math.sin(t * .7) +
         (e == EmployeeExpression.skeptical ? -.03 : 0) +
         (e == EmployeeExpression.skeptical ? -.05 : .02) * pop;
-    final hop = e == EmployeeExpression.amused ? -9 * pop : -2 * pop;
+    final hop = switch (e) {
+      EmployeeExpression.amused => -9 * pop,
+      // Sinks, a little.
+      EmployeeExpression.dismayed => 3 + 2 * pop,
+      _ => -2 * pop,
+    };
 
     c.save();
     c.translate(0, hop - 1.4 * breathe);
@@ -1662,6 +1684,8 @@ class _PuppetPainter extends _Cutout {
         tilt += .045 + .06 * pop;
       case EmployeeExpression.skeptical:
         tilt -= .07 + .05 * pop;
+      case EmployeeExpression.dismayed:
+        tilt -= .02 + .03 * pop;
       case EmployeeExpression.neutral:
         break;
     }
@@ -1671,6 +1695,8 @@ class _PuppetPainter extends _Cutout {
   }
 
   double _sip() {
+    // He lowers his mug very slowly. He looks at you. He knows.
+    if (expression == EmployeeExpression.dismayed) return 0;
     final p = t % 7.4;
     return _ease(0, .6, p) * (1 - _ease(1.6, 2.2, p));
   }
@@ -1862,6 +1888,8 @@ class _PuppetPainter extends _Cutout {
     final sip = npc == 'gary' ? _sip() : 0.0;
     final gaze = e == EmployeeExpression.skeptical
         ? const Offset(2.6, 0)
+        : e == EmployeeExpression.dismayed
+        ? Offset.zero
         : glance
         ? const Offset(-2.2, .6)
         : const Offset(0, .4);
@@ -1875,14 +1903,16 @@ class _PuppetPainter extends _Cutout {
           ink,
           2.6,
         );
-      } else if (blink) {
+      } else if (blink && e != EmployeeExpression.dismayed) {
         seg(eye - const Offset(7, 0), eye + const Offset(7, 0), ink, 2.4);
       } else {
+        // Dismay: wide eyes, small pupils, no blinking.
+        final wide = e == EmployeeExpression.dismayed;
         c.drawOval(
-          Rect.fromCenter(center: eye, width: 16, height: 12),
+          Rect.fromCenter(center: eye, width: 16, height: wide ? 15 : 12),
           _fill..color = cream,
         );
-        dot(eye + gaze, 3.3, ink);
+        dot(eye + gaze, wide ? 2.6 : 3.3, ink);
       }
     }
 
@@ -1891,6 +1921,8 @@ class _PuppetPainter extends _Cutout {
       EmployeeExpression.amused => (83.0, -.14, 83.0, .14),
       EmployeeExpression.skeptical => (79.0, -.22, 91.0, .16),
       EmployeeExpression.neutral => (88.0, .05, 88.0, -.05),
+      // Inner ends up: worry.
+      EmployeeExpression.dismayed => (85.0, -.3, 85.0, .3),
     };
     at(
       -17,
@@ -1967,6 +1999,14 @@ class _PuppetPainter extends _Cutout {
           133,
           0,
           () => fill(_round('flat', -8, -1.6, 16, 3.4, 1.7), _mouth, 0),
+        );
+      case EmployeeExpression.dismayed:
+        line(
+          Path()
+            ..moveTo(-8, 137)
+            ..quadraticBezierTo(2, 129, 12, 137),
+          _mouth,
+          3.4,
         );
     }
 

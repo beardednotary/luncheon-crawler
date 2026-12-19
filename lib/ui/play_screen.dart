@@ -83,6 +83,12 @@ class PlayScreen extends StatelessWidget {
                     cast: encounter.cast,
                     sign: encounter.sign,
                     reaction: decision?.succeeded,
+                    reactions: {
+                      for (final MapEntry(:key, :value)
+                          in outcome?.reactions.entries ??
+                              <MapEntry<String, Reaction>>[])
+                        key: EmployeeExpression.values.byName(value.name),
+                    },
                     day: encounter.day,
                   ),
                   const SizedBox(height: 6),

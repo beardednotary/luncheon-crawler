@@ -105,7 +105,9 @@ recorded. Priya from Strategy, his acting chief of staff, runs it.
    never once restarted anything), **Form 41-C** (Judy, and the purpose of
    Box 7), or **All Call** (Marlene and the paging system, last used in 2011,
    and her twenty-fifth work anniversary, which nobody knows about). Each
-   errand can also be done along with the other two, for 4 Energy.
+   errand can also be done along with the other two, for 5 Energy. Nothing
+   is done properly (the projector is patchy), and the player is −1 on the
+   afternoon's social checks.
 4. **Something Interesting About Everyone** — the whole cast at the table,
    Keith a K on the projector. Share your card, give your turn to Marlene or
    Priya, or pass to save Energy.
@@ -115,8 +117,12 @@ recorded. Priya from Strategy, his acting chief of staff, runs it.
    downstairs.
 
 Energy now matters within the day: doing every errand leaves too little to
-volunteer. Tuesday carries through (the fern, the reindeer, the credit you
-gave Marlene, Gary's box), and Wednesday's report sets up Thursday: who leads
+volunteer, unless the player passes at the icebreaker to eat. Overextending
+is flagged (`overextended`) so Thursday can collect on it: management has
+noted that the player is available for this sort of thing.
+
+Tuesday carries through (the fern, the reindeer, the credit you gave
+Marlene, Gary's box), and Wednesday's report sets up Thursday: who leads
 the Synergy Initiative, and where Keith actually is. The art delivers some of
 the jokes: Keith's shut door, the whiteboard, the napkin tower, the lobby sign
 behind Keith.
@@ -125,11 +131,16 @@ behind Keith.
 
 1. Playtest Monday's jokes, pacing and difficulty; adjust content before adding systems.
 2. Playtest Tuesday; check that threshold-4 gates feel fair for balanced builds.
-3. Playtest Wednesday's energy pressure; then Thursday's Reply All catastrophe.
-4. Friday's performance-review boss and a Week One report with milestone allocation.
-5. Cut-paper scenes and puppet animation are in place; commission final
+3. Playtest Wednesday's projector and guest-list routes (the first external
+   playtest only took catering); then Thursday's Reply All catastrophe, built
+   on whoever ended up leading the Synergy Initiative (`synergy_lead`,
+   `synergy_colead`, `priya_lead`, `gary_lead`, or nobody after
+   `keith_in_building`) and on `overextended`.
+4. An editorial pass before release, against `docs/humor.md`.
+5. Friday's performance-review boss and a Week One report with milestone allocation.
+6. Cut-paper scenes and puppet animation are in place; commission final
    pieces in the same style, and evaluate Rive only if puppets outgrow code.
-6. Device testing, accessible text/VoiceOver review, release icons, signing and
+7. Device testing, accessible text/VoiceOver review, release icons, signing and
    durable save migration/export before an external beta.
 
 ## Full-game direction, not implemented

@@ -268,6 +268,32 @@ void main() {
     );
   });
 
+  test('a save that finished the last day written opens on the next day', () {
+    // Before Wednesday was written, finishing Tuesday ended at `report`.
+    var state = engine.beginDay(
+      endMonday(start(), [
+        'temporary_badge',
+        'circular_dependency',
+        'find_form',
+      ]),
+    );
+    while (!state.dayComplete) {
+      final choice = story.encounters[state.encounterId]!.choices.firstWhere(
+        (c) => c.available(state),
+      );
+      state = engine.advance(engine.resolve(state, choice.id, forcedRoll: 20));
+    }
+    expect(state.encounterId, 'wed_01');
+    final finishedTuesday = jsonDecode(state.encode()) as Json
+      ..['encounter'] = 'report'
+      ..['day_complete'] = false;
+    final opened = GameState.decode(jsonEncode(finishedTuesday), story);
+    expect(opened.encounterId, 'wed_01');
+    expect(opened.dayComplete, isTrue);
+    expect(opened.energy, state.energy);
+    expect(opened.encode(), state.encode());
+  });
+
   test('days run forward and locks need an explanation', () {
     Json fresh() =>
         jsonDecode(File('assets/story/week_one.json').readAsStringSync())
@@ -291,6 +317,22 @@ void main() {
     final undated = fresh();
     (undated['days'] as List).removeLast();
     expect(() => Story.decode(jsonEncode(undated)), throwsFormatException);
+
+    // Reactions name a coworker and a face the art can draw.
+    final volunteered = story.encounters['wed_05']!.choices
+        .firstWhere((c) => c.id == 'hold_still')
+        .success;
+    expect(volunteered.reactions['gary'], Reaction.dismayed);
+    for (final bad in [
+      {'gary': 'ecstatic'},
+      {'martin': 'amused'},
+    ]) {
+      final json = fresh();
+      (json['encounters'] as List).firstWhere(
+        (e) => e['id'] == 'wed_05',
+      )['choices'][0]['success']['reactions'] = bad;
+      expect(() => Story.decode(jsonEncode(json)), throwsFormatException);
+    }
   });
 
   test('resolved encounters cannot pay out twice', () {
@@ -387,6 +429,12 @@ void main() {
             ].join(' ');
             final didNot = call.succeeded ? 'in writing' : 'recorded call';
             expect(lines, isNot(contains(didNot)));
+          }
+          // However Wednesday ends, the supervisor has something specific
+          // to say about it.
+          if (day == 3) {
+            final report = story.days[3]!.report;
+            expect(report.note(state), isNot(report.otherwiseNote));
           }
           ends.putIfAbsent(key(state, later), () {
             // Each distinct ending is a durable save: loading it replays and
