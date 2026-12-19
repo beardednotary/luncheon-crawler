@@ -3,10 +3,12 @@
 **No dragons. Just middle management.**
 
 A Flutter narrative comedy RPG about surviving your first year at Synergent
-Solutions. This build plays Monday and Tuesday: create an employee, meet
-Marlene, Gary and Judy, get your badge, computer and supplies, then spend
-Tuesday working out what “the Henderson thing” is. Each day ends with a
-performance report based on what actually happened.
+Solutions. This build plays Monday to Wednesday: create an employee, meet
+Marlene, Gary and Judy, get your badge, computer and supplies, spend Tuesday
+working out what “the Henderson thing” is, then survive Wednesday's Mandatory
+Voluntary Luncheon with Priya from Strategy and, at last, a glimpse of Keith.
+Each day ends with a performance report based on what actually happened, and
+an invitation to tomorrow's trouble.
 
 ## Run
 
@@ -56,10 +58,10 @@ result before Continue. Reopening resumes that outcome. There is no account,
 backend, timer, energy purchase, or payment integration. Browser saves belong to
 the current browser and origin; a different port/profile has a separate save.
 
-Each day ends with a personalized report; Start Tuesday restores Energy and
-keeps everything else. Wednesday–Friday and the full-year campaign are future
-content, not hidden behind a working paywall. Saves from the Monday-only build
-are migrated.
+Each day ends with a personalized report; starting the next day restores Energy
+and keeps everything else. Thursday, Friday and the full-year campaign are
+future content, not hidden behind a working paywall. Saves from the Monday-only
+build are migrated, and earlier saves pick up Wednesday where they left off.
 
 ## Windows build note
 
@@ -76,9 +78,9 @@ flutter test
 flutter build web --release
 ```
 
-The tests cover the narrative engine, 19 valid starting builds, 2,052 complete
-Monday branch/extreme-roll combinations and every distinct Monday ending through
-Tuesday, save migration, locked choices, persistence and error recovery, and the main
+The tests cover the narrative engine; every route through all three days for
+the 19 valid starting builds, with every authored outcome reached; save
+migration, locked choices, persistence and error recovery; and the main
 phone/desktop UI flow. GitHub Actions runs formatting, analysis, tests and the
 web build. Native platform builds and device storage still need device testing.
 
@@ -91,7 +93,7 @@ builds exclude these controls.
 - [Product baseline and roadmap](docs/product.md)
 - [Architecture, save behavior and story format](docs/architecture.md)
 - [Personnel interface visual system](docs/visual-system.md)
-- [Authored Monday and Tuesday encounters](assets/story/week_one.json)
+- [Authored Monday to Wednesday encounters](assets/story/week_one.json)
 
 Narrative JSON, game rules, storage and UI are separate. Scene/portrait artwork
 is code-drawn cut paper with light puppet animation (it stops under reduced

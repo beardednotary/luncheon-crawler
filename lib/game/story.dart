@@ -13,9 +13,23 @@ enum Attribute {
 
 enum Resolution { automatic, statGate, dice }
 
-const npcNames = {'marlene': 'Marlene', 'gary': 'Gary', 'judy': 'Judy'};
+/// Everyone the player can earn trust with, in the order they are met.
+const npcNames = {
+  'marlene': 'Marlene',
+  'gary': 'Gary',
+  'judy': 'Judy',
+  'priya': 'Priya',
+  'keith': 'Keith',
+};
 
 typedef Json = Map<String, dynamic>;
+
+/// What a condition can see of the player: flags, trust and energy.
+abstract interface class Standing {
+  Set<String> get flags;
+  Map<String, int> get trust;
+  int get energy;
+}
 
 /// Content is parsed once, before any player state is loaded or modified.
 class Story {
@@ -57,6 +71,69 @@ class Story {
     visit(start, {});
     if (visited.length != encounters.length) {
       throw const FormatException('Story contains unreachable encounters.');
+    }
+    _measureDays();
+  }
+
+  final _step = <String, int>{};
+  final _length = <int, int>{};
+
+  /// Where [encounter] falls in its day, counting from 1, and how many
+  /// encounters every path through that day has.
+  ({int step, int of}) progress(Encounter encounter) =>
+      (step: _step[encounter.id]! + 1, of: _length[encounter.day]!);
+
+  /// A day may branch, but every route through it must be the same length,
+  /// so "Encounter 3 of 5" means the same thing whichever way the player went.
+  void _measureDays() {
+    final entries = <int, Set<String>>{
+      encounters[start]!.day: {start},
+    };
+    for (final encounter in encounters.values) {
+      for (final choice in encounter.choices) {
+        for (final outcome in [choice.success, ?choice.failure]) {
+          final next = encounters[outcome.next];
+          if (next != null && next.day > encounter.day) {
+            (entries[next.day] ??= {}).add(next.id);
+          }
+        }
+      }
+    }
+    for (final MapEntry(key: day, value: ids) in entries.entries) {
+      if (ids.length != 1) {
+        throw FormatException('Day $day must start at one encounter.');
+      }
+      final queue = [ids.single];
+      _step[ids.single] = 0;
+      while (queue.isNotEmpty) {
+        final id = queue.removeAt(0);
+        final depth = _step[id]!;
+        for (final choice in encounters[id]!.choices) {
+          for (final outcome in [choice.success, ?choice.failure]) {
+            final next = encounters[outcome.next];
+            if (next == null || next.day != day) {
+              if (_length.putIfAbsent(day, () => depth + 1) != depth + 1) {
+                throw FormatException(
+                  'Routes through day $day differ in length.',
+                );
+              }
+              continue;
+            }
+            final known = _step.putIfAbsent(next.id, () {
+              queue.add(next.id);
+              return depth + 1;
+            });
+            if (known != depth + 1) {
+              throw FormatException(
+                '${next.id} is reached at different steps.',
+              );
+            }
+          }
+        }
+      }
+    }
+    if (_step.length != encounters.length) {
+      throw const FormatException('Every day needs an entry encounter.');
     }
   }
 
@@ -195,8 +272,8 @@ class DayReport {
   final String otherwiseNote;
   final String stamp;
 
-  String note(Set<String> flags, Map<String, int> trust) =>
-      notes.where((n) => n.when.matches(flags, trust)).firstOrNull?.text ??
+  String note(Standing standing) =>
+      notes.where((n) => n.when.matches(standing)).firstOrNull?.text ??
       otherwiseNote;
 }
 
@@ -212,8 +289,8 @@ class ReportFact {
   final List<Passage> cases;
   final String otherwise;
 
-  String value(Set<String> flags, Map<String, int> trust) =>
-      cases.where((c) => c.when.matches(flags, trust)).firstOrNull?.text ??
+  String value(Standing standing) =>
+      cases.where((c) => c.when.matches(standing)).firstOrNull?.text ??
       otherwise;
 }
 
@@ -221,19 +298,25 @@ class Condition {
   Condition.fromJson(Json json)
     : flag = json['flag'] as String?,
       npc = json['npc'] as String?,
-      trust = json['trust_at_least'] as int? {
-    if ((flag == null && npc == null) ||
+      trust = json['trust_at_least'] as int?,
+      energy = json['energy_at_least'] as int? {
+    if ((flag == null && npc == null && energy == null) ||
         ((npc == null) != (trust == null)) ||
-        (npc != null && !npcNames.containsKey(npc))) {
+        (npc != null && !npcNames.containsKey(npc)) ||
+        (energy != null && (energy! < 1 || energy! > 10))) {
       throw const FormatException('Invalid story condition.');
     }
   }
   final String? flag;
   final String? npc;
   final int? trust;
-  bool matches(Set<String> flags, Map<String, int> relationships) =>
-      (flag == null || flags.contains(flag)) &&
-      (npc == null || (relationships[npc] ?? 0) >= trust!);
+
+  /// Some things take more out of you than others.
+  final int? energy;
+  bool matches(Standing s) =>
+      (flag == null || s.flags.contains(flag)) &&
+      (npc == null || (s.trust[npc] ?? 0) >= trust!) &&
+      (energy == null || s.energy >= energy!);
 }
 
 class Passage {
@@ -295,7 +378,9 @@ class Choice {
     : id = json['id'] as String,
       text = json['text'] as String,
       hint = json['hint'] as String,
-      attribute = Attribute.values.byName(json['attribute'] as String),
+      attribute = json['attribute'] == null
+          ? null
+          : Attribute.values.byName(json['attribute'] as String),
       resolution = switch (json['resolution']) {
         'automatic' => Resolution.automatic,
         'stat_gate' => Resolution.statGate,
@@ -317,8 +402,8 @@ class Choice {
           ? null
           : Outcome.fromJson(json['failure'] as Json) {
     if (resolution != Resolution.automatic &&
-        (failure == null || threshold <= 0)) {
-      throw FormatException('Missing failure or threshold for $id.');
+        (failure == null || threshold <= 0 || attribute == null)) {
+      throw FormatException('Missing failure, threshold or skill for $id.');
     }
     if ((requires == null) != (locked == null)) {
       throw FormatException('$id needs both requires and locked, or neither.');
@@ -327,7 +412,10 @@ class Choice {
   final String id;
   final String text;
   final String hint;
-  final Attribute attribute;
+
+  /// The skill a check uses. A guaranteed choice may have none: it is simply
+  /// a decision, with no right answer to roll for.
+  final Attribute? attribute;
   final Resolution resolution;
   final int threshold;
 
@@ -337,8 +425,7 @@ class Choice {
   final String? locked;
   final List<Modifier> modifiers;
 
-  bool available(Set<String> flags, Map<String, int> trust) =>
-      requires?.matches(flags, trust) ?? true;
+  bool available(Standing standing) => requires?.matches(standing) ?? true;
   final Outcome success;
   final Outcome? failure;
 }
@@ -350,7 +437,11 @@ class Encounter {
       time = json['time'] as String,
       title = json['title'] as String,
       npc = json['npc'] as String,
+      cast = List.unmodifiable(
+        List<String>.from(json['cast'] as List? ?? [json['npc']]),
+      ),
       role = json['role'] as String,
+      arrival = json['arrival'] as String?,
       scene = json['scene'] as String,
       quest = json['quest'] as String,
       sign = json['sign'] as String,
@@ -368,6 +459,7 @@ class Encounter {
         (json['choices'] as List).map((c) => Choice.fromJson(c as Json)),
       ) {
     if (!npcNames.containsKey(npc) ||
+        cast.any((id) => !npcNames.containsKey(id)) ||
         choices.isEmpty ||
         choices.map((c) => c.id).toSet().length != choices.length) {
       throw FormatException('Invalid encounter $id.');
@@ -377,8 +469,18 @@ class Encounter {
   final int day;
   final String time;
   final String title;
+
+  /// Who is speaking: the memo is from them.
   final String npc;
+
+  /// Who is in the picture. Usually just [npc]; a meeting has several, and a
+  /// close-up of a whiteboard has nobody.
+  final List<String> cast;
   final String role;
+
+  /// The Continue button that leads here, when "On to" the speaker won't do:
+  /// the same person again, or a whole room.
+  final String? arrival;
   final String scene;
   final String quest;
   final String sign;

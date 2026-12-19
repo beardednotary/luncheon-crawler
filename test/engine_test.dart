@@ -197,7 +197,7 @@ void main() {
     final choice = story.encounters['tue_02']!.choices.firstWhere(
       (c) => c.id == 'repay_favor',
     );
-    expect(choice.available(state.flags, state.trust), isFalse);
+    expect(choice.available(state), isFalse);
     expect(choice.locked, isNotEmpty);
 
     // A save claiming the locked choice is rejected.
@@ -300,89 +300,137 @@ void main() {
     expect(() => engine.resolve(start(), 'not_a_choice'), throwsArgumentError);
   });
 
-  test(
-    'all 19 starting builds reach every Monday and Tuesday ending validly',
-    () {
-      var builds = 0;
-      var mondays = 0;
-      var tuesdays = 0;
-      // Tuesday only depends on what Monday left behind, so each distinct
-      // Monday ending is walked through Tuesday once.
-      final mondayEnds = <String, GameState>{};
-      void walk(GameState state, {required bool monday}) {
-        expect(
-          GameState.decode(state.encode(), story).encode(),
-          state.encode(),
-        );
-        if (state.dayComplete) {
-          expect(state.history.length, 3);
-          expect(state.flags, contains('supplies_authorized'));
-          mondays++;
-          final key = [
-            state.attributes.values.join(),
-            (state.flags.toList()..sort()).join(','),
-            state.trust.values.join(','),
-          ].join('|');
-          mondayEnds[key] ??= state;
-          return;
-        }
-        if (state.complete) {
-          expect(state.history.length, 7);
-          expect(state.flags, contains('fern_saved'));
-          // The report must describe what actually happened to Keith's call.
-          final last = state.history.last;
-          if (last.choiceId == 'credit_marlene') {
-            final report = story.days[2]!.report;
-            final lines = [
-              report.note(state.flags, state.trust),
-              for (final fact in report.facts)
-                fact.value(state.flags, state.trust),
-            ].join(' ');
-            final didNot = last.succeeded ? 'in writing' : 'recorded call';
-            expect(lines, isNot(contains(didNot)));
-          }
-          tuesdays++;
-          return;
-        }
-        for (final choice in story.encounters[state.encounterId]!.choices) {
-          if (!choice.available(state.flags, state.trust)) continue;
-          for (final roll
-              in choice.resolution == Resolution.dice ? [1, 20] : [1]) {
-            final resolved = engine.resolve(state, choice.id, forcedRoll: roll);
-            final restored = GameState.decode(resolved.encode(), story);
-            expect(restored.pending!.roll, resolved.pending!.roll);
-            walk(engine.advance(restored), monday: monday);
-          }
-        }
-      }
+  test('every outcome is reachable, and every route through the week is '
+      'valid for all 19 starting builds', () {
+    // What can change what happens next: the encounter, skills, energy,
+    // trust, and the flags that a requirement or modifier names. Flags that
+    // only change wording are left out, so equivalent states are walked once.
+    Set<String> mechanical(int fromDay) => {
+      for (final e in story.encounters.values)
+        if (e.day >= fromDay)
+          for (final c in e.choices) ...[
+            ?c.requires?.flag,
+            for (final m in c.modifiers) ?m.when.flag,
+          ],
+    };
+    // Trust above this behaves the same: no condition asks for more, even
+    // after every loss of trust the story can still inflict.
+    final conditions = [
+      for (final e in story.encounters.values)
+        for (final c in e.choices) ...[
+          ?c.requires,
+          for (final m in c.modifiers) m.when,
+        ],
+    ];
+    final losses = [
+      for (final e in story.encounters.values)
+        for (final c in e.choices)
+          for (final o in [c.success, ?c.failure])
+            for (final v in o.effects.trust.values)
+              if (v < 0) -v,
+    ].fold(0, (a, b) => a + b);
+    final cap =
+        conditions.map((c) => c.trust ?? 0).fold(0, (a, b) => a > b ? a : b) +
+        losses;
+    String key(GameState s, Set<String> flags) => [
+      s.attributes.values.join(),
+      (s.flags.intersection(flags).toList()..sort()).join(','),
+      s.trust.values.map((v) => v > cap ? cap : v).join(','),
+    ].join('|');
 
-      for (var w = 2; w <= 4; w++) {
-        for (var c = 2; c <= 4; c++) {
-          for (var s = 2; s <= 4; s++) {
-            for (var g = 2; g <= 4; g++) {
-              if (w + c + s + g != 12) continue;
-              builds++;
-              walk(
+    final all = {
+      for (final e in story.encounters.values)
+        for (final c in e.choices) ...[
+          '${e.id}/${c.id}/true',
+          if (c.failure != null) '${e.id}/${c.id}/false',
+        ],
+    };
+    final reached = <String>{};
+    var starts = <GameState>[
+      for (var w = 2; w <= 4; w++)
+        for (var c = 2; c <= 4; c++)
+          for (var s = 2; s <= 4; s++)
+            for (var g = 2; g <= 4; g++)
+              if (w + c + s + g == 12)
                 GameState.start(story, 'Tester', {
                   Attribute.wits: w,
                   Attribute.charm: c,
                   Attribute.composure: s,
                   Attribute.grit: g,
                 }),
-                monday: true,
-              );
+    ];
+    expect(starts, hasLength(19));
+
+    for (final day in story.days.keys.toList()..sort()) {
+      final live = mechanical(day);
+      final later = mechanical(day + 1);
+      final seen = <String>{};
+      final ends = <String, GameState>{};
+      void walk(GameState state) {
+        if (state.dayComplete || state.complete) {
+          final today = state.history.where(
+            (d) => story.encounters[d.encounterId]!.day == day,
+          );
+          expect(
+            today.length,
+            story.progress(story.encounters[today.first.encounterId]!).of,
+          );
+          // The report must describe what actually happened to Keith's call.
+          final call = state.history
+              .where((d) => d.choiceId == 'credit_marlene')
+              .firstOrNull;
+          if (call != null && day == 2) {
+            final report = story.days[2]!.report;
+            final lines = [
+              report.note(state),
+              for (final fact in report.facts) fact.value(state),
+            ].join(' ');
+            final didNot = call.succeeded ? 'in writing' : 'recorded call';
+            expect(lines, isNot(contains(didNot)));
+          }
+          ends.putIfAbsent(key(state, later), () {
+            // Each distinct ending is a durable save: loading it replays and
+            // checks every decision on the route that led there.
+            expect(
+              GameState.decode(state.encode(), story).encode(),
+              state.encode(),
+            );
+            return state;
+          });
+          return;
+        }
+        if (!seen.add(
+          '${state.encounterId}|${state.energy}|${key(state, live)}',
+        )) {
+          return;
+        }
+        for (final choice in story.encounters[state.encounterId]!.choices) {
+          if (!choice.available(state)) continue;
+          for (final roll
+              in choice.resolution == Resolution.dice ? [1, 20] : [1]) {
+            var resolved = engine.resolve(state, choice.id, forcedRoll: roll);
+            if (day == 1) {
+              // A roll survives being saved before the player continues.
+              final restored = GameState.decode(resolved.encode(), story);
+              expect(restored.encode(), resolved.encode());
+              resolved = restored;
             }
+            final d = resolved.pending!;
+            reached.add('${d.encounterId}/${d.choiceId}/${d.succeeded}');
+            walk(engine.advance(resolved));
           }
         }
       }
-      expect(builds, 19);
-      expect(mondays, 2052);
-      for (final end in mondayEnds.values) {
-        walk(engine.beginDay(end), monday: false);
+
+      for (final state in starts) {
+        walk(state.dayComplete ? engine.beginDay(state) : state);
       }
-      expect(tuesdays, greaterThan(mondayEnds.length * 50));
-    },
-  );
+      expect(ends, isNotEmpty);
+      starts = ends.values.toList();
+    }
+    expect(starts.every((s) => s.complete), isTrue);
+    expect(all.difference(reached), isEmpty, reason: 'unreachable outcomes');
+  });
 
   test('loading a save rebuilds its flags from its decisions', () {
     final monday = endMonday(start(), [

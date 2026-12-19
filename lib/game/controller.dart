@@ -51,7 +51,7 @@ class GameController extends ChangeNotifier {
     }
     final choice = engine.story.encounters[state!.encounterId]!.choices
         .firstWhere((choice) => choice.id == id);
-    if (!choice.available(state!.flags, state!.trust)) return;
+    if (!choice.available(state!)) return;
     state = engine.resolve(state!, id, forcedRoll: nextRoll);
     if (choice.resolution == Resolution.dice) nextRoll = null;
     await _persist();

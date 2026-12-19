@@ -66,25 +66,43 @@ day as a calendar invite at the end of the report: `label`, `title`,
 `attendance`, `agenda`, and optional `footnote` and `stamp`. A report has `eyebrow`, `title`, `subtitle`, `facts` (each a `label`,
 conditional `cases` and an `otherwise`), supervisor `notes` (first match wins,
 else `otherwise_note`) and a `stamp`. Each encounter has
-an ID, day, time, title, NPC, role, scene, quest, wall sign, prose paragraphs,
-dialogue, closing line, optional conditional passages, and choices.
+an ID, day, time, title, NPC (the speaker), role, scene, quest, wall sign,
+prose paragraphs, dialogue, closing line, optional conditional passages, and
+choices. Optional `cast` lists who is in the picture (default: the speaker;
+empty for a close-up), and optional `arrival` labels the Continue button that
+leads here when "On to <speaker>" won't do.
+
+Scenes are `reception`, `it`, `accounting`, `strategy`, `whiteboard` (a
+close-up), `conference` (Keith's camera off) and `conference_call` (camera on).
+
+A day may branch, but every route through it must have the same number of
+encounters and start at a single encounter, so the encounter counter means
+the same thing on every route. The parser checks both.
 
 Each choice contains:
 
-- `id`, `text`, `hint`, and an `attribute` enum name.
+- `id`, `text`, `hint`, and an `attribute` enum name. An `automatic` choice may
+  omit `attribute`: it is a decision with no right answer, shown as
+  "No check · Your call".
 - `resolution`: `automatic`, `stat_gate`, or `dice`.
 - A positive `threshold` and a `failure` outcome for nonautomatic checks.
 - `success` (and optionally `failure`) with `title`, `text`, `next`, `effects`,
   `record`, and `note`. `next: report` ends the written content.
 - Optional `modifiers` with `when`, integer `amount`, and human-readable `reason`.
 - Optional `requires` (a condition) with `locked`, the reason shown on the
-  disabled card. Locked choices stay visible so players know the path exists;
-  they mark something earned (trust, an earlier choice), never Energy.
+  disabled card. Locked choices stay visible so players know the path exists.
+  Most mark something earned (trust, an earlier choice); a few cost more
+  Energy than a tired player has left, so Energy spent earlier in the day
+  matters later.
 
 Effects accept `energy`, `reputation`, `trust` (NPC → delta), and a `flags` list.
 Energy clamps to 0–10, reputation to 0–100, trust to −5…+5. History records
-actual deltas after clamping. Conditions accept `flag`, or `npc` together with
-`trust_at_least`; when combined, all requirements must match. Conditional
+actual deltas after clamping. Conditions accept `flag`, `npc` together with
+`trust_at_least`, and `energy_at_least`; when combined, all requirements must
+match. Save validation replays flags, trust and energy (restored to 10 at each
+new day) from the history, so a save can't claim a choice that was locked.
+Flags are rebuilt from the history on load, and coworkers added after a save
+was made start at neutral trust. Conditional
 passages use the same `when` object and a `text` string.
 
 The parser rejects missing destinations, cycles, duplicate IDs, unreachable
@@ -103,9 +121,12 @@ trust, flags and check calculations; edit energy/reputation; force the next D20.
 Forced rolls are consumed only by a dice choice. Developer controls are excluded
 from release builds. Debug resource edits persist and can affect a playthrough.
 
-`flutter test` covers all 19 starting distributions and 2,052 complete Monday
-branch / extreme-roll combinations, every distinct Monday ending walked through
-all of Tuesday, legacy-save migration, locked choices in play and in saves, exact save round trips, natural 1/20 rules, zero-energy
+`flutter test` walks every route through every day for all 19 starting
+distributions, with natural 1 and 20 on every roll, and checks that every
+authored outcome is reached and every distinct ending saves and reloads. To
+stay fast it walks equivalent states once: states that agree on the encounter,
+skills, energy, trust (capped where no condition can tell the difference) and
+the flags a requirement or modifier names. It also covers legacy-save migration, locked choices in play and in saves, exact save round trips, natural 1/20 rules, zero-energy
 play, resource bounds, earlier-choice modifiers, concurrent taps, storage errors,
 reloads before Continue, report completion, restart cancellation, phone/desktop
 layouts, and large-text overflow. Native persistence and iOS accessibility still

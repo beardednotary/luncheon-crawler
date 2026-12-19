@@ -38,7 +38,7 @@ void main() {
   }
 
   testWidgets(
-    'phone: complete Monday and Tuesday, inspect file, cancel reset',
+    'phone: complete Monday to Wednesday, inspect file, cancel reset',
     (tester) async {
       final controller = await setup(tester, const Size(390, 844));
       final start = find.widgetWithText(FilledButton, 'Report for duty');
@@ -106,18 +106,69 @@ void main() {
       await tapVisible(tester, find.text('Clock out · Read your report'));
       expect(find.text('Two days in.\nStill employed.'), findsOneWidget);
       expect(find.text('Day 2 performance summary'), findsOneWidget);
-      // Wednesday arrives as an invitation, since it isn't written yet.
+      // Wednesday arrives as an invitation.
       expect(find.text('Mandatory Voluntary Luncheon'), findsOneWidget);
       expect(
         find.text('Accepted on your behalf'.toUpperCase()),
         findsOneWidget,
       );
+      expect(find.text('End of the playable week, so far'), findsNothing);
+
+      // Wednesday. Knowing the fern's story opens a card of its own.
+      await tapVisible(tester, find.text('Start Wednesday'));
+      expect(
+        find.text('Wednesday · The mandatory voluntary luncheon'),
+        findsOneWidget,
+      );
+      expect(find.text('ENCOUNTER 01 / 05'), findsOneWidget);
+      await tapVisible(
+        tester,
+        find.text('Write down THE FERN. You have a story now.'),
+      );
+      await tapVisible(tester, find.text('Check your messages'));
+      // Choosing what to fix first is a decision, not a check.
+      expect(find.text('No check · Your call'), findsNWidgets(3));
+      await tapVisible(
+        tester,
+        find.text('Take the projector. Go and see Gary.'),
+      );
+      await tapVisible(tester, find.text('On to Gary'));
+      expect(find.text('ENCOUNTER 03 / 05'), findsOneWidget);
+      await tapVisible(
+        tester,
+        find.text('Ask Gary to try turning it off and on again.'),
+      );
+      await tapVisible(tester, find.text('On to the luncheon'));
+      await tapVisible(
+        tester,
+        find.text(
+          'Give your turn to Marlene. Twenty-five years deserves more than '
+          'a pause.',
+        ),
+      );
+      expect(controller.state!.flags, contains('celebrated_marlene'));
+      await tapVisible(tester, find.text('On to Keith'));
+      await tapVisible(
+        tester,
+        find.text(
+          'Mention that Keith’s background looks a lot like the lobby.',
+        ),
+      );
+      expect(controller.state!.flags, contains('keith_in_building'));
+      await tapVisible(tester, find.text('Clock out · Read your report'));
+      expect(find.text('Lunch survived.\nStill employed.'), findsOneWidget);
+      expect(find.text('Day 3 performance summary'), findsOneWidget);
+      expect(find.text('Synergy Initiative: Kickoff'), findsOneWidget);
       expect(find.text('End of the playable week, so far'), findsOneWidget);
       expect(controller.state!.complete, isTrue);
       await tapVisible(tester, find.text('Personnel file'));
       expect(find.text('Your permanent record.'), findsOneWidget);
       expect(find.text('Institutional Ally'), findsOneWidget);
       expect(find.text('Root Cause Analysis'), findsOneWidget);
+      expect(find.text('Off, and On Again'), findsOneWidget);
+      // Only people you have met are listed; by now that includes Keith.
+      expect(find.text('Priya'), findsOneWidget);
+      expect(find.text('Keith'), findsOneWidget);
       await tapVisible(tester, find.byTooltip('Employee menu'));
       await tapVisible(tester, find.text('Start a new career'));
       await tapVisible(tester, find.text('Keep my career'));
@@ -304,6 +355,31 @@ void main() {
         expect(tester.takeException(), isNull);
         await controller.advance();
       }
+      await tester.pumpAndSettle();
+      expect(controller.state!.dayComplete, isTrue);
+      expect(tester.takeException(), isNull);
+      await controller.beginDay();
+      // Doing every errand leaves too little energy to volunteer for more.
+      for (final id in ['invent_fact', 'take_food', 'food_and_more']) {
+        await controller.choose(id);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await controller.advance();
+      }
+      await controller.choose('share_card');
+      await controller.advance();
+      await tester.pumpAndSettle();
+      expect(controller.state!.energy, lessThan(4));
+      await tester.ensureVisible(
+        find.text(
+          'Not available · Needs 4 Energy. You are running on napkins.',
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      await controller.choose('volunteer');
+      expect(controller.state!.pending, isNull);
+      await controller.choose('hold_still');
+      await controller.advance();
       await tester.pumpAndSettle();
       expect(controller.state!.complete, isTrue);
       expect(tester.takeException(), isNull);

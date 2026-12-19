@@ -66,8 +66,9 @@ class _GameShellState extends State<GameShell> {
           'Wits finds loopholes. Charm wins people over. Composure keeps you steady. Grit gets you through.\n\n'
           'Some choices are guaranteed. Skill requirements use your current attribute and modifiers. Uncertain choices roll a D20, add your attribute and modifiers, then compare with a target. A 1 or 20 is not an automatic failure or success.\n\n'
           'Routine: 8 · Awkward: 12 · Difficult: 16\n\n'
-          'Energy reaches zero? You become Professionally Depleted: −2 to checks, but you can still make any choice. Energy resets at the start of a new story day.\n\n'
-          'A few choices open only to people who have earned them, through trust or something you did earlier. A locked choice says what it needs.\n\n'
+          'Energy reaches zero? You become Professionally Depleted: −2 to checks. Energy resets at the start of a new story day.\n\n'
+          'A few choices open only to people who have earned them, through trust or something you did earlier. Some just take more energy than you have left. A locked choice says what it needs.\n\n'
+          'Some choices have no check at all. They are just decisions, with no right answer.\n\n'
           'Reputation measures your standing, not your worth. Trust measures your relationships with individual coworkers.\n\n'
           'Your choices and rolls save on this device. Come back whenever. This is a game, not a second job.',
         ),
@@ -295,7 +296,10 @@ class _GameShellState extends State<GameShell> {
                                                 ),
                                               ),
                                               const SizedBox(height: 20),
-                                              EmployeeCard(state: state),
+                                              EmployeeCard(
+                                                state: state,
+                                                story: controller.engine.story,
+                                              ),
                                               const SizedBox(height: 20),
                                               const StickyNote(
                                                 tilt: .02,

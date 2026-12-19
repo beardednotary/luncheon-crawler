@@ -270,7 +270,8 @@ class _CreationScreenState extends State<CreationScreen> {
           child: Padding(
             padding: const EdgeInsets.all(8),
             child: OfficeScene(
-              npc: 'marlene',
+              scene: 'reception',
+              cast: const ['marlene'],
               sign: 'YOUR POTENTIAL.\nOUR PAPERWORK.',
               expression: ready
                   ? EmployeeExpression.amused
@@ -288,7 +289,7 @@ class _CreationScreenState extends State<CreationScreen> {
       ),
       const SizedBox(height: 16),
       const Text(
-        'Monday and Tuesday. Three coworkers.\nNo timers. Your choices are saved.',
+        'Monday to Wednesday. Four coworkers, and Keith.\nNo timers. Your choices are saved.',
         style: TextStyle(fontSize: 12, height: 1.6, color: muted),
       ),
     ],
@@ -310,7 +311,7 @@ class _CreationScreenState extends State<CreationScreen> {
                 form,
                 const SizedBox(height: 16),
                 const Text(
-                  'Monday and Tuesday. Three coworkers. Your choices are saved.',
+                  'Monday to Wednesday. Four coworkers, and Keith. Your choices are saved.',
                   style: TextStyle(fontSize: 12, height: 1.5, color: muted),
                 ),
                 const SizedBox(height: 12),

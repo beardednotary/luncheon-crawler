@@ -23,12 +23,11 @@ class PlayScreen extends StatelessWidget {
     final decision = state.pending;
     final outcome = decision?.outcome(story);
     final day = story.days[encounter.day]!;
-    final today = story.encountersOn(encounter.day);
-    final number = today.indexOf(encounter) + 1;
+    final progress = story.progress(encounter);
     String two(int n) => n.toString().padLeft(2, '0');
     final notes = [
       for (final passage in encounter.variants)
-        if (passage.when.matches(state.flags, state.trust)) passage,
+        if (passage.when.matches(state)) passage,
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,7 +38,7 @@ class PlayScreen extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             LabelTape(
-              'Encounter ${two(number)} / ${two(today.length)}',
+              'Encounter ${two(progress.step)} / ${two(progress.of)}',
               color: rust,
             ),
             Eyebrow('${day.name} · ${day.theme}', color: ink),
@@ -80,7 +79,8 @@ class PlayScreen extends StatelessWidget {
               child: Column(
                 children: [
                   OfficeScene(
-                    npc: encounter.npc,
+                    scene: encounter.scene,
+                    cast: encounter.cast,
                     sign: encounter.sign,
                     reaction: decision?.succeeded,
                     day: encounter.day,
@@ -294,7 +294,8 @@ class PlayScreen extends StatelessWidget {
                   outcome.next == 'report' ||
                           story.encounters[outcome.next]!.day > encounter.day
                       ? 'Clock out · Read your report'
-                      : 'On to ${npcNames[story.encounters[outcome.next]!.npc]}',
+                      : story.encounters[outcome.next]!.arrival ??
+                            'On to ${npcNames[story.encounters[outcome.next]!.npc]}',
                 ),
               ),
             ),
@@ -317,17 +318,21 @@ class _ChoiceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = controller.state!;
-    final open = choice.available(state.flags, state.trust);
+    final open = choice.available(state);
     final mods = controller.engine.modifiers(state, choice);
-    final value = state.attributes[choice.attribute]! + mods.amount;
+    final skill = choice.attribute;
+    final value = skill == null ? 0 : state.attributes[skill]! + mods.amount;
     final detail = !open
         ? 'Not available · ${choice.locked}'
         : switch (choice.resolution) {
-            Resolution.automatic => '${choice.attribute.label} · Guaranteed',
+            Resolution.automatic =>
+              skill == null
+                  ? 'No check · Your call'
+                  : '${skill.label} · Guaranteed',
             Resolution.statGate =>
-              '${choice.attribute.label} $value / ${choice.threshold} required · ${value >= choice.threshold ? 'Meets requirement' : 'Complication expected'}',
+              '${skill!.label} $value / ${choice.threshold} required · ${value >= choice.threshold ? 'Meets requirement' : 'Complication expected'}',
             Resolution.dice =>
-              '${choice.attribute.label} · ${choice.threshold == 8
+              '${skill!.label} · ${choice.threshold == 8
                   ? 'Routine'
                   : choice.threshold == 12
                   ? 'Awkward'
@@ -491,8 +496,9 @@ class _Effects extends StatelessWidget {
 
 /// The sidebar: your badge, and a typed sheet of where you stand.
 class EmployeeCard extends StatelessWidget {
-  const EmployeeCard({super.key, required this.state});
+  const EmployeeCard({super.key, required this.state, required this.story});
   final GameState state;
+  final Story story;
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -547,16 +553,17 @@ class EmployeeCard extends StatelessWidget {
             const Eyebrow('People you know', color: ink),
             const SizedBox(height: 10),
             for (final npc in npcNames.entries)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: LeaderRow(
-                  npc.value,
-                  state.trust[npc.key] == 0
-                      ? 'Neutral'
-                      : '${signed(state.trust[npc.key]!)} trust',
-                  valueColor: (state.trust[npc.key] ?? 0) < 0 ? rust : ink,
+              if (state.met(story).contains(npc.key))
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: LeaderRow(
+                    npc.value,
+                    state.trust[npc.key] == 0
+                        ? 'Neutral'
+                        : '${signed(state.trust[npc.key]!)} trust',
+                    valueColor: (state.trust[npc.key] ?? 0) < 0 ? rust : ink,
+                  ),
                 ),
-              ),
           ],
         ),
       ),
@@ -588,7 +595,7 @@ class PersonnelScreen extends StatelessWidget {
       ),
       const SizedBox(height: 24),
       if (MediaQuery.sizeOf(context).width < 850) ...[
-        EmployeeCard(state: state),
+        EmployeeCard(state: state, story: story),
         const SizedBox(height: 28),
       ],
       // The manila folder the records live in.
@@ -662,7 +669,6 @@ class ReportScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final flags = state.flags;
     final dayNumber = story.encounters[state.history.last.encounterId]!.day;
     final day = story.days[dayNumber]!;
     final report = day.report;
@@ -732,10 +738,7 @@ class ReportScreen extends StatelessWidget {
               ),
               Text('Energy remaining: ${state.energy}/10', style: typedLine),
               for (final fact in report.facts)
-                Text(
-                  '${fact.label}: ${fact.value(flags, state.trust)}',
-                  style: typedLine,
-                ),
+                Text('${fact.label}: ${fact.value(state)}', style: typedLine),
               const SizedBox(height: 26),
               Padding(
                 padding: const EdgeInsets.only(right: 12),
@@ -747,7 +750,7 @@ class ReportScreen extends StatelessWidget {
                       const Eyebrow('Supervisor’s note', color: ink),
                       const SizedBox(height: 8),
                       Text(
-                        '“${report.note(flags, state.trust)}”',
+                        '“${report.note(state)}”',
                         style: const TextStyle(
                           fontFamily: prose,
                           fontStyle: FontStyle.italic,

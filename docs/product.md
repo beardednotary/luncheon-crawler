@@ -29,7 +29,7 @@ map in the provided Markdown. Success/failure copy fills gaps in that map.
 | Creation | Start at 2 each; distribute 4 points; maximum 4 at creation |
 | Progression | Milestone points, never XP farming; not awarded in Monday |
 | Energy | 0–10, starts at 10; restores at the next story day |
-| Zero Energy | Professionally Depleted, −2 on checks; no choice lockout |
+| Zero Energy | Professionally Depleted, −2 on checks. A few choices need a minimum of Energy, and say so |
 | Reputation | 0–100, starts at 50; organizational standing, not morality |
 | Trust | −5 to +5 per coworker, starts neutral |
 | Resolution | Automatic, deterministic stat gate, or D20 + attribute + modifiers |
@@ -89,11 +89,43 @@ Each report ends with a calendar invitation for the next day, so the player
 leaves knowing what's coming: Keith's quick sync that becomes Tuesday's sticky
 note, then Wednesday's Mandatory Voluntary Luncheon.
 
+## Implemented milestone: Wednesday, “The Mandatory Voluntary Luncheon”
+
+The first group day. Keith's invitation says attendance is optional, and
+recorded. Priya from Strategy, his acting chief of staff, runs it.
+
+1. **Something Interesting About Yourself** — Priya, 9:12 AM: prepare an
+   icebreaker. The truth, a lie (a marathon, which becomes a 5K), the fern
+   story (if you learned it Tuesday), or ask Priya hers, and learn she has
+   wanted to lead something for three years.
+2. **Luncheon Status: Red** — a close-up of Priya's whiteboard: no food, no
+   working call with Keith, no RSVPs. Choose which to fix. No check: just a
+   decision about whom to help first.
+3. One errand, by that choice: **Have You Tried Turning It Off** (Gary, who has
+   never once restarted anything), **Form 41-C** (Judy, and the purpose of
+   Box 7), or **All Call** (Marlene and the paging system, last used in 2011,
+   and her twenty-fifth work anniversary, which nobody knows about). Each
+   errand can also be done along with the other two, for 4 Energy.
+4. **Something Interesting About Everyone** — the whole cast at the table,
+   Keith a K on the projector. Share your card, give your turn to Marlene or
+   Priya, or pass to save Energy.
+5. **You're on Mute** — Keith's camera comes on, frozen, and he needs a
+   volunteer for the Synergy Initiative. Volunteer (needs 4 Energy), nominate
+   Priya, hold still, or notice that his offsite background is the lobby
+   downstairs.
+
+Energy now matters within the day: doing every errand leaves too little to
+volunteer. Tuesday carries through (the fern, the reindeer, the credit you
+gave Marlene, Gary's box), and Wednesday's report sets up Thursday: who leads
+the Synergy Initiative, and where Keith actually is. The art delivers some of
+the jokes: Keith's shut door, the whiteboard, the napkin tower, the lobby sign
+behind Keith.
+
 ## Next milestones
 
 1. Playtest Monday's jokes, pacing and difficulty; adjust content before adding systems.
 2. Playtest Tuesday; check that threshold-4 gates feel fair for balanced builds.
-3. Wednesday's mandatory voluntary luncheon; Thursday's Reply All catastrophe.
+3. Playtest Wednesday's energy pressure; then Thursday's Reply All catastrophe.
 4. Friday's performance-review boss and a Week One report with milestone allocation.
 5. Cut-paper scenes and puppet animation are in place; commission final
    pieces in the same style, and evaluate Rive only if puppets outgrow code.

@@ -21,7 +21,7 @@ of UI can't be named as a real thing on a desk, rethink it.
   never does.
 - **Tilt**: pieces sit a fraction of a degree off square (`handTilt`), chosen
   deterministically so a card doesn't twitch between rebuilds. Keep it under
-  about 1°: crooked, not seasick. Stamps may go to about 3°.
+  about 1Â°: crooked, not seasick. Stamps may go to about 3Â°.
 - **Type**: Young Serif for titles and choices (the display face); Libre
   Baskerville for prose; Courier Prime for anything typed, such as labels,
   memo headers, ledgers and stats. Labels are typed in ordinary case. Only
@@ -106,6 +106,30 @@ room (`_RoomPainter`), the coworker (`_PuppetPainter`), and the desk and props
 in front of them (`_DeskPainter`). Coworkers are jointed puppets: torso, head
 and two-piece arms held with brass split pins. Shapes are cut once and cached.
 
+### Scenes and blocking
+
+| Scene | Room and props | Who stands where |
+| --- | --- | --- |
+| `reception` | Marlene's desk, fern, bell, sign-in clipboard | The encounter's coworker, centre |
+| `it` | Ticket monitor, sticky notes, server tower | As above |
+| `accounting` | Filing cabinet, paperwork towers, the form under the stamp | As above |
+| `strategy` | Keith's door (AT OFFSITE), the SYN-ERGY? flip chart, Priya's laminator | As above |
+| `whiteboard` | Priya's status board in close-up; a marker keeps circling item 2 | Nobody: the board is the joke |
+| `conference` | Projector screen (Keith, camera off), bunting, napkin tower, domed tray, spider phone | Priya stands; everyone else is seated along the table |
+| `conference_call` | The same room, with Keith on the screen in front of a reception sign and fern | As above, with Keith inside the projection |
+
+An encounter's `cast` decides who appears. Single-person scenes draw the
+first of them in the centre; the conference scenes seat the rest in cast
+order (`_blocking`). Keith only ever appears on the projector: his puppet is
+clipped to the screen, drawn smaller, and updates at a laggy video frame rate
+(about every 1.7 seconds) rather than the usual 12 drawings a second.
+
+A scene's props should deliver a punchline the text sets up, not only set
+the location. The joke must still be readable when the scene is small on a
+phone, and no animated piece (the marker, Priya's pointing hand) may cover
+the words it is pointing at. `describeScene` gives each scene a semantics
+label that includes the joke, for screen readers.
+
 Coworkers change clothes every day. `outfit(npc, day)` picks a shirt from a
 five-colour working week per person (`_wardrobe`), with sleeves shaded from
 it, and the week repeats from day six. Keep each week's colours distinct from
@@ -123,7 +147,9 @@ a pull back when skeptical).
 
 Idle motion is restrained and stepped at 12 drawings a second, like shot
 cut-out animation: breathing, blinks, glances, and one gesture loop each â€”
-Marlene taps her pen, Gary sips from his NO. mug, Judy stamps a form. The room
+Marlene taps her pen, Gary sips from his NO. mug, Judy stamps a form,
+Priya holds her laminated agenda and now and then points at the flip chart,
+and Keith barely moves at all. The room
 adds a drifting cloud, a swaying poster and blind cord, a second hand stuck at
 11:58, Gary's blinking cursor, server lights and flickering panel. Motion stops
 entirely when the platform asks for reduced motion. `CutoutMotion.enabled`

@@ -25,13 +25,20 @@ class CutoutMotion {
 class OfficeScene extends StatelessWidget {
   const OfficeScene({
     super.key,
-    required this.npc,
+    required this.scene,
+    required this.cast,
     required this.sign,
     this.reaction,
     this.expression,
     this.day = 1,
   });
-  final String npc;
+
+  /// The room: reception, it, accounting, strategy, whiteboard, conference
+  /// (Keith's camera off) or conference_call (Keith's camera on).
+  final String scene;
+
+  /// Who is in the picture.
+  final List<String> cast;
   final String sign;
   final bool? reaction;
   final EmployeeExpression? expression;
@@ -41,12 +48,7 @@ class OfficeScene extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label:
-        '${npc == 'gary'
-            ? 'Gary at his computer'
-            : npc == 'judy'
-            ? 'Judy behind her accounting desk'
-            : 'Marlene at reception'}. Wall sign: $sign',
+    label: describeScene(scene, sign),
     image: true,
     child: ClipRRect(
       borderRadius: BorderRadius.circular(6),
@@ -56,7 +58,8 @@ class OfficeScene extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             _CutoutStage(
-              npc: npc,
+              scene: scene,
+              cast: cast,
               sign: sign,
               day: day,
               expression:
@@ -89,18 +92,14 @@ class EmployeePortrait extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     image: true,
-    label:
-        '${npc == 'gary'
-            ? 'Gary'
-            : npc == 'judy'
-            ? 'Judy'
-            : 'Marlene'}, ${expression.name} expression',
+    label: '${_names[npc] ?? npc}, ${expression.name} expression',
     child: ClipRRect(
       borderRadius: BorderRadius.circular(4),
       child: ColoredBox(
         color: sage,
         child: _CutoutStage(
-          npc: npc,
+          scene: _home[npc] ?? 'reception',
+          cast: [npc],
           expression: expression,
           day: day,
           portraitOnly: true,
@@ -108,6 +107,105 @@ class EmployeePortrait extends StatelessWidget {
       ),
     ),
   );
+}
+
+const _names = {
+  'marlene': 'Marlene',
+  'gary': 'Gary',
+  'judy': 'Judy',
+  'priya': 'Priya',
+  'keith': 'Keith',
+};
+
+/// Where each coworker is usually found.
+const _home = {
+  'marlene': 'reception',
+  'gary': 'it',
+  'judy': 'accounting',
+  'priya': 'strategy',
+  'keith': 'conference_call',
+};
+
+/// What a screen reader hears in place of the picture: everything the art
+/// shows that matters, including the jokes.
+String describeScene(String scene, String sign) => switch (scene) {
+  'it' => 'Gary at his computer. Wall sign: $sign',
+  'accounting' => 'Judy behind her accounting desk. Wall sign: $sign',
+  'strategy' =>
+    'Priya at her desk in Strategy, beside a laminator. Keith’s office door '
+        'is shut, with a sticky note on it: AT OFFSITE. Wall sign: $sign',
+  'whiteboard' =>
+    'Close-up of a whiteboard headed $sign. Food, call with Keith, people: '
+        'each crossed out in red. RSVPs: me, Keith (question mark). A sticky '
+        'note says HELP. A marker keeps circling the call with Keith.',
+  'conference' =>
+    'The large conference room. Priya stands at the head of the table; '
+        'Marlene, Gary and Judy sit along it, behind a tower of napkins and a '
+        'covered tray. On the projector, Keith’s camera is off: just the '
+        'letter K. Banner: $sign',
+  'conference_call' =>
+    'The large conference room. On the projector, Keith’s camera is on, '
+        'freezing every few seconds. Behind him is a fern and a sign that '
+        'reads PLEASE SIGN IN. PLEASE SIGN OUT. PLEASE. It is the lobby '
+        'downstairs. Banner: $sign',
+  _ => 'Marlene at reception. Wall sign: $sign',
+};
+
+/// Where a puppet stands in a scene, in the 600 × 293 scene space.
+typedef _Place = ({
+  String npc,
+  Offset at,
+  double scale,
+  Rect? clip,
+  bool laggy,
+});
+
+/// The projected picture on the conference-room screen.
+const _projection = Rect.fromLTWH(36, 44, 190, 114);
+
+List<_Place> _blocking(String scene, List<String> cast) {
+  if (scene == 'whiteboard') return const [];
+  if (!scene.startsWith('conference')) {
+    return [
+      if (cast.isNotEmpty)
+        (
+          npc: cast.first,
+          at: const Offset(366, 0),
+          scale: 1,
+          clip: null,
+          laggy: false,
+        ),
+    ];
+  }
+  const seats = [372.0, 452.0, 532.0];
+  final seated = cast.where((id) => id != 'priya' && id != 'keith').toList();
+  return [
+    // Keith, on a video call that keeps freezing.
+    if (scene == 'conference_call' && cast.contains('keith'))
+      (
+        npc: 'keith',
+        at: const Offset(131, 42),
+        scale: .56,
+        clip: _projection,
+        laggy: true,
+      ),
+    if (cast.contains('priya'))
+      (
+        npc: 'priya',
+        at: const Offset(290, 44),
+        scale: .58,
+        clip: null,
+        laggy: false,
+      ),
+    for (var i = 0; i < seated.length && i < seats.length; i++)
+      (
+        npc: seated[i],
+        at: Offset(seats[i], 92),
+        scale: .5,
+        clip: null,
+        laggy: false,
+      ),
+  ];
 }
 
 // ------------------------------------------------------------------ stage
@@ -133,14 +231,16 @@ class _SceneClock extends ChangeNotifier {
 
 class _CutoutStage extends StatefulWidget {
   const _CutoutStage({
-    required this.npc,
+    required this.scene,
+    required this.cast,
     required this.expression,
     this.sign = '',
     this.portraitOnly = false,
     this.day = 1,
   });
 
-  final String npc;
+  final String scene;
+  final List<String> cast;
   final String sign;
   final int day;
   final EmployeeExpression expression;
@@ -207,18 +307,30 @@ class _CutoutStageState extends State<_CutoutStage>
         fit: StackFit.expand,
         children: [
           if (!w.portraitOnly)
-            CustomPaint(painter: _RoomPainter(_clock, w.npc, w.sign)),
-          CustomPaint(
-            painter: _PuppetPainter(
-              _clock,
-              w.npc,
-              w.expression,
-              day: w.day,
-              portraitOnly: w.portraitOnly,
-            ),
-          ),
+            CustomPaint(painter: _RoomPainter(_clock, w.scene, w.sign)),
+          if (w.portraitOnly)
+            CustomPaint(
+              painter: _PuppetPainter(
+                _clock,
+                w.cast.first,
+                w.expression,
+                day: w.day,
+                portraitOnly: true,
+              ),
+            )
+          else
+            for (final place in _blocking(w.scene, w.cast))
+              CustomPaint(
+                painter: _PuppetPainter(
+                  _clock,
+                  place.npc,
+                  place.laggy ? EmployeeExpression.neutral : w.expression,
+                  day: w.day,
+                  place: place,
+                ),
+              ),
           if (!w.portraitOnly)
-            CustomPaint(painter: _DeskPainter(_clock, w.npc)),
+            CustomPaint(painter: _DeskPainter(_clock, w.scene)),
         ],
       ),
     );
@@ -271,6 +383,22 @@ const _wardrobe = {
     Color(0xFF5A7A5E),
     Color(0xFF3F7A80),
     Color(0xFF9E4153),
+  ],
+  // Blazers: cranberry, cobalt, persimmon, pine, violet.
+  'priya': [
+    Color(0xFF9B4A5C),
+    Color(0xFF3D6680),
+    Color(0xFFC4623C),
+    Color(0xFF3F6A55),
+    Color(0xFF6B5A8E),
+  ],
+  // Quarter-zips: slate, heather, navy, olive, oxblood. All of them fleece.
+  'keith': [
+    Color(0xFF56657A),
+    Color(0xFF7C8D9C),
+    Color(0xFF2F4A63),
+    Color(0xFF6F7A5A),
+    Color(0xFF7A4A44),
   ],
 };
 
@@ -356,7 +484,18 @@ Color _shade(Color c, [double by = .16]) =>
 double _offset(String npc) => switch (npc) {
   'gary' => 1.7,
   'judy' => 3.1,
+  'priya' => 2.3,
+  'keith' => .9,
   _ => 0,
+};
+
+/// The coworker whose clock a room keeps, so its props stay in step with
+/// the scenes that existed before rooms and people were separate.
+String _host(String scene) => switch (scene) {
+  'it' => 'gary',
+  'accounting' => 'judy',
+  'reception' => 'marlene',
+  _ => 'priya',
 };
 
 /// Judy's rubber stamp: raise, slam, hold, return, every 5.2 seconds.
@@ -486,9 +625,9 @@ abstract class _Cutout extends CustomPainter {
 // ------------------------------------------------------------------ room
 
 class _RoomPainter extends _Cutout {
-  _RoomPainter(super.clock, this.npc, this.sign);
+  _RoomPainter(super.clock, this.scene, this.sign);
 
-  final String npc;
+  final String scene;
   final String sign;
 
   late final TextPainter _sign = label(
@@ -497,8 +636,55 @@ class _RoomPainter extends _Cutout {
     spacing: 1.8,
     width: 156,
   );
+  late final TextPainter _banner = label(
+    sign,
+    size: 9.5,
+    spacing: 1.2,
+    width: 168,
+  );
+  late final TextPainter _heading = label(
+    sign,
+    size: 20,
+    color: _forest,
+    spacing: 2,
+  );
+  late final List<TextPainter> _items = [
+    for (final item in ['1. FOOD', '2. CALL W/ KEITH', '3. PEOPLE'])
+      label(item, size: 15, spacing: 1.2),
+  ];
+  late final TextPainter _rsvps = label(
+    'RSVPs:\nME\nKEITH (?)',
+    size: 12,
+    color: rust,
+    spacing: 1,
+  );
+  late final TextPainter _help = label('HELP!!\n—P', size: 11, spacing: .6);
+  late final TextPainter _keithPlate = label(
+    'KEITH · STRATEGY',
+    size: 6.5,
+    color: cream,
+    spacing: .8,
+  );
+  late final TextPainter _offsite = label('AT\nOFFSITE', size: 6.5);
+  late final TextPainter _synergy = label(
+    'SYN-\nERGY?',
+    size: 9,
+    color: _forest,
+    spacing: 1,
+  );
+  late final TextPainter _lobbySign = label(
+    'PLEASE SIGN IN.\nPLEASE SIGN OUT.\nPLEASE.',
+    size: 4.6,
+    spacing: .3,
+  );
+  late final TextPainter _initial = label(
+    'K',
+    size: 24,
+    color: cream,
+    spacing: 0,
+  );
 
-  double get t => clock.t + _offset(npc);
+  double get t => clock.t + _offset(_host(scene));
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -506,16 +692,45 @@ class _RoomPainter extends _Cutout {
     c.save();
     c.clipRect(Offset.zero & size);
     c.scale(size.width / 600, size.height / 293);
-    _room();
+    switch (scene) {
+      case 'whiteboard':
+        _whiteboard();
+      case 'conference' || 'conference_call':
+        _conference(scene == 'conference_call');
+      default:
+        _room();
+    }
     c.restore();
   }
 
   void _room() {
-    final wall = switch (npc) {
-      'gary' => const Color(0xFFA9BCB5),
-      'judy' => const Color(0xFFDAC9A3),
+    _shell(switch (scene) {
+      'it' => const Color(0xFFA9BCB5),
+      'accounting' => const Color(0xFFDAC9A3),
+      'strategy' => const Color(0xFFB9C5CC),
       _ => const Color(0xFFBDCDB6),
-    };
+    });
+    if (scene == 'strategy') {
+      _keithsDoor();
+    } else {
+      _window();
+    }
+    _clockFace(267, 50);
+    _poster();
+    switch (scene) {
+      case 'it':
+        _stickies();
+      case 'accounting':
+        _cabinet();
+      case 'strategy':
+        _easel();
+      default:
+        _plant();
+    }
+  }
+
+  /// Walls, dado rail, drop ceiling and carpet: every room has them.
+  void _shell(Color wall) {
     final stripe = Color.lerp(wall, cream, .16)!;
     final low = _shade(wall, .1);
     c.drawRect(const Rect.fromLTWH(0, 0, 600, 293), _fill..color = wall);
@@ -533,7 +748,7 @@ class _RoomPainter extends _Cutout {
     }
     final k = t % 7.3;
     final flicker =
-        npc == 'gary' && ((k > 6.5 && k < 6.65) || (k > 6.8 && k < 6.9));
+        scene == 'it' && ((k > 6.5 && k < 6.65) || (k > 6.8 && k < 6.9));
     fill(
       _box('lamp', 250, 4, 130, 11),
       flicker ? const Color(0xFFCAC6B2) : const Color(0xFFFFFBE6),
@@ -552,18 +767,6 @@ class _RoomPainter extends _Cutout {
       );
     }
     fill(_box('baseboard', -4, 244, 608, 9), const Color(0xFF56644F), 2);
-
-    _window();
-    _clockFace();
-    _poster();
-    switch (npc) {
-      case 'gary':
-        _stickies();
-      case 'judy':
-        _cabinet();
-      default:
-        _plant();
-    }
   }
 
   void _window() {
@@ -609,8 +812,9 @@ class _RoomPainter extends _Cutout {
   }
 
   /// Stopped at 11:58, just before lunch. The second hand tries anyway.
-  void _clockFace() {
-    at(267, 50, 0, () {
+  void _clockFace(double x, double y, [double scale = 1]) {
+    at(x, y, 0, () {
+      c.scale(scale);
       fill(_oval('clock-rim', 0, 0, 25, 25), ink, 3);
       fill(_oval('clock-face', 0, 0, 21, 21), cream, 0);
       for (var h = 0; h < 12; h++) {
@@ -647,6 +851,221 @@ class _RoomPainter extends _Cutout {
       fill(_oval('pushpin', 0, 3, 5.5, 5.5), rust, 2);
       dot(const Offset(-1.6, 1.4), 1.5, const Color(0xFFE59A7E));
     });
+  }
+
+  /// Keith's office, which has a door, which is shut.
+  void _keithsDoor() {
+    card(
+      _box('k-door', 468, 34, 116, 216),
+      const Color(0xFFB98D60),
+      const Color(0xFFDDBB91),
+      4,
+    );
+    fill(_box('k-glass', 482, 50, 88, 104), const Color(0xFFDCE6E4), 2);
+    for (var i = 0; i < 10; i++) {
+      seg(
+        Offset(486, 56.0 + i * 10),
+        Offset(566, 56.0 + i * 10),
+        const Color(0xFFB9C6C3),
+        2,
+      );
+    }
+    fill(_box('k-plate', 490, 164, 72, 16), _charcoal, 2);
+    _keithPlate.paint(c, Offset(526 - _keithPlate.width / 2, 167));
+    fill(_round('k-handle', 552, 198, 20, 6, 3), _pinGold, 2);
+    at(526, 92, -.08 + .03 * math.sin(t * 1.7), () {
+      fill(_box('k-note', -18, -14, 36, 30), _mustard, 2);
+      _offsite.paint(c, Offset(-_offsite.width / 2, -9));
+    });
+  }
+
+  /// A flip chart, on which somebody has asked the big question.
+  void _easel() {
+    const leg = Color(0xFF8C6A45);
+    seg(const Offset(236, 250), const Offset(258, 112), leg, 4);
+    seg(const Offset(280, 250), const Offset(258, 112), leg, 4);
+    seg(const Offset(258, 250), const Offset(258, 120), leg, 3);
+    fill(_box('easel-pad', 226, 104, 64, 84), cream, 3);
+    fill(_box('easel-bar', 222, 99, 72, 7), _charcoal, 2);
+    _synergy.paint(c, Offset(258 - _synergy.width / 2, 132));
+    c.drawOval(
+      Rect.fromCenter(center: const Offset(258, 146), width: 52, height: 38),
+      _stroke
+        ..color = rust
+        ..strokeWidth = 1.6,
+    );
+    for (final (dx, dy) in [(-24.0, -24.0), (25.0, -22.0), (22.0, 26.0)]) {
+      seg(
+        Offset(258 + dx * .9, 146 + dy * .7),
+        Offset(258 + dx * 1.2, 146 + dy),
+        rust,
+        1.4,
+      );
+    }
+  }
+
+  /// The large conference room: a projector screen, bunting, and a clock
+  /// that still says 11:58 although it is now lunch.
+  void _conference(bool cameraOn) {
+    _shell(const Color(0xFFC9C3B2));
+    _clockFace(568, 56, .78);
+
+    // The pull-down screen, and what is projected on it.
+    fill(_box('scr-case', 22, 24, 220, 9), _charcoal, 3);
+    fill(_box('scr', 28, 32, 208, 136), const Color(0xFFF7F4EA), 3);
+    fill(_box('scr-bar', 26, 166, 212, 5), _charcoal, 2);
+    seg(const Offset(132, 171), const Offset(132, 184), ink, 1);
+    dot(const Offset(132, 186), 2.6, rust);
+    c.drawRect(_projection, _fill..color = const Color(0xFF2E3A36));
+    if (cameraOn) {
+      // Keith's background, which is the lobby, downstairs.
+      c.save();
+      c.clipRect(_projection);
+      const lobby = Color(0xFFBDCDB6);
+      c.drawRect(_projection, _fill..color = lobby);
+      for (var x = 40.0; x < 226; x += 24) {
+        c.drawRect(
+          Rect.fromLTWH(x, 44, 10, 74),
+          _fill..color = Color.lerp(lobby, cream, .16)!,
+        );
+      }
+      c.drawRect(
+        const Rect.fromLTWH(36, 118, 190, 40),
+        _fill..color = _shade(lobby, .1),
+      );
+      at(72, 56, -.02, () {
+        fill(_box('lobby-sign', -24, 0, 48, 30), cream, 1.5);
+        _lobbySign.paint(c, Offset(-_lobbySign.width / 2, 5));
+      });
+      for (var i = 0; i < 6; i++) {
+        at(206, 150, -.9 + i * .36, () {
+          c.scale(.42);
+          fill(
+            _cut(
+              'leaf',
+              () => Path()
+                ..moveTo(0, 0)
+                ..quadraticBezierTo(13, -26, 0, -58)
+                ..quadraticBezierTo(-13, -26, 0, 0)
+                ..close(),
+            ),
+            i.isEven ? const Color(0xFF5D8360) : const Color(0xFF466A4C),
+            2,
+          );
+        });
+      }
+      fill(_box('lobby-pot', 198, 148, 16, 12), const Color(0xFFB9704E), 1);
+      c.restore();
+    } else {
+      fill(_oval('k-tile', 131, 96, 24, 24), _forest, 0);
+      _initial.paint(
+        c,
+        Offset(131 - _initial.width / 2, 96 - _initial.height / 2),
+      );
+    }
+
+    // Bunting, and the banner Priya made.
+    line(
+      Path()
+        ..moveTo(256, 22)
+        ..quadraticBezierTo(398, 42, 540, 22),
+      ink.withValues(alpha: .5),
+      1,
+    );
+    const colours = [_mustard, rust, cream, _forest];
+    for (var i = 0; i < 12; i++) {
+      final u = (i + .5) / 12;
+      final x = 256 + 284 * u;
+      final y = 22 + 40 * u * (1 - u);
+      at(x, y, .06 * math.sin(t * 1.6 + i), () {
+        fill(_poly('flag$i', [-8, 0, 8, 0, 0, 15]), colours[i % 4], 1.5);
+      });
+    }
+    seg(
+      const Offset(344, 46),
+      const Offset(340, 32),
+      ink.withValues(alpha: .5),
+      1,
+    );
+    seg(
+      const Offset(494, 46),
+      const Offset(498, 32),
+      ink.withValues(alpha: .5),
+      1,
+    );
+    card(_box('banner', 330, 44, 178, 42), cream, _kraftEdge, 3);
+    _banner.paint(
+      c,
+      Offset(419 - _banner.width / 2, 44 + (42 - _banner.height) / 2),
+    );
+  }
+
+  /// Priya's luncheon status board, in close-up. A marker keeps circling
+  /// the item she would most like someone else to fix.
+  void _whiteboard() {
+    c.drawRect(
+      const Rect.fromLTWH(0, 0, 600, 293),
+      _fill..color = const Color(0xFFB9C5CC),
+    );
+    fill(_box('wb-frame', 20, 14, 560, 248), const Color(0xFFB4BAB6), 4);
+    c.drawRect(
+      const Rect.fromLTWH(28, 22, 544, 228),
+      _fill..color = const Color(0xFFFBFBF6),
+    );
+    _heading.paint(c, const Offset(52, 36));
+    line(
+      Path()
+        ..moveTo(52, 66)
+        ..quadraticBezierTo(
+          52 + _heading.width / 2,
+          72,
+          52 + _heading.width,
+          64,
+        ),
+      _forest,
+      2.4,
+    );
+    for (var i = 0; i < _items.length; i++) {
+      final y = 94.0 + i * 46;
+      _items[i].paint(c, Offset(60, y));
+      final x = 60 + _items[i].width + 16;
+      seg(Offset(x, y + 2), Offset(x + 18, y + 20), rust, 3.2);
+      seg(Offset(x + 18, y + 2), Offset(x, y + 20), rust, 3.2);
+    }
+    _rsvps.paint(c, const Offset(404, 96));
+    at(478, 190, -.1, () {
+      fill(_box('wb-sticky', -32, -24, 64, 52), const Color(0xFFF2B8A0), 2);
+      _help.paint(c, Offset(-_help.width / 2, -14));
+    });
+    dot(const Offset(478, 168), 4.5, rust);
+
+    // Marker tray, with the markers that still work.
+    fill(_box('wb-tray', 20, 252, 560, 10), const Color(0xFF9DA39F), 2);
+    fill(_round('mk1', 90, 244, 42, 8, 3), _forest, 1);
+    fill(_round('mk2', 150, 245, 42, 8, 3), ink, 1);
+
+    // The circle, being drawn, again.
+    final item = _items[1];
+    final ring = _cut(
+      'wb-ring',
+      () => Path()..addOval(Rect.fromLTWH(46, 128, item.width + 70, 40)),
+      amp: 1.4,
+    );
+    final p = t % 5.2;
+    final drawn = _ease(.2, 2.4, p);
+    if (p < 4.6 && drawn > 0) {
+      final metric = ring.computeMetrics().first;
+      line(metric.extractPath(0, metric.length * drawn), rust, 2.6);
+      final tip = metric.getTangentForOffset(metric.length * drawn)!;
+      // Held from outside the ring, so the item itself stays readable.
+      final out = tip.position - ring.getBounds().center;
+      final lean = math.atan2(out.dy * 3, out.dx) + math.pi / 2;
+      at(tip.position.dx, tip.position.dy, lean, () {
+        fill(_round('mk-live', -4, -34, 8, 30, 3), rust, 2);
+        fill(_box('mk-tip', -2, -6, 4, 6), ink, 0);
+        fill(_oval('mk-hand', 0, -30, 11, 10), const Color(0xFFC99067), 2);
+      });
+    }
   }
 
   /// A small plant, somehow still employed.
@@ -737,15 +1156,16 @@ class _RoomPainter extends _Cutout {
   }
 
   @override
-  bool shouldRepaint(_RoomPainter old) => old.npc != npc || old.sign != sign;
+  bool shouldRepaint(_RoomPainter old) =>
+      old.scene != scene || old.sign != sign;
 }
 
 // ----------------------------------------------------------------- desks
 
 class _DeskPainter extends _Cutout {
-  _DeskPainter(super.clock, this.npc);
+  _DeskPainter(super.clock, this.scene);
 
-  final String npc;
+  final String scene;
 
   late final TextPainter _welcome = label(
     'WELCOME*',
@@ -766,8 +1186,27 @@ class _DeskPainter extends _Cutout {
     weight: FontWeight.w700,
     family: 'monospace',
   );
+  late final TextPainter _plate = label(
+    'PRIYA · STRATEGY (ACTING)',
+    size: 5.6,
+    spacing: .5,
+  );
+  late final TextPainter _caller = label(
+    'Keith · Strategy',
+    size: 6.5,
+    color: cream,
+    weight: FontWeight.w700,
+    spacing: .3,
+  );
+  late final TextPainter _cameraOff = label(
+    'Keith · camera off',
+    size: 6.5,
+    color: cream,
+    weight: FontWeight.w700,
+    spacing: .3,
+  );
 
-  double get t => clock.t + _offset(npc);
+  double get t => clock.t + _offset(_host(scene));
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -775,15 +1214,147 @@ class _DeskPainter extends _Cutout {
     c.save();
     c.clipRect(Offset.zero & size);
     c.scale(size.width / 600, size.height / 293);
-    switch (npc) {
-      case 'gary':
+    switch (scene) {
+      case 'it':
         _itDesk();
-      case 'judy':
+      case 'accounting':
         _ledgerDesk();
+      case 'strategy':
+        _strategyDesk();
+      case 'conference' || 'conference_call':
+        _conferenceTable(scene == 'conference_call');
+      case 'whiteboard':
+        break;
       default:
         _reception();
     }
     c.restore();
+  }
+
+  /// Priya's desk, and the laminator, which is always warm.
+  void _strategyDesk() {
+    _desk(const Color(0xFFC2A070));
+    card(_box('laminator', 64, 206, 108, 34), _charcoal, _charcoalEdge, 3);
+    seg(
+      const Offset(78, 222),
+      const Offset(158, 222),
+      const Color(0xFF1B2420),
+      3,
+    );
+    dot(
+      const Offset(162, 212),
+      2.4,
+      (t * 1.5).floor().isEven
+          ? const Color(0xFF9ED68F)
+          : const Color(0xFF46564F),
+    );
+    // A sheet comes out, slowly, glossy and permanent.
+    final p = t % 6.2;
+    final out = 34 * _ease(.4, 5, p);
+    if (p < 5.6 && out > 1) {
+      c.drawRect(
+        Rect.fromLTWH(84, 223, 68, out),
+        _fill..color = const Color(0xFFF7F4EA),
+      );
+      c.drawRect(
+        Rect.fromLTWH(90, 225, 4, math.max(0, out - 4)),
+        _fill..color = Colors.white,
+      );
+    }
+    for (var k = 0; k < 6; k++) {
+      fill(
+        _box('lam$k', 438.0 + (k * 5 % 4), 232.0 - k * 3, 58, 12),
+        const Color(0xFFF4F1E6),
+        1.2,
+      );
+    }
+    card(_box('p-plate', 248, 224, 96, 16), cream, _kraftEdge, 2);
+    _plate.paint(c, Offset(296 - _plate.width / 2, 228));
+  }
+
+  /// The conference table, laid for lunch. Everyone signed up for napkins.
+  void _conferenceTable(bool cameraOn) {
+    fill(
+      _poly('ct-top', [244, 196, 604, 192, 604, 208, 238, 212]),
+      const Color(0xFFD9C29A),
+      3,
+    );
+    card(
+      _cut(
+        'ct-front',
+        () => Path()
+          ..moveTo(240, 209)
+          ..lineTo(604, 205)
+          ..lineTo(604, 297)
+          ..lineTo(252, 297)
+          ..close(),
+      ),
+      _kraft,
+      _kraftEdge,
+      5,
+    );
+    for (var j = 0; j < 24; j++) {
+      c.drawRect(
+        Rect.fromLTWH(262.0 + j * 83 % 330, 222.0 + j * 7 % 60, 4, 1.4),
+        _fill..color = _shade(_kraft, .08),
+      );
+    }
+    // The napkin tower.
+    at(416, 198, .02 * math.sin(t * .8), () {
+      for (var k = 0; k < 13; k++) {
+        fill(
+          _box('nap$k', -13.0 + (k * 3 % 5) - 2, -(k + 1) * 4.2, 26, 4.2),
+          k.isEven ? const Color(0xFFFFFDF4) : const Color(0xFFF1EAD8),
+          1,
+        );
+      }
+    });
+    // A covered tray, contents unknown.
+    fill(_box('tray', 464, 194, 72, 5), const Color(0xFF9DA39F), 2);
+    fill(
+      _cut(
+        'dome',
+        () => Path()
+          ..moveTo(470, 196)
+          ..quadraticBezierTo(472, 166, 500, 165)
+          ..quadraticBezierTo(528, 166, 530, 196)
+          ..close(),
+      ),
+      const Color(0xFFC9CDC6),
+      3,
+    );
+    dot(const Offset(500, 163), 3.6, _charcoal);
+    // The conference phone, and two cups.
+    fill(
+      _poly('spider', [312, 200, 352, 199, 342, 189, 322, 189]),
+      _charcoal,
+      2,
+    );
+    dot(const Offset(332, 195), 2, const Color(0xFF9ED68F));
+    for (final x in [350.0, 566.0]) {
+      fill(
+        _poly('cup$x', [x - 7, 184, x + 7, 184, x + 5, 198, x - 5, 198]),
+        cream,
+        1.5,
+      );
+    }
+
+    // The call's own labels, over the projected picture.
+    final name = cameraOn ? _caller : _cameraOff;
+    c.drawRect(
+      Rect.fromLTWH(40, 145, name.width + 10, 10),
+      _fill..color = const Color(0xFF1B2420),
+    );
+    name.paint(c, const Offset(45, 145.5));
+    if (cameraOn) {
+      // One bar of signal, on a good day.
+      for (var b = 0; b < 3; b++) {
+        c.drawRect(
+          Rect.fromLTWH(206.0 + b * 5, 56.0 - b * 3, 3, 4.0 + b * 3),
+          _fill..color = b == 0 ? _mustard : const Color(0x991B2420),
+        );
+      }
+    }
   }
 
   void _reception() {
@@ -985,7 +1556,7 @@ class _DeskPainter extends _Cutout {
   }
 
   @override
-  bool shouldRepaint(_DeskPainter old) => old.npc != npc;
+  bool shouldRepaint(_DeskPainter old) => old.scene != scene;
 }
 
 // ---------------------------------------------------------------- puppet
@@ -997,6 +1568,7 @@ class _PuppetPainter extends _Cutout {
     this.expression, {
     this.portraitOnly = false,
     this.day = 1,
+    this.place,
   });
 
   final String npc;
@@ -1004,21 +1576,36 @@ class _PuppetPainter extends _Cutout {
   final bool portraitOnly;
   final int day;
 
+  /// Where this puppet stands in the scene; only a portrait has none.
+  final _Place? place;
+
   late final TextPainter _no = label('NO.', size: 9, spacing: .4);
 
-  double get t => clock.t + _offset(npc);
+  /// A laggy video call moves only every so often, in jumps.
+  double get t {
+    final now = clock.t + _offset(npc);
+    return place?.laggy == true ? (now / 1.7).floor() * 1.7 : now;
+  }
 
   Color get skin => switch (npc) {
     'marlene' => const Color(0xFFAE7656),
     'judy' => const Color(0xFFDDB094),
+    'priya' => const Color(0xFFC99067),
+    'keith' => const Color(0xFFEBC0A4),
     _ => const Color(0xFFE0B596),
   };
   Color get hair => switch (npc) {
     'marlene' => const Color(0xFF2E2622),
     'judy' => const Color(0xFFDAD7CB),
+    'priya' => const Color(0xFF231B18),
+    'keith' => const Color(0xFFC79A58),
     _ => const Color(0xFF5B4A3A),
   };
-  Color get brow => npc == 'judy' ? const Color(0xFF8F8A7D) : hair;
+  Color get brow => switch (npc) {
+    'judy' => const Color(0xFF8F8A7D),
+    'keith' => _shade(hair, .35),
+    _ => hair,
+  };
 
   /// Nobody wears the same thing two days running. One colour per weekday,
   /// cycling after Friday; each set suits its wearer and reads against
@@ -1035,7 +1622,10 @@ class _PuppetPainter extends _Cutout {
       c.translate(90, -16);
     } else {
       c.scale(size.width / 600, size.height / 293);
-      c.translate(366, 0);
+      final p = place!;
+      if (p.clip != null) c.clipRect(p.clip!);
+      c.translate(p.at.dx, p.at.dy);
+      c.scale(p.scale);
     }
     _puppet();
     c.restore();
@@ -1095,6 +1685,11 @@ class _PuppetPainter extends _Cutout {
         fill(_oval('m-side-r', 44, 98, 17, 32), hair, 3);
       case 'judy':
         fill(_round('j-bob', -51, 46, 104, 100, 44), hair, 4);
+      case 'priya':
+        // A high bun, with a pencil through it for emergencies.
+        fill(_oval('p-bun', 6, 38, 25, 21), hair, 3);
+        seg(const Offset(-22, 30), const Offset(34, 48), _mustard, 4);
+        seg(const Offset(34, 48), const Offset(40, 50), _shade(skin, .3), 3);
     }
   }
 
@@ -1144,7 +1739,7 @@ class _PuppetPainter extends _Cutout {
               (1 - u) * (1 - u) * 108 + 2 * u * (1 - u) * 248 + u * u * 108;
           dot(Offset(x, y), 1.2, _pinGold);
         }
-      default:
+      case 'gary':
         fill(_box('neck-front', -13, 124, 26, 38), _shade(skin, .14), 0);
         fill(
           _poly('g-collar-l', [-26, 154, 0, 166, -8, 182, -30, 168]),
@@ -1165,6 +1760,62 @@ class _PuppetPainter extends _Cutout {
         );
         fill(_box('g-pocket', 28, 196, 22, 18), _shade(shirt, .08), 1);
         fill(_box('g-pen', 34, 186, 4, 13), rust, 1);
+      case 'priya':
+        fill(
+          _poly('p-shell', [-26, 157, 26, 157, 18, 230, -18, 230]),
+          cream,
+          1.5,
+        );
+        fill(_box('neck-front', -13, 124, 26, 40), _shade(skin, .14), 0);
+        for (final side in [-1.0, 1.0]) {
+          fill(
+            _poly('p-lapel$side', [
+              side * 30,
+              156,
+              side * 8,
+              160,
+              side * 16,
+              226,
+              side * 36,
+              196,
+            ]),
+            _shade(shirt, .14),
+            1.5,
+          );
+        }
+        // A lanyard of laminated credentials.
+        seg(const Offset(-14, 160), const Offset(-3, 226), _forest, 3);
+        seg(const Offset(14, 160), const Offset(3, 226), _forest, 3);
+        fill(_box('p-badge', -14, 222, 28, 34), const Color(0xFFF7F4EA), 2);
+        c.drawRect(const Rect.fromLTWH(-14, 222, 28, 7), _fill..color = rust);
+        seg(
+          const Offset(-8, 236),
+          const Offset(8, 236),
+          ink.withValues(alpha: .5),
+          1.2,
+        );
+        seg(
+          const Offset(-8, 242),
+          const Offset(4, 242),
+          ink.withValues(alpha: .5),
+          1.2,
+        );
+      case 'keith':
+        // A quarter-zip, at all times, in all weathers.
+        fill(_box('neck-front', -13, 124, 26, 34), _shade(skin, .14), 0);
+        fill(
+          _poly('k-collar', [-27, 148, 27, 148, 24, 166, 0, 174, -24, 166]),
+          _shade(shirt, .14),
+          1.5,
+        );
+        seg(
+          const Offset(0, 170),
+          const Offset(0, 214),
+          const Color(0xFFBFC3BD),
+          2.2,
+        );
+        fill(_box('k-pull', -2.5, 196, 5, 9), const Color(0xFFBFC3BD), 1);
+        fill(_box('k-logo', 30, 194, 14, 8), Color.lerp(shirt, cream, .5)!, 0);
     }
   }
 
@@ -1175,7 +1826,11 @@ class _PuppetPainter extends _Cutout {
     fill(_oval('ear-l', -40, 108, 8, 13), skin, 2);
     fill(_oval('ear-r', 41, 108, 8, 13), skin, 2);
     fill(
-      _round('head-$npc', -39, 54, 80, 100, npc == 'gary' ? 26 : 34),
+      _round('head-$npc', -39, 54, 80, 100, switch (npc) {
+        'gary' => 26,
+        'keith' => 30,
+        _ => 34,
+      }),
       skin,
       3,
     );
@@ -1276,6 +1931,12 @@ class _PuppetPainter extends _Cutout {
           );
         }
         seg(const Offset(-4.5, 102), const Offset(6.5, 102), frame, 2.2);
+      case 'priya':
+        dot(const Offset(-44, 120), 2.6, _pinGold);
+        dot(const Offset(45, 120), 2.6, _pinGold);
+      case 'keith':
+        // One earbud. He can hear you. He may not be listening.
+        dot(const Offset(44, 112), 4, const Color(0xFFF7F4EA));
     }
 
     // Mouth.
@@ -1369,6 +2030,37 @@ class _PuppetPainter extends _Cutout {
           hair,
           2,
         );
+      case 'priya':
+        fill(
+          _cut(
+            'p-hair',
+            () => Path()
+              ..moveTo(-42, 100)
+              ..quadraticBezierTo(-46, 44, 0, 43)
+              ..quadraticBezierTo(46, 44, 42, 100)
+              ..quadraticBezierTo(38, 66, 3, 61)
+              ..quadraticBezierTo(-34, 64, -42, 100)
+              ..close(),
+          ),
+          hair,
+          2,
+        );
+      case 'keith':
+        fill(
+          _cut(
+            'k-hair',
+            () => Path()
+              ..moveTo(-41, 94)
+              ..quadraticBezierTo(-46, 48, -4, 43)
+              ..quadraticBezierTo(40, 38, 46, 74)
+              ..quadraticBezierTo(30, 56, 10, 63)
+              ..quadraticBezierTo(-24, 58, -41, 94)
+              ..close(),
+          ),
+          hair,
+          2,
+        );
+        fill(_poly('k-side-r', [42, 98, 41, 76, 33, 72, 35, 94]), hair, 1.5);
       default:
         fill(
           _poly('g-side-l', [-41, 100, -39, 74, -27, 68, -31, 92]),
@@ -1470,6 +2162,55 @@ class _PuppetPainter extends _Cutout {
             );
           });
         });
+      case 'priya':
+        // The agenda, laminated, held like a hymnal.
+        const holding = Offset(28, 210);
+        arm(right, const Offset(78, 222), holding, () {
+          at(holding.dx, holding.dy, -.12, () {
+            fill(
+              _box('p-agenda', -22, -34, 44, 56),
+              const Color(0xFFF7F4EA),
+              2,
+            );
+            c.drawRect(
+              const Rect.fromLTWH(-22, -34, 44, 9),
+              _fill..color = rust,
+            );
+            for (var l = 0; l < 4; l++) {
+              seg(
+                Offset(-16, -16.0 + l * 8),
+                Offset(l == 3 ? 2 : 16, -16.0 + l * 8),
+                ink.withValues(alpha: .45),
+                1.2,
+              );
+            }
+          });
+        });
+        // And, every so often, a point at something on the wall.
+        final p = t % 6.4;
+        final g = _ease(.3, .9, p) * (1 - _ease(2.6, 3.2, p));
+        final elbow = Offset.lerp(
+          const Offset(-72, 228),
+          const Offset(-88, 202),
+          g,
+        )!;
+        // Up at the flip chart, from below, so the question stays legible.
+        final hand = Offset.lerp(
+          const Offset(-38, 236),
+          const Offset(-110, 176),
+          g,
+        )!;
+        arm(left, elbow, hand, () {
+          if (g > .6) {
+            final d = hand - elbow;
+            at(hand.dx, hand.dy, math.atan2(d.dy, d.dx), () {
+              fill(_round('p-finger', 4, -3, 18, 6, 3), skin, 1);
+            });
+          }
+        }, true);
+      case 'keith':
+        arm(left, const Offset(-70, 232), const Offset(-36, 238));
+        arm(right, const Offset(72, 232), const Offset(38, 238));
       default:
         arm(left, const Offset(-70, 232), const Offset(-36, 238));
         final s = _sip();
@@ -1506,5 +2247,6 @@ class _PuppetPainter extends _Cutout {
       old.npc != npc ||
       old.expression != expression ||
       old.portraitOnly != portraitOnly ||
-      old.day != day;
+      old.day != day ||
+      old.place != place;
 }

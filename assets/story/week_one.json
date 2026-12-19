@@ -216,8 +216,180 @@
         "agenda": "No formal agenda. Please prepare something interesting to share about yourself.",
         "footnote": "*Attendance will be recorded.",
         "stamp": "Accepted on your behalf"
+      }
+    },
+    {
+      "day": 3,
+      "name": "Wednesday",
+      "theme": "The mandatory voluntary luncheon",
+      "report": {
+        "eyebrow": "Wednesday complete · Attendance recorded",
+        "title": "Lunch survived.\nStill employed.",
+        "subtitle": "You have now met everyone, except, arguably, Keith.",
+        "facts": [
+          {
+            "label": "Your interesting thing",
+            "cases": [
+              {
+                "when": {
+                  "flag": "owes_a_fact"
+                },
+                "text": "Promised for Thursday."
+              },
+              {
+                "when": {
+                  "flag": "icebreaker_fern"
+                },
+                "text": "The fern. A keynote, reportedly."
+              },
+              {
+                "when": {
+                  "flag": "icebreaker_marathon"
+                },
+                "text": "Marathon runner. Unverified."
+              },
+              {
+                "when": {
+                  "flag": "icebreaker_honest"
+                },
+                "text": "Provisionally interesting."
+              },
+              {
+                "when": {
+                  "flag": "icebreaker_new"
+                },
+                "text": "Is new."
+              }
+            ],
+            "otherwise": "Blank. Laminated."
+          },
+          {
+            "label": "Lunch",
+            "cases": [
+              {
+                "when": {
+                  "flag": "fruit_plate"
+                },
+                "text": "Sandwiches, assorted, and a fruit plate."
+              },
+              {
+                "when": {
+                  "flag": "food_sorted"
+                },
+                "text": "Sandwiches, assorted."
+              },
+              {
+                "when": {
+                  "flag": "food_one_sandwich"
+                },
+                "text": "One sandwich, in twenty pieces."
+              }
+            ],
+            "otherwise": "140 napkins."
+          },
+          {
+            "label": "Synergy Initiative",
+            "cases": [
+              {
+                "when": {
+                  "flag": "priya_lead"
+                },
+                "text": "Led by Priya."
+              },
+              {
+                "when": {
+                  "flag": "synergy_colead"
+                },
+                "text": "Co-led by Priya and you."
+              },
+              {
+                "when": {
+                  "flag": "synergy_lead"
+                },
+                "text": "Led by you. Purpose undisclosed."
+              },
+              {
+                "when": {
+                  "flag": "gary_lead"
+                },
+                "text": "Led by Gary, who was mid-sip."
+              }
+            ],
+            "otherwise": "Unassigned."
+          },
+          {
+            "label": "Keith’s location",
+            "cases": [
+              {
+                "when": {
+                  "flag": "keith_in_building"
+                },
+                "text": "Offsite (disputed). Last seen heading for the roof."
+              },
+              {
+                "when": {
+                  "flag": "virtual_background"
+                },
+                "text": "Offsite (virtual background)."
+              }
+            ],
+            "otherwise": "Offsite."
+          }
+        ],
+        "notes": [
+          {
+            "when": {
+              "flag": "celebrated_marlene"
+            },
+            "text": "Employee gave up their turn so that a colleague’s twenty-five years could be noticed. Reception has asked that this be added to the agenda permanently."
+          },
+          {
+            "when": {
+              "flag": "priya_lead"
+            },
+            "text": "Employee nominated a colleague for a role she had wanted for three years. HR has opened a file on this. It is a good file."
+          },
+          {
+            "when": {
+              "flag": "keith_in_building"
+            },
+            "text": "Employee observed that the offsite and the lobby are the same place. Strategy has asked that this not be observed."
+          },
+          {
+            "when": {
+              "flag": "priya_shared"
+            },
+            "text": "Employee asked the organizer of the icebreaker for her icebreaker. It was the most interesting thing anyone shared."
+          },
+          {
+            "when": {
+              "flag": "synergy_lead"
+            },
+            "text": "Employee is now leading the Synergy Initiative. Nobody can tell Employee what it is. Employee will find out on Thursday, along with everyone else."
+          },
+          {
+            "when": {
+              "flag": "shared_well"
+            },
+            "text": "Employee shared something interesting about themselves at a mandatory voluntary luncheon. Attendance has been recorded. So has the applause."
+          }
+        ],
+        "otherwise_note": "Employee attended the Mandatory Voluntary Luncheon. Attendance has been recorded.",
+        "stamp": "Attendance: recorded"
       },
-      "teaser": "Wednesday is still being written. Your personnel file is saved. You can revisit it, or start a new career from the menu to try a different approach."
+      "invitation": {
+        "label": "New calendar invitation",
+        "title": "Synergy Initiative: Kickoff",
+        "weekday": "Thursday",
+        "time": "9:00–9:30 AM",
+        "location": "The all-staff email thread",
+        "organizer": "Keith, Strategy",
+        "attendance": "All 1,412 employees, including the retired ones",
+        "agenda": "Kickoff. Please reply all with any questions.",
+        "footnote": "This invitation was sent to every mailing list at Synergent Solutions. Martin Henderson has accepted.",
+        "stamp": "Reply all enabled"
+      },
+      "teaser": "Thursday is still being written. Your personnel file is saved. You can revisit it, or start a new career from the menu to try a different approach."
     }
   ],
   "encounters": [
@@ -1217,7 +1389,7 @@
           "success": {
             "title": "Root cause analysis",
             "text": "You find a bigger pot in the supply closet, on the shelf Judy authorized yesterday without either of you knowing why. The fern comes out root-bound and furious. It goes back in with room to grow.\n\nMarlene applauds once, very quietly. “I’ll do Thursdays,” she says. “You do the hard parts.”",
-            "next": "report",
+            "next": "wed_01",
             "effects": {
               "energy": -2,
               "reputation": 2,
@@ -1235,7 +1407,7 @@
           "failure": {
             "title": "Soil distribution event",
             "text": "The fern does not want to leave its pot. The pot does not want to leave the fern. The soil, it turns out, wants to see the lobby.\n\nThe fern is fine. If anything, it looks delighted. Marlene hands you a dustpan. “Every hero starts somewhere.”",
-            "next": "report",
+            "next": "wed_01",
             "effects": {
               "energy": -2,
               "reputation": -1,
@@ -1281,7 +1453,7 @@
           "success": {
             "title": "Standard operating fern",
             "text": "One page. Water Thursdays. Turn it monthly. Do not move it to the third floor. You have Gary forward the server’s reminder to the reception inbox, and you add Marlene, Judy and yourself.\n\nAt 4:59 the procedure is printed, initialed and taped to the pot. It is now the most functional document at Synergent Solutions.",
-            "next": "report",
+            "next": "wed_01",
             "effects": {
               "reputation": 3,
               "flags": [
@@ -1295,7 +1467,7 @@
           "failure": {
             "title": "Comprehensive documentation",
             "text": "Your procedure is thorough. It is eleven pages long. It has a glossary. Marlene tapes it to the pot, where it blocks the fern’s only window.\n\n“It’s a start,” she says, and moves it to the wall.",
-            "next": "report",
+            "next": "wed_01",
             "effects": {
               "energy": -1,
               "flags": [
@@ -1327,7 +1499,7 @@
           "success": {
             "title": "Credit where due",
             "text": "At five, Keith calls in from the offsite. “Henderson thing sorted?”\n\n“Handled,” you say. “Marlene’s been handling it for five years. I just found out.”\n\nA pause. “Great. Love that. Let’s get her on a slide.”\n\nMarlene, who has heard every word, takes off her headset and looks at you as if you have returned her wallet.",
-            "next": "report",
+            "next": "wed_01",
             "effects": {
               "reputation": 1,
               "trust": {
@@ -1344,7 +1516,7 @@
           "failure": {
             "title": "Message delivered, eventually",
             "text": "Keith’s call drops after “Hen—”. When it reconnects, he is talking to someone else about a different Henderson.\n\nYou send a short email instead. Marlene reads it over your shoulder. “Nobody’s ever put my name in an email before,” she says. “Not on purpose.”",
-            "next": "report",
+            "next": "wed_01",
             "effects": {
               "trust": {
                 "marlene": 1
@@ -1356,6 +1528,1410 @@
             },
             "record": "Message Delivered, Eventually",
             "note": "Credited Marlene in writing after the call failed. She noticed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wed_01",
+      "day": 3,
+      "time": "9:12 AM",
+      "title": "Something Interesting About Yourself",
+      "npc": "priya",
+      "role": "Strategy · Acting chief of staff, since 2021",
+      "scene": "strategy",
+      "quest": "Prepare something interesting to share about yourself.",
+      "sign": "EVERY VOICE MATTERS. SUBMIT IN WRITING.",
+      "paragraphs": [
+        "Strategy is on the fourth floor, through a door marked STRATEGY and a second door marked ALSO STRATEGY. Keith’s office is here. The door is shut. There is a sticky note on it.",
+        "At the desk outside it sits Priya, feeding the luncheon agenda through a laminator. The agenda is one line long. She is laminating a second copy, in case of emergency."
+      ],
+      "dialogue": "“You must be the new hire! Keith has told me so much about you.”\n\nYou ask what he said.\n\n“He said, ‘There’s a new hire.’” She beams. “So. Today’s luncheon. Everyone shares one interesting thing about themselves. Keith is joining remotely.”\n\nShe lowers her voice. “He’s always listening. He just doesn’t always unmute.”",
+      "closing": "She hands you a blank index card labeled MY INTERESTING THING. It is, so far, the most interesting thing about you.",
+      "variants": [
+        {
+          "when": {
+            "flag": "credited_marlene"
+          },
+          "text": "“Keith wants Marlene on a slide,” Priya says. “He asked me to make the slide. I made the slide. It’s a very good slide.”"
+        },
+        {
+          "when": {
+            "flag": "credited_marlene_in_writing"
+          },
+          "text": "Your email about Marlene was forwarded eleven times overnight. Priya has printed it. She has also laminated it."
+        },
+        {
+          "when": {
+            "flag": "fern_procedure"
+          },
+          "text": "Keith forwarded your fern procedure to the whole department with the subject line “This.” Nobody knows what he meant. Strategy is using it as a template."
+        },
+        {
+          "when": {
+            "flag": "henderson_owner"
+          },
+          "text": "“Nine people told Keith you were very on top of the Henderson thing,” Priya says. “He asked me what the Henderson thing was. I said you were on top of it.”"
+        },
+        {
+          "when": {
+            "flag": "lobby_soil"
+          },
+          "text": "Facilities has asked Priya to remind you that the lobby is not a potting area. She reminds you, apologetically, and then asks how the fern is doing."
+        }
+      ],
+      "choices": [
+        {
+          "id": "admit_new",
+          "text": "Write the truth: you’re new, and you don’t have one yet.",
+          "hint": "Honesty is interesting. Especially here.",
+          "resolution": "stat_gate",
+          "attribute": "composure",
+          "threshold": 4,
+          "success": {
+            "title": "Disarmingly honest",
+            "text": "Priya reads your card twice. “Nobody has ever written the truth on one of these,” she says. She seems moved.\n\nShe writes PROVISIONALLY INTERESTING underneath, and laminates it.",
+            "next": "wed_02",
+            "effects": {
+              "trust": {
+                "priya": 1
+              },
+              "flags": [
+                "icebreaker_honest"
+              ]
+            },
+            "record": "Provisionally Interesting",
+            "note": "Admitted, in writing, to having nothing interesting to share. Strategy found this interesting."
+          },
+          "failure": {
+            "title": "Is new",
+            "text": "You stare at the card until Priya gently takes it from you and writes IS NEW.\n\n“That’s interesting,” she says, in the voice of someone who has facilitated a great many icebreakers.",
+            "next": "wed_02",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "icebreaker_new"
+              ]
+            },
+            "record": "Is New",
+            "note": "Struggled to name one interesting thing about themselves. A colleague named one for them."
+          }
+        },
+        {
+          "id": "fern_story",
+          "text": "Write down THE FERN. You have a story now.",
+          "hint": "Fourteen years, four offices, one watering can.",
+          "resolution": "automatic",
+          "attribute": "charm",
+          "requires": {
+            "flag": "knows_fern"
+          },
+          "locked": "Only if you know the whole story of the Henderson fern.",
+          "success": {
+            "title": "A story with roots",
+            "text": "Priya reads THE FERN, and asks, and then listens to the whole thing, including the part about Thursdays.\n\n“That’s not an interesting thing,” she says, when you are done. “That’s a keynote.”",
+            "next": "wed_02",
+            "effects": {
+              "trust": {
+                "priya": 1
+              },
+              "flags": [
+                "icebreaker_fern"
+              ]
+            },
+            "record": "A Story With Roots",
+            "note": "Prepared an icebreaker about a fern. A colleague called it a keynote."
+          }
+        },
+        {
+          "id": "invent_fact",
+          "text": "Make something up. Something memorable, and hard to check.",
+          "hint": "Nobody fact-checks an icebreaker. Probably.",
+          "resolution": "stat_gate",
+          "attribute": "wits",
+          "threshold": 4,
+          "success": {
+            "title": "Marathon runner, allegedly",
+            "text": "You write: I HAVE RUN A MARATHON. It sounds true. It is not true.\n\nPriya gasps. “Me too! Eleven of them.” She is already adding you to something called the Synergent 5K Steering Committee.",
+            "next": "wed_02",
+            "effects": {
+              "reputation": 1,
+              "flags": [
+                "icebreaker_marathon"
+              ]
+            },
+            "record": "Marathon Runner, Allegedly",
+            "note": "Claimed to have run a marathon. Has since been appointed to the 5K steering committee."
+          },
+          "failure": {
+            "title": "Follow-up questions",
+            "text": "You write: I HAVE RUN A MARATHON. Priya asks which one. You say “the long one.” She asks your time. You say “yes.”\n\nShe signs you up for the Synergent 5K anyway. “We’ll train together,” she says. It sounds like a threat, delivered kindly.",
+            "next": "wed_02",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "icebreaker_marathon"
+              ]
+            },
+            "record": "The Long One",
+            "note": "Claimed a marathon. Could not name it. Is now registered for a 5K."
+          }
+        },
+        {
+          "id": "ask_priya",
+          "text": "Ask Priya what hers is.",
+          "hint": "She’s run every icebreaker. Has anyone ever asked her?",
+          "resolution": "stat_gate",
+          "attribute": "charm",
+          "threshold": 4,
+          "success": {
+            "title": "The facilitator’s turn",
+            "text": "Priya opens her mouth, and closes it. “Nobody’s asked me that,” she says. “I always go last, and then we run out of time.”\n\nShe tells you: for three years she has wanted to lead something. Not facilitate it. Lead it. Then she laminates your blank card, so you can write on it later with a dry-erase marker.",
+            "next": "wed_02",
+            "effects": {
+              "trust": {
+                "priya": 2
+              },
+              "flags": [
+                "knows_priya_wish",
+                "icebreaker_blank"
+              ]
+            },
+            "record": "The Facilitator’s Turn",
+            "note": "Asked the icebreaker’s organizer for her icebreaker. Learned something nobody else had."
+          },
+          "failure": {
+            "title": "We’re not here to talk about me",
+            "text": "“Oh, mine isn’t interesting,” Priya says brightly, and changes the subject to the seating chart, which she has already laminated.\n\nYou leave with a blank card, and the feeling that you nearly found something out.",
+            "next": "wed_02",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "icebreaker_blank"
+              ]
+            },
+            "record": "Nearly Found Out",
+            "note": "Asked a colleague about herself. She deflected, professionally."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wed_02",
+      "day": 3,
+      "time": "10:48 AM",
+      "title": "Luncheon Status: Red",
+      "npc": "priya",
+      "cast": [],
+      "role": "Strategy · Luncheon command",
+      "scene": "whiteboard",
+      "arrival": "Check your messages",
+      "quest": "Fix one thing before noon. Choose which.",
+      "sign": "LUNCHEON STATUS",
+      "paragraphs": [
+        "At 10:48, Priya sends you a photo of her whiteboard. Thirty seconds later she sends it again, with a circle drawn on it.",
+        "Then she sends a third photo. It is the same photo. The circle is bigger."
+      ],
+      "dialogue": "Catering never got the order. The projector in the large conference room only works with Keith’s laptop, and Keith’s laptop is with Keith. And so far the RSVPs are me, and Keith, who hasn’t RSVPed.\n\nI can take one. Can you take another? I need to laminate the name tags.\n\n—P",
+      "closing": "Lunch is in seventy-two minutes. There is time to do one thing properly.",
+      "variants": [
+        {
+          "when": {
+            "flag": "knows_priya_wish"
+          },
+          "text": "Priya, who has wanted to lead something for three years, has assigned herself the name tags."
+        },
+        {
+          "when": {
+            "flag": "icebreaker_marathon"
+          },
+          "text": "A fourth message: “PS found you a running buddy for the 5K. It’s me!!”"
+        }
+      ],
+      "choices": [
+        {
+          "id": "take_call",
+          "text": "Take the projector. Go and see Gary.",
+          "hint": "Keith has to be seen to be believed.",
+          "resolution": "automatic",
+          "success": {
+            "title": "Projector, claimed",
+            "text": "You reply: “On it.” Priya replies with eleven exclamation points and a picture of a projector, in case you weren’t sure what one looks like.",
+            "next": "wed_03_gary",
+            "effects": {
+              "flags": [
+                "took_call",
+                "no_catering",
+                "no_rally"
+              ]
+            },
+            "record": "Triage: Projector",
+            "note": "Took responsibility for the video call. Left lunch and attendance to fate."
+          }
+        },
+        {
+          "id": "take_food",
+          "text": "Take the catering. Go and see Judy.",
+          "hint": "Nobody remembers a meeting. Everyone remembers the sandwiches.",
+          "resolution": "automatic",
+          "success": {
+            "title": "Catering, claimed",
+            "text": "You reply: “On it.” Priya replies: “Judy will want Form 41-C. Be brave.” Then, separately: “Be very brave.”",
+            "next": "wed_03_judy",
+            "effects": {
+              "flags": [
+                "took_food",
+                "no_call",
+                "no_rally"
+              ]
+            },
+            "record": "Triage: Catering",
+            "note": "Took responsibility for lunch. Left the projector and attendance to fate."
+          }
+        },
+        {
+          "id": "take_people",
+          "text": "Take the guest list. Go and see Marlene.",
+          "hint": "A luncheon needs lunch. It also needs people.",
+          "resolution": "automatic",
+          "success": {
+            "title": "Guest list, claimed",
+            "text": "You reply: “On it.” Priya replies: “Marlene controls the paging system. Nobody has used it since 2011. Ask her nicely.”",
+            "next": "wed_03_marlene",
+            "effects": {
+              "flags": [
+                "took_people",
+                "no_call",
+                "no_catering"
+              ]
+            },
+            "record": "Triage: Attendance",
+            "note": "Took responsibility for attendance. Left lunch and the projector to fate."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wed_03_gary",
+      "day": 3,
+      "time": "11:20 AM",
+      "title": "Have You Tried Turning It Off",
+      "npc": "gary",
+      "role": "IT Support · Has never turned it off and on again",
+      "scene": "it",
+      "quest": "Get Keith onto the projector in the large conference room.",
+      "sign": "YOUR EMERGENCY IS IMPORTANT TO US",
+      "paragraphs": [
+        "Gary is holding a cable up to the light like a jeweler. It is the wrong cable. All of his cables are the wrong cable."
+      ],
+      "dialogue": "“Keith’s laptop has a port that was discontinued before it was released,” Gary says. “The projector has a port nobody ever stopped making, because nobody ever started.”\n\nYou ask whether there’s an adapter.\n\n“There is one adapter,” Gary says. “It’s in the box.”\n\nHe nods at a cardboard box labeled HARDWARE DISPOSAL — DO NOT DISPOSE.",
+      "closing": "Two floors up, a projector is warming up for nobody.",
+      "variants": [
+        {
+          "when": {
+            "flag": "favor_repaid"
+          },
+          "text": "The box is back. “Loading dock wouldn’t take it,” Gary says. “You know this box. You’ve carried this box.”"
+        },
+        {
+          "when": {
+            "flag": "freed_reindeer"
+          },
+          "text": "The light-up reindeer has moved from the server closet to reception. Gary has visited it twice this morning. He denies this."
+        },
+        {
+          "when": {
+            "flag": "henderson_reminder"
+          },
+          "text": "Gary has pointed the fern reminder at the reception inbox. He says the server has seemed calmer since."
+        }
+      ],
+      "choices": [
+        {
+          "id": "search_box",
+          "text": "Dig through the box of things that must not be thrown away.",
+          "hint": "Somewhere in there is one adapter, and fourteen years of reasons.",
+          "resolution": "stat_gate",
+          "attribute": "grit",
+          "threshold": 4,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "favor_repaid"
+              },
+              "amount": 1,
+              "reason": "You know this box"
+            }
+          ],
+          "success": {
+            "title": "The one adapter",
+            "text": "Under a fax modem, two mice and a framed photograph of a server, you find it: one adapter, still in its packaging, receipt taped to the front. 2014.\n\nGary holds it up to the light. “I didn’t think it was real,” he says.",
+            "next": "wed_04",
+            "effects": {
+              "energy": -1,
+              "trust": {
+                "gary": 1
+              },
+              "flags": [
+                "call_ready"
+              ]
+            },
+            "record": "The One Adapter",
+            "note": "Recovered a working adapter from a box that must not be disposed of. Disposed of nothing."
+          },
+          "failure": {
+            "title": "Thirty adapters",
+            "text": "You find thirty adapters, each for a port that no longer exists, and a second light-up reindeer, which is somehow worse.\n\nGary picks the least wrong adapter and tapes it into place. “It’ll do video,” he says. “Some of the time.”",
+            "next": "wed_04",
+            "effects": {
+              "energy": -2,
+              "flags": [
+                "call_patchy"
+              ]
+            },
+            "record": "The Least Wrong Adapter",
+            "note": "Connected a projector with an adapter chosen by elimination. Video quality: intermittent."
+          }
+        },
+        {
+          "id": "ask_reboot",
+          "text": "Ask Gary to try turning it off and on again.",
+          "hint": "It works for everyone else. He has never once tried it.",
+          "resolution": "dice",
+          "attribute": "charm",
+          "threshold": 12,
+          "modifiers": [
+            {
+              "when": {
+                "npc": "gary",
+                "trust_at_least": 1
+              },
+              "amount": 1,
+              "reason": "Gary trusts you"
+            },
+            {
+              "when": {
+                "flag": "favor_repaid"
+              },
+              "amount": 1,
+              "reason": "You carried the box"
+            }
+          ],
+          "success": {
+            "title": "Off, and on again",
+            "text": "Gary looks at you for a long time. Then he walks up two floors to the large conference room, puts one hand on the projector, and turns it off.\n\nYou both wait. He turns it on. It works. Gary sits down on the carpet. “Nineteen years,” he says quietly. “I didn’t know it would feel like this.”",
+            "next": "wed_04",
+            "effects": {
+              "energy": -1,
+              "trust": {
+                "gary": 2
+              },
+              "flags": [
+                "call_ready",
+                "gary_rebooted"
+              ]
+            },
+            "record": "Off, and On Again",
+            "note": "Persuaded IT to try turning it off and on again. IT is still processing the experience."
+          },
+          "failure": {
+            "title": "Not on a Wednesday",
+            "text": "“No,” Gary says. “Not today. Not on a Wednesday.” He does not explain, and you have learned not to ask.\n\nHe tapes a cable into place by hand. “It’ll do video,” he says. “Some of the time.”",
+            "next": "wed_04",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "call_patchy"
+              ]
+            },
+            "record": "Not on a Wednesday",
+            "note": "Suggested a restart. IT declined, for reasons of tradition."
+          }
+        },
+        {
+          "id": "help_gary",
+          "text": "Let Priya worry about the projector. Help Gary with his ticket queue instead.",
+          "hint": "He has 212 open tickets. Some of them are about you. Costs 2 Energy.",
+          "resolution": "automatic",
+          "success": {
+            "title": "Ticket #4812",
+            "text": "You close fourteen tickets together, including #4812, PRIORITY: LOW, OPEN SINCE 2019. It turns out to be Gary’s own request for a second monitor. You approve it. Gary looks at the screen for a while without saying anything.\n\nThe projector is still broken. Priya will figure something out. Priya always does.",
+            "next": "wed_04",
+            "effects": {
+              "energy": -2,
+              "trust": {
+                "gary": 2
+              },
+              "flags": [
+                "helped_gary",
+                "no_call"
+              ]
+            },
+            "record": "Ticket #4812",
+            "note": "Closed fourteen IT tickets, including one from IT. The projector remained someone else’s problem."
+          }
+        },
+        {
+          "id": "call_and_more",
+          "text": "Fix this, then run the other two errands as well.",
+          "hint": "Lunch, the projector and the guest list, all by noon. Costs 4 Energy.",
+          "resolution": "automatic",
+          "attribute": "grit",
+          "requires": {
+            "energy_at_least": 7
+          },
+          "locked": "Needs 7 Energy. You don’t have three errands in you today.",
+          "success": {
+            "title": "All of it, at once",
+            "text": "You find the adapter in the box, call catering from the stairwell, and invite every floor in person on the way back up.\n\nNothing is done properly. Everything is done. By 11:58 you have the hollow, shaky feeling of someone who said yes to too much and got away with it, for now.",
+            "next": "wed_04",
+            "effects": {
+              "energy": -4,
+              "reputation": 1,
+              "flags": [
+                "call_ready",
+                "food_sorted",
+                "attendance_rallied",
+                "overextended"
+              ]
+            },
+            "record": "Did Everything",
+            "note": "Personally fixed every problem with the luncheon. Did not eat."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wed_03_judy",
+      "day": 3,
+      "time": "11:20 AM",
+      "title": "Form 41-C",
+      "npc": "judy",
+      "role": "Accounting · Approves lunch, eventually",
+      "scene": "accounting",
+      "quest": "Get the luncheon something to eat that isn’t a napkin.",
+      "sign": "NO RECEIPT, NO REIMBURSEMENT, NO EXCEPTIONS",
+      "paragraphs": [
+        "Judy is already holding the form when you arrive. Priya’s whiteboard reached Accounting at 10:52, by way of four forwards."
+      ],
+      "dialogue": "“Catering requires Form 41-C,” Judy says. “Signed by the requesting manager.”\n\nYou point out that the requesting manager is Keith.\n\n“Keith is at an offsite,” Judy agrees.\n\nShe slides the form across the desk. Box 7 asks for the purpose of the expense. Box 8 asks for the purpose of Box 7.",
+      "closing": "The stamp is within reach of her left hand. It always is.",
+      "variants": [
+        {
+          "when": {
+            "flag": "knows_supply_process"
+          },
+          "text": "You filled out a supply form with Judy on Monday. You still have the instructions, and a small, hard-won confidence."
+        },
+        {
+          "when": {
+            "flag": "judy_confidant"
+          },
+          "text": "Martin’s watering can sits on Judy’s desk beside the stamp, in a place of honor."
+        },
+        {
+          "when": {
+            "flag": "heard_judy_history"
+          },
+          "text": "“The last time Strategy ordered lunch,” Judy says, “was the 2009 reorganization.” She lets that sit."
+        }
+      ],
+      "choices": [
+        {
+          "id": "file_41c",
+          "text": "Fill out Form 41-C, correctly, the first time.",
+          "hint": "There are nine boxes. Box 8 is a trap.",
+          "resolution": "stat_gate",
+          "attribute": "wits",
+          "threshold": 4,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "knows_supply_process"
+              },
+              "amount": 1,
+              "reason": "You know how Judy likes a form"
+            },
+            {
+              "when": {
+                "flag": "judy_respect"
+              },
+              "amount": 1,
+              "reason": "Judy respects your process"
+            }
+          ],
+          "success": {
+            "title": "The purpose of Box 7",
+            "text": "In Box 8 you write: “To explain Box 7.” Judy reads it, considers it, and stamps it APPROVED hard enough to rattle her pen mug.\n\nSandwiches will arrive at 11:55. Assorted. “Assorted” is doing a lot of work, but it is food.",
+            "next": "wed_04",
+            "effects": {
+              "energy": -1,
+              "reputation": 1,
+              "flags": [
+                "food_sorted"
+              ]
+            },
+            "record": "The Purpose of Box 7",
+            "note": "Completed Form 41-C without error. Accounting described this as unprecedented."
+          },
+          "failure": {
+            "title": "Sandwich (1)",
+            "text": "You fill in every box. In Quantity, you write “1,” meaning one order. Accounting reads it as one sandwich.\n\nJudy stamps it before you can explain. “It says what it says, sweetheart.” One sandwich will arrive at 11:55. It will be a very good sandwich.",
+            "next": "wed_04",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "food_one_sandwich"
+              ]
+            },
+            "record": "Sandwich (1)",
+            "note": "Ordered lunch for a luncheon. Quantity: one."
+          }
+        },
+        {
+          "id": "judy_signs",
+          "text": "Ask Judy to sign as the requesting manager.",
+          "hint": "She was acting manager in 2009. Nobody ever told her to stop.",
+          "resolution": "automatic",
+          "attribute": "charm",
+          "requires": {
+            "npc": "judy",
+            "trust_at_least": 2
+          },
+          "locked": "Only if Judy trusts you (2 or more).",
+          "success": {
+            "title": "Acting manager, since 2009",
+            "text": "Judy takes a pen from a mug labeled ACTING MANAGER 2009 and signs Box 12 without hesitation.\n\n“Nobody revoked it,” she says. “I check every year.” Sandwiches will arrive at 11:55, with a fruit plate, because Judy has standards.",
+            "next": "wed_04",
+            "effects": {
+              "trust": {
+                "judy": 1
+              },
+              "flags": [
+                "food_sorted",
+                "fruit_plate"
+              ]
+            },
+            "record": "Acting Manager, Since 2009",
+            "note": "Obtained a manager’s signature from Accounting. It was valid. It had always been valid."
+          }
+        },
+        {
+          "id": "pay_yourself",
+          "text": "Pay for the sandwiches yourself, and file for reimbursement.",
+          "hint": "It’s only money. Your money, but still. Costs 1 Energy.",
+          "resolution": "automatic",
+          "success": {
+            "title": "Expense report pending",
+            "text": "You put the sandwiches on your own card. Judy files the receipt in a tray labeled PENDING, under a tray labeled ALSO PENDING.\n\n“You’ll be reimbursed in the third quarter,” she says. “Of a year.” Then, more gently: “That was kind.”",
+            "next": "wed_04",
+            "effects": {
+              "energy": -1,
+              "trust": {
+                "judy": 1
+              },
+              "flags": [
+                "food_sorted",
+                "paid_for_lunch"
+              ]
+            },
+            "record": "Expense Report Pending",
+            "note": "Paid for a company luncheon personally. Reimbursement is in progress, in the geological sense."
+          }
+        },
+        {
+          "id": "food_and_more",
+          "text": "Fix this, then run the other two errands as well.",
+          "hint": "Lunch, the projector and the guest list, all by noon. Costs 4 Energy.",
+          "resolution": "automatic",
+          "attribute": "grit",
+          "requires": {
+            "energy_at_least": 7
+          },
+          "locked": "Needs 7 Energy. You don’t have three errands in you today.",
+          "success": {
+            "title": "All of it, at once",
+            "text": "Form 41-C goes through on the second attempt. On the way back you sweet-talk a cable out of IT, and invite every floor in person by taking the stairs. All of them.\n\nNothing is done properly. Everything is done. By 11:58 you have the hollow, shaky feeling of someone who said yes to too much and got away with it, for now.",
+            "next": "wed_04",
+            "effects": {
+              "energy": -4,
+              "reputation": 1,
+              "flags": [
+                "call_patchy",
+                "food_sorted",
+                "attendance_rallied",
+                "overextended"
+              ]
+            },
+            "record": "Did Everything",
+            "note": "Personally fixed every problem with the luncheon. Did not eat."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wed_03_marlene",
+      "day": 3,
+      "time": "11:20 AM",
+      "title": "All Call",
+      "npc": "marlene",
+      "role": "Reception · Controls the overhead paging system",
+      "scene": "reception",
+      "quest": "Get people to actually come to the luncheon.",
+      "sign": "ANNOUNCEMENTS ARE FOR EMERGENCIES",
+      "paragraphs": [
+        "Marlene is wearing a mustard cardigan you haven’t seen before. It is clearly the good one.",
+        "Her phone has buzzed four times since you arrived. Each time, she looks at it, smiles, and turns it face down."
+      ],
+      "dialogue": "“The paging system,” Marlene says, “is for emergencies.” She opens a drawer and takes out a microphone on a coiled cord, like a weapon she had hoped never to need.\n\n“I haven’t used it since the 2011 fire drill.” A pause. “It wasn’t a drill.”\n\nYou explain that the luncheon has two RSVPs, and that one of them is Keith, and that Keith hasn’t RSVPed.",
+      "closing": "Her phone buzzes again. She turns it face down again. She smiles anyway.",
+      "variants": [
+        {
+          "when": {
+            "flag": "marlene_favor"
+          },
+          "text": "There are two coffees on the desk. One of them is yours. This appears to be permanent now."
+        },
+        {
+          "when": {
+            "flag": "credited_marlene"
+          },
+          "text": "“Keith wants me on a slide,” Marlene says. “Twenty-five years, and now I’m on a slide.” She says the number as if she didn’t mean to."
+        },
+        {
+          "when": {
+            "flag": "credited_marlene_in_writing"
+          },
+          "text": "Marlene has printed your email about her. It is pinned beside the phone, where she can see it."
+        },
+        {
+          "when": {
+            "flag": "shared_custody"
+          },
+          "text": "The fern is looking well. Marlene has started calling it “ours.”"
+        },
+        {
+          "when": {
+            "flag": "lobby_soil"
+          },
+          "text": "There is still a little soil in the carpet by the fern. Marlene has decided it adds character."
+        }
+      ],
+      "choices": [
+        {
+          "id": "page_everyone",
+          "text": "Ask Marlene to make an announcement.",
+          "hint": "Nobody ignores Marlene. Nobody would dare.",
+          "resolution": "dice",
+          "attribute": "charm",
+          "threshold": 12,
+          "modifiers": [
+            {
+              "when": {
+                "npc": "marlene",
+                "trust_at_least": 1
+              },
+              "amount": 1,
+              "reason": "Marlene trusts you"
+            },
+            {
+              "when": {
+                "flag": "marlene_favor"
+              },
+              "amount": 1,
+              "reason": "You’re a coffee regular now"
+            }
+          ],
+          "success": {
+            "title": "This is not a drill",
+            "text": "Marlene clears her throat into the microphone, and the whole building goes quiet out of habit.\n\n“Lunch is in the large conference room at noon. There will be sandwiches.” She covers the microphone. “Will there be sandwiches?” You shrug. She uncovers it. “There may be sandwiches.”\n\nNineteen people RSVP within a minute.",
+            "next": "wed_04",
+            "effects": {
+              "energy": -1,
+              "trust": {
+                "marlene": 1
+              },
+              "flags": [
+                "attendance_rallied"
+              ]
+            },
+            "record": "This Is Not a Drill",
+            "note": "Arranged a building-wide announcement for a luncheon. Attendance rose by nine hundred percent."
+          },
+          "failure": {
+            "title": "Parking level B",
+            "text": "Marlene makes a beautiful announcement. It plays only in the parking garage, which has been wired to the paging system since the 2011 incident.\n\nThree people come up from the garage, confused, and decide to stay.",
+            "next": "wed_04",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "attendance_garage"
+              ]
+            },
+            "record": "Parking Level B",
+            "note": "Announced the luncheon to the parking garage. The parking garage attended."
+          }
+        },
+        {
+          "id": "ask_phone",
+          "text": "Ask who keeps texting her.",
+          "hint": "Somebody is very happy about something. It isn’t the luncheon.",
+          "resolution": "stat_gate",
+          "attribute": "wits",
+          "threshold": 4,
+          "modifiers": [
+            {
+              "when": {
+                "npc": "marlene",
+                "trust_at_least": 1
+              },
+              "amount": 1,
+              "reason": "Marlene trusts you"
+            }
+          ],
+          "success": {
+            "title": "Twenty-five years",
+            "text": "“My daughter,” Marlene says. She turns the phone over. The message says HAPPY 25TH MOM!!! with a picture of a cake.\n\n“Twenty-five years today. Since 1998. Nobody here knows. The system sends an e-card, but it says Dear [FIRST NAME].” She puts the phone away. “Don’t tell anyone.”\n\nShe makes the announcement anyway, quietly, for you. Six people come.",
+            "next": "wed_04",
+            "effects": {
+              "trust": {
+                "marlene": 1
+              },
+              "flags": [
+                "knows_anniversary",
+                "attendance_some"
+              ]
+            },
+            "record": "Twenty-Five Years",
+            "note": "Learned that a colleague’s work anniversary is today. Was asked not to tell anyone."
+          },
+          "failure": {
+            "title": "Nobody you know",
+            "text": "“Nobody you know,” Marlene says, and turns the phone face down for good.\n\nShe makes the announcement anyway. It is short and professional. Six people come, mostly out of fear.",
+            "next": "wed_04",
+            "effects": {
+              "energy": -1,
+              "flags": [
+                "attendance_some"
+              ]
+            },
+            "record": "Nobody You Know",
+            "note": "Asked a colleague about her personal messages. Was politely told nothing."
+          }
+        },
+        {
+          "id": "walk_floors",
+          "text": "Walk every floor and invite people in person.",
+          "hint": "Seven floors. The elevator is out of scope. Costs 3 Energy.",
+          "resolution": "automatic",
+          "attribute": "grit",
+          "success": {
+            "title": "Seven floors",
+            "text": "You climb every floor and knock on every door, including one that turns out to be a closet with a person in it.\n\nBy 11:58 your legs have opinions, and nineteen people are on their way to the large conference room. Marlene calls ahead. “Tell Priya she’ll need more napkins.”",
+            "next": "wed_04",
+            "effects": {
+              "energy": -3,
+              "reputation": 1,
+              "flags": [
+                "attendance_rallied",
+                "walked_floors"
+              ]
+            },
+            "record": "Seven Floors",
+            "note": "Invited the entire building to a luncheon in person, by stairs."
+          }
+        },
+        {
+          "id": "people_and_more",
+          "text": "Fix this, then run the other two errands as well.",
+          "hint": "Lunch, the projector and the guest list, all by noon. Costs 4 Energy.",
+          "resolution": "automatic",
+          "attribute": "grit",
+          "requires": {
+            "energy_at_least": 7
+          },
+          "locked": "Needs 7 Energy. You don’t have three errands in you today.",
+          "success": {
+            "title": "All of it, at once",
+            "text": "Marlene makes the announcement while you call catering from the stairwell, and on the way back up you sweet-talk a cable out of IT.\n\nNothing is done properly. Everything is done. By 11:58 you have the hollow, shaky feeling of someone who said yes to too much and got away with it, for now.",
+            "next": "wed_04",
+            "effects": {
+              "energy": -4,
+              "reputation": 1,
+              "flags": [
+                "call_patchy",
+                "food_sorted",
+                "attendance_rallied",
+                "overextended"
+              ]
+            },
+            "record": "Did Everything",
+            "note": "Personally fixed every problem with the luncheon. Did not eat."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wed_04",
+      "day": 3,
+      "time": "12:06 PM",
+      "title": "Something Interesting About Everyone",
+      "npc": "priya",
+      "cast": [
+        "priya",
+        "marlene",
+        "gary",
+        "judy",
+        "keith"
+      ],
+      "role": "Large conference room · The one where the projector works",
+      "scene": "conference",
+      "arrival": "On to the luncheon",
+      "quest": "Survive the icebreaker.",
+      "sign": "WELCOME TO LUNCH! ATTENDANCE IS BEING RECORDED",
+      "paragraphs": [
+        "The large conference room seats twenty. Priya has laminated twenty name tags.",
+        "On the table: a tower of napkins and one covered tray. On the projector: Keith, or at least a square with a K in it. His camera is off."
+      ],
+      "dialogue": "“Okay!” Priya says. “Let’s go around. One interesting thing each. Keep it short, Judy.”\n\nGary: “I’ve been in every room in this building with the lights off.”\n\nJudy: “I was here for the 2009 reorganization.” Everyone: “We know, Judy.”\n\nMarlene: “Today is my twenty-fifth anniversary here.”\n\nNobody says anything. The K on the projector says nothing. Somewhere, a napkin is unfolded.\n\nThen Priya turns to you.",
+      "closing": "Everyone is looking at you, including the K.",
+      "variants": [
+        {
+          "when": {
+            "flag": "food_sorted"
+          },
+          "text": "The tray holds sandwiches. Assorted. Gary has already eaten one with the focus of a man defusing it."
+        },
+        {
+          "when": {
+            "flag": "fruit_plate"
+          },
+          "text": "There is also a fruit plate, courtesy of Judy, who would like it known that the melon is in season."
+        },
+        {
+          "when": {
+            "flag": "food_one_sandwich"
+          },
+          "text": "The tray holds one sandwich. Priya has cut it into twenty pieces with a ruler."
+        },
+        {
+          "when": {
+            "flag": "no_catering"
+          },
+          "text": "The tray holds more napkins."
+        },
+        {
+          "when": {
+            "flag": "attendance_rallied"
+          },
+          "text": "Nineteen people came. Eight left as soon as they heard the word “icebreaker.”"
+        },
+        {
+          "when": {
+            "flag": "attendance_some"
+          },
+          "text": "Six people came, because Marlene asked them to."
+        },
+        {
+          "when": {
+            "flag": "attendance_garage"
+          },
+          "text": "Three people from the parking garage are here. Nobody knows who they are. They seem very happy."
+        },
+        {
+          "when": {
+            "flag": "no_rally"
+          },
+          "text": "Attendance is you, Priya, Gary, Judy, Marlene, and a man from Facilities who is here for the napkins."
+        },
+        {
+          "when": {
+            "flag": "icebreaker_fern"
+          },
+          "text": "Your card says THE FERN. You have rehearsed it twice, once in the elevator."
+        },
+        {
+          "when": {
+            "flag": "icebreaker_honest"
+          },
+          "text": "Your card says PROVISIONALLY INTERESTING. It is laminated."
+        },
+        {
+          "when": {
+            "flag": "icebreaker_new"
+          },
+          "text": "Your card says IS NEW, in Priya’s handwriting."
+        },
+        {
+          "when": {
+            "flag": "icebreaker_marathon"
+          },
+          "text": "Priya has told the room you run marathons. She has brought a sign-up sheet for the 5K. It is laminated."
+        },
+        {
+          "when": {
+            "flag": "icebreaker_blank"
+          },
+          "text": "Your card is still blank. You have a dry-erase marker and about ten seconds."
+        },
+        {
+          "when": {
+            "flag": "knows_anniversary"
+          },
+          "text": "You knew about Marlene’s twenty-five years. She asked you not to tell anyone. It seems she has decided to tell everyone herself."
+        },
+        {
+          "when": {
+            "flag": "overextended"
+          },
+          "text": "You fixed everything for this luncheon. You have not eaten. Your hands are doing something on their own."
+        }
+      ],
+      "choices": [
+        {
+          "id": "share_card",
+          "text": "Read your card aloud.",
+          "hint": "Whatever is on it, say it like you mean it. Costs 2 Energy.",
+          "resolution": "dice",
+          "attribute": "charm",
+          "threshold": 12,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "icebreaker_fern"
+              },
+              "amount": 2,
+              "reason": "Everyone loves the fern"
+            },
+            {
+              "when": {
+                "flag": "icebreaker_honest"
+              },
+              "amount": 1,
+              "reason": "Honesty plays well"
+            },
+            {
+              "when": {
+                "flag": "icebreaker_marathon"
+              },
+              "amount": -1,
+              "reason": "A lie, out loud"
+            }
+          ],
+          "success": {
+            "title": "Genuinely interesting",
+            "text": "You read your card. You add a little. You stop before it gets weird.\n\nIt lands. Judy nods. Gary laughs once, through his nose, which for Gary is a standing ovation. The K on the projector unmutes long enough to say “…love that,” and mutes again.",
+            "next": "wed_05",
+            "effects": {
+              "energy": -2,
+              "reputation": 2,
+              "flags": [
+                "shared_well"
+              ]
+            },
+            "record": "Genuinely Interesting",
+            "note": "Shared an interesting thing at a mandatory luncheon. It was, reportedly, interesting."
+          },
+          "failure": {
+            "title": "Dead air",
+            "text": "You read your card. Then you read it again, because nobody reacted the first time. The air conditioning reacts.\n\nPriya claps, alone, with enormous loyalty. “Thank you for sharing!” The K on the projector says nothing at all.",
+            "next": "wed_05",
+            "effects": {
+              "energy": -2,
+              "reputation": -1,
+              "flags": [
+                "shared_badly"
+              ]
+            },
+            "record": "Dead Air",
+            "note": "Shared an interesting thing at a mandatory luncheon. The room is still processing it."
+          }
+        },
+        {
+          "id": "toast_marlene",
+          "text": "Give your turn to Marlene. Twenty-five years deserves more than a pause.",
+          "hint": "Your thing can wait. Hers has waited long enough. Costs 1 Energy.",
+          "resolution": "dice",
+          "attribute": "charm",
+          "threshold": 8,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "knows_anniversary"
+              },
+              "amount": 2,
+              "reason": "You knew, and came prepared"
+            },
+            {
+              "when": {
+                "npc": "marlene",
+                "trust_at_least": 2
+              },
+              "amount": 1,
+              "reason": "Marlene trusts you"
+            }
+          ],
+          "success": {
+            "title": "Twenty-five years",
+            "text": "You stand up and say that you have only been here three days, and that Marlene has been here for every one of them, and for about six thousand others.\n\nJudy starts the applause. The room joins in. Marlene takes off her headset and puts it on the table, which you have never seen her do. “Well,” she says. “Well.”",
+            "next": "wed_05",
+            "effects": {
+              "energy": -1,
+              "reputation": 1,
+              "trust": {
+                "marlene": 2
+              },
+              "flags": [
+                "celebrated_marlene"
+              ]
+            },
+            "record": "Twenty-Five Years, Noticed",
+            "note": "Gave up a turn in the icebreaker so that a colleague’s anniversary could be noticed. It was noticed."
+          },
+          "failure": {
+            "title": "A slow clap",
+            "text": "You start a round of applause for Marlene. Only Gary joins, and he claps very slowly, which makes it sound sarcastic, which it isn’t.\n\nMarlene laughs anyway. “That’s the nicest thing to happen in this room since 2009,” she says, and Judy, for once, does not correct her.",
+            "next": "wed_05",
+            "effects": {
+              "energy": -1,
+              "trust": {
+                "marlene": 1
+              },
+              "flags": [
+                "celebrated_marlene"
+              ]
+            },
+            "record": "A Slow Clap",
+            "note": "Started a round of applause for a colleague. One other person joined. It still counted."
+          }
+        },
+        {
+          "id": "turn_to_priya",
+          "text": "Give your turn to Priya. She always goes last, and there’s never time.",
+          "hint": "Nobody has ever asked the facilitator. You did. Costs 1 Energy.",
+          "resolution": "automatic",
+          "requires": {
+            "flag": "knows_priya_wish"
+          },
+          "locked": "Only if you know what Priya’s interesting thing is.",
+          "success": {
+            "title": "The facilitator speaks",
+            "text": "“Actually,” you say, “I’d like to hear Priya’s.”\n\nPriya goes pink. Then she tells the room that she has run forty-one icebreakers and never once had a turn, and that one day she would like to lead something instead of laminating it.\n\nThe K on the projector stays muted. But it was listening. Priya is sure of it.",
+            "next": "wed_05",
+            "effects": {
+              "energy": -1,
+              "trust": {
+                "priya": 2
+              },
+              "flags": [
+                "priya_shared"
+              ]
+            },
+            "record": "The Facilitator Speaks",
+            "note": "Gave up a turn so the organizer could finally take one."
+          }
+        },
+        {
+          "id": "pass_turn",
+          "text": "Say “pass,” and eat something.",
+          "hint": "Protect your energy. Nobody remembers who passed. Restores 1 Energy.",
+          "resolution": "stat_gate",
+          "attribute": "composure",
+          "threshold": 3,
+          "success": {
+            "title": "Pass",
+            "text": "“Pass,” you say pleasantly, and take a bite of whatever is nearest, which may be a napkin. Priya moves on without blinking.\n\nNobody remembers who passed. That is the whole point of passing.",
+            "next": "wed_05",
+            "effects": {
+              "energy": 1,
+              "flags": [
+                "passed_turn"
+              ]
+            },
+            "record": "Pass",
+            "note": "Declined to share an interesting thing. Ate instead. Conserved energy for later in the week."
+          },
+          "failure": {
+            "title": "A pass, examined",
+            "text": "“Pass,” you say. Priya smiles and waits. Everyone waits. The K waits. It becomes clear that at Synergent Solutions, a pass requires a reason.\n\nYou say you are saving it for Thursday. Priya writes that down.",
+            "next": "wed_05",
+            "effects": {
+              "reputation": -1,
+              "flags": [
+                "passed_turn",
+                "owes_a_fact"
+              ]
+            },
+            "record": "Saving It for Thursday",
+            "note": "Passed on the icebreaker. Has promised an interesting thing by Thursday."
+          }
+        }
+      ]
+    },
+    {
+      "id": "wed_05",
+      "day": 3,
+      "time": "12:41 PM",
+      "title": "You’re on Mute",
+      "npc": "keith",
+      "cast": [
+        "priya",
+        "marlene",
+        "gary",
+        "judy",
+        "keith"
+      ],
+      "role": "Strategy · Attending remotely, from an offsite",
+      "scene": "conference_call",
+      "quest": "Get through Keith’s announcement.",
+      "sign": "WELCOME TO LUNCH! ATTENDANCE IS BEING RECORDED",
+      "paragraphs": [
+        "At 12:41, Keith’s camera turns on. It is the first time you have seen Keith. He freezes almost at once, mid-blink, as if surprised by his own face.",
+        "He is wearing a quarter-zip. Behind him is a fern, and a sign you have seen somewhere before."
+      ],
+      "dialogue": "“Hey, team. Love the energy. Quick thing.” He freezes. He unfreezes. “—kicking off something big tomorrow. The Synergy Initiative. Need someone to—” He freezes again, one finger raised.\n\nHe comes back. “—lead it. Any volunteers? Don’t all—” Frozen.\n\nPriya sits up very straight. Gary becomes extremely interested in the table. Judy has seen this before. Judy has seen everything before.",
+      "closing": "On the screen, Keith waits, finger raised, for someone to say yes.",
+      "variants": [
+        {
+          "when": {
+            "flag": "call_ready"
+          },
+          "text": "The picture is sharp. Sharp enough to read the sign behind Keith, if you were the kind of person who reads signs."
+        },
+        {
+          "when": {
+            "flag": "call_patchy"
+          },
+          "text": "The picture stutters, but it holds. Long enough to see the fern. Long enough to see the sign."
+        },
+        {
+          "when": {
+            "flag": "no_call"
+          },
+          "text": "Priya’s setup is holding, mostly. It is being held up by the chair."
+        },
+        {
+          "when": {
+            "flag": "gary_rebooted"
+          },
+          "text": "Gary has turned the projector off and on twice more since this morning. He can’t stop."
+        },
+        {
+          "when": {
+            "flag": "freed_reindeer"
+          },
+          "text": "Just out of shot, behind Keith, something is blinking red and green."
+        },
+        {
+          "when": {
+            "flag": "heard_judy_history"
+          },
+          "text": "Judy leans over. “The last time somebody said Initiative,” she whispers, “it was 2009.”"
+        },
+        {
+          "when": {
+            "flag": "knows_priya_wish"
+          },
+          "text": "You remember what Priya told you this morning: for three years, she has wanted to lead something."
+        },
+        {
+          "when": {
+            "flag": "overextended"
+          },
+          "text": "You did everything today. You have nothing left. Your hand is very still, and you would like it to stay that way."
+        }
+      ],
+      "choices": [
+        {
+          "id": "volunteer",
+          "text": "Volunteer.",
+          "hint": "Ambition is a muscle. Yours is tired. Costs 3 Energy.",
+          "resolution": "automatic",
+          "attribute": "grit",
+          "requires": {
+            "energy_at_least": 4
+          },
+          "locked": "Needs 4 Energy. You are running on napkins.",
+          "success": {
+            "title": "Love that energy",
+            "text": "You raise your hand. Keith unfreezes at exactly that moment. “Love that,” he says. “Love that energy.”\n\nYou do not have any energy. You have given all of it to the Synergy Initiative, which you will learn about tomorrow. Priya writes your name on the whiteboard, in the marker that doesn’t erase.",
+            "next": "report",
+            "effects": {
+              "energy": -3,
+              "reputation": 3,
+              "trust": {
+                "keith": 1
+              },
+              "flags": [
+                "synergy_lead"
+              ]
+            },
+            "record": "Love That Energy",
+            "note": "Volunteered to lead an initiative whose purpose was not disclosed. Keith loved that energy."
+          }
+        },
+        {
+          "id": "nominate_priya",
+          "text": "Nominate Priya.",
+          "hint": "Someone in this room has wanted this for a long time.",
+          "resolution": "dice",
+          "attribute": "charm",
+          "threshold": 12,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "knows_priya_wish"
+              },
+              "amount": 2,
+              "reason": "You know she wants it"
+            },
+            {
+              "when": {
+                "flag": "priya_shared"
+              },
+              "amount": 1,
+              "reason": "She’s said it out loud"
+            },
+            {
+              "when": {
+                "npc": "priya",
+                "trust_at_least": 2
+              },
+              "amount": 1,
+              "reason": "Priya trusts you"
+            }
+          ],
+          "success": {
+            "title": "Led by Priya",
+            "text": "“Priya should lead it,” you say. “She’s been running things for three years. She just hasn’t been allowed to call it that.”\n\nKeith unfreezes. “Priya. Yes. Love that.” He freezes again, smiling.\n\nPriya says nothing. She takes the laminated agenda, turns it over, and starts writing a new one on the back.",
+            "next": "report",
+            "effects": {
+              "energy": -1,
+              "reputation": 1,
+              "trust": {
+                "priya": 2
+              },
+              "flags": [
+                "priya_lead"
+              ]
+            },
+            "record": "Led by Priya",
+            "note": "Nominated a colleague to lead the Synergy Initiative. She accepted before the call reconnected."
+          },
+          "failure": {
+            "title": "Co-leads",
+            "text": "“Priya should—” you begin. The call cuts out. When Keith comes back, he has heard “Priya” and seen your hand.\n\n“Great. Priya and the new hire. Co-leads. Love that.” Priya looks at you with enormous gratitude and some alarm. You have both been given something. Neither of you knows what.",
+            "next": "report",
+            "effects": {
+              "energy": -2,
+              "trust": {
+                "priya": 1
+              },
+              "flags": [
+                "synergy_colead"
+              ]
+            },
+            "record": "Co-Leads",
+            "note": "Nominated a colleague to lead the Synergy Initiative, and was appointed alongside her."
+          }
+        },
+        {
+          "id": "spot_lobby",
+          "text": "Mention that Keith’s background looks a lot like the lobby.",
+          "hint": "That fern. That sign. You’ve seen them both before.",
+          "resolution": "stat_gate",
+          "attribute": "wits",
+          "threshold": 4,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "knows_fern"
+              },
+              "amount": 1,
+              "reason": "You’d know that fern anywhere"
+            },
+            {
+              "when": {
+                "flag": "freed_reindeer"
+              },
+              "amount": 1,
+              "reason": "You’d know that reindeer anywhere"
+            }
+          ],
+          "success": {
+            "title": "Offsite",
+            "text": "“Is Keith,” you ask the room, “in the lobby?”\n\nEveryone looks at the screen. The fern. The sign: PLEASE SIGN IN. PLEASE SIGN OUT. PLEASE. Marlene stands up very slowly.\n\nKeith’s camera goes off. Thirty seconds later, through the glass wall of the conference room, you all watch a man in a quarter-zip walk very quickly to the elevator and press the button for the roof.\n\nIn the confusion, nobody is assigned to the Synergy Initiative.",
+            "next": "report",
+            "effects": {
+              "trust": {
+                "marlene": 1,
+                "gary": 1
+              },
+              "flags": [
+                "keith_in_building"
+              ]
+            },
+            "record": "Offsite",
+            "note": "Observed that the offsite was the lobby. The Synergy Initiative went unassigned."
+          },
+          "failure": {
+            "title": "A virtual background",
+            "text": "“Is Keith in the lobby?” you ask.\n\n“It’s a virtual background,” Priya says quickly. “He uses a photo of our lobby, so he feels close to us.” Everyone nods. It is a lovely thought.\n\nKeith unfreezes. “—great, so that’s the new hire volunteering?” You were the last person to speak. At Synergent, that counts.",
+            "next": "report",
+            "effects": {
+              "energy": -2,
+              "flags": [
+                "synergy_lead",
+                "virtual_background"
+              ]
+            },
+            "record": "Last to Speak",
+            "note": "Asked a question during a call for volunteers. Was taken to be volunteering."
+          }
+        },
+        {
+          "id": "hold_still",
+          "text": "Hold perfectly still until someone else volunteers.",
+          "hint": "Keith can’t pick you if you don’t move. Possibly.",
+          "resolution": "stat_gate",
+          "attribute": "composure",
+          "threshold": 4,
+          "modifiers": [
+            {
+              "when": {
+                "flag": "overextended"
+              },
+              "amount": 1,
+              "reason": "Too tired to move"
+            }
+          ],
+          "success": {
+            "title": "Perfectly still",
+            "text": "You hold still. Everyone holds still. It is a long minute.\n\nThen Judy says, “Gary will do it,” and Gary, who was mid-sip, is now leading the Synergy Initiative. He lowers his mug very slowly. He looks at you. He knows.",
+            "next": "report",
+            "effects": {
+              "trust": {
+                "gary": -1
+              },
+              "flags": [
+                "gary_lead"
+              ]
+            },
+            "record": "Perfectly Still",
+            "note": "Did not volunteer. Someone else was volunteered instead."
+          },
+          "failure": {
+            "title": "A hand, apparently",
+            "text": "You hold very still. Then you blink. On a video call with a two-second delay, a blink is a raised hand.\n\n“Great,” Keith says. “I see a hand. The new hire. Love that.”",
+            "next": "report",
+            "effects": {
+              "energy": -2,
+              "flags": [
+                "synergy_lead"
+              ]
+            },
+            "record": "A Hand, Apparently",
+            "note": "Was volunteered by a blink. The blink has been recorded."
           }
         }
       ]

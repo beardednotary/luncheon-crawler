@@ -63,7 +63,7 @@ class Decision {
   };
 }
 
-class GameState {
+class GameState implements Standing {
   GameState({
     required this.storyId,
     required this.name,
@@ -71,13 +71,15 @@ class GameState {
     required Map<Attribute, int> attributes,
     this.energy = 10,
     this.reputation = 50,
-    Map<String, int> trust = const {'marlene': 0, 'gary': 0, 'judy': 0},
+    Map<String, int>? trust,
     Set<String> flags = const {},
     List<Decision> history = const [],
     this.awaitingContinue = false,
     this.dayComplete = false,
   }) : attributes = Map.unmodifiable(attributes),
-       trust = Map.unmodifiable(trust),
+       trust = Map.unmodifiable(
+         trust ?? {for (final id in npcNames.keys) id: 0},
+       ),
        flags = Set.unmodifiable(flags),
        history = List.unmodifiable(history);
 
@@ -140,7 +142,11 @@ class GameState {
       ),
       energy: json['energy'] as int,
       reputation: json['reputation'] as int,
-      trust: Map<String, int>.from(json['trust'] as Map),
+      // Coworkers met after this save was made start out neutral.
+      trust: {
+        for (final id in npcNames.keys) id: 0,
+        ...Map<String, int>.from(json['trust'] as Map),
+      },
       // Flags only come from outcomes, so rebuild them from the decisions:
       // a story fix to an outcome's flags then reaches existing saves.
       flags: {for (final d in history) ...d.outcome(story).effects.flags},
@@ -156,9 +162,12 @@ class GameState {
   final String name;
   final String encounterId;
   final Map<Attribute, int> attributes;
+  @override
   final int energy;
   final int reputation;
+  @override
   final Map<String, int> trust;
+  @override
   final Set<String> flags;
   final List<Decision> history;
   final bool awaitingContinue;
@@ -169,6 +178,21 @@ class GameState {
   bool get complete => encounterId == 'report';
   bool get depleted => energy == 0;
   Decision? get pending => awaitingContinue ? history.last : null;
+
+  /// Everyone the player has been in a room with, so far. A finished day's
+  /// cursor already points at tomorrow, whose cast hasn't been met yet.
+  Set<String> met(Story story) {
+    final seen = [
+      for (final d in history) d.encounterId,
+      if (!complete && !dayComplete) encounterId,
+    ];
+    return {
+      for (final id in seen) ...[
+        story.encounters[id]!.npc,
+        ...story.encounters[id]!.cast,
+      ],
+    };
+  }
 
   GameState copyWith({
     String? encounterId,
@@ -213,21 +237,32 @@ class GameState {
     }
     var expected = story.start;
     // Replay what each decision knew, so a locked choice can't be forged.
-    final knownFlags = <String>{};
-    final knownTrust = {for (final id in npcNames.keys) id: 0};
+    final known = _Replay();
+    var day = story.encounters[story.start]!.day;
     for (final decision in history) {
+      final encounter = story.encounters[decision.encounterId];
+      final choice = encounter?.choices
+          .where((c) => c.id == decision.choiceId)
+          .firstOrNull;
       if (decision.encounterId != expected ||
-          decision.attributeValue < 1 ||
-          decision.attributeValue > 10) {
+          choice == null ||
+          (choice.attribute == null
+              ? decision.attributeValue != 0
+              : decision.attributeValue < 1 || decision.attributeValue > 10)) {
         throw const FormatException('Invalid decision history.');
       }
-      final choice = decision.choice(story);
-      if (!choice.available(knownFlags, knownTrust)) {
+      // Energy restores overnight.
+      if (encounter!.day > day) {
+        day = encounter.day;
+        known.energy = 10;
+      }
+      if (!choice.available(known)) {
         throw const FormatException('Saved choice was not available.');
       }
-      knownFlags.addAll(decision.outcome(story).effects.flags);
+      known.flags.addAll(decision.outcome(story).effects.flags);
+      known.energy += decision.energyChange;
       for (final entry in decision.trustChanges.entries) {
-        knownTrust[entry.key] = (knownTrust[entry.key] ?? 0) + entry.value;
+        known.trust[entry.key] = (known.trust[entry.key] ?? 0) + entry.value;
       }
       if ((choice.resolution == Resolution.dice) != (decision.roll != null) ||
           (decision.roll != null &&
@@ -270,4 +305,14 @@ class GameState {
     'awaiting_continue': awaitingContinue,
     'day_complete': dayComplete,
   });
+}
+
+/// The player as each saved decision found them, rebuilt during validation.
+class _Replay implements Standing {
+  @override
+  final flags = <String>{};
+  @override
+  final trust = {for (final id in npcNames.keys) id: 0};
+  @override
+  int energy = 10;
 }

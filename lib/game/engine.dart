@@ -16,7 +16,7 @@ class GameEngine {
     var amount = state.depleted ? -2 : 0;
     final reasons = <String>[if (state.depleted) 'Professionally Depleted: −2'];
     for (final modifier in choice.modifiers) {
-      if (modifier.when.matches(state.flags, state.trust)) {
+      if (modifier.when.matches(state)) {
         amount += modifier.amount;
         reasons.add(
           '${modifier.reason}: ${modifier.amount >= 0 ? '+' : ''}${modifier.amount}',
@@ -35,7 +35,7 @@ class GameEngine {
       (c) => c.id == choiceId,
       orElse: () => throw ArgumentError('Unknown choice: $choiceId'),
     );
-    if (!choice.available(state.flags, state.trust)) {
+    if (!choice.available(state)) {
       throw ArgumentError('Choice is not available: $choiceId');
     }
     final mods = modifiers(state, choice);
@@ -45,7 +45,11 @@ class GameEngine {
     if (roll != null && (roll < 1 || roll > 20)) {
       throw ArgumentError('A D20 result must be between 1 and 20.');
     }
-    final attribute = state.attributes[choice.attribute]!;
+    // A decision with no skill attached records 0, and never rolls.
+    final attribute = switch (choice.attribute) {
+      final skill? => state.attributes[skill]!,
+      null => 0,
+    };
     final succeeded =
         choice.resolution == Resolution.automatic ||
         (roll ?? 0) + attribute + mods.amount >= choice.threshold;
